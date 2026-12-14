@@ -94,12 +94,14 @@ export default function RootLayout({
   const websiteJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
+    '@id': `${siteUrl}/#website`,
     name: SITE_NAME,
     url: siteUrl,
     description: SITE_DESCRIPTION,
     inLanguage: 'en-IN',
     publisher: {
       '@type': 'Organization',
+      '@id': `${siteUrl}/#organization`,
       name: SITE_NAME,
       url: siteUrl,
       logo: `${siteUrl}/images/logo/logo.png`,
@@ -116,6 +118,7 @@ export default function RootLayout({
   const organizationJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': `${siteUrl}/#organization`,
     name: SITE_NAME,
     url: siteUrl,
     logo: `${siteUrl}/images/logo/logo.png`,

@@ -1,6 +1,6 @@
 'use client'
 
-import { motion, useReducedMotion } from 'framer-motion'
+import { useReducedMotion } from 'framer-motion'
 import { ScrollReveal, SectionShell } from './primitives'
 
 type LogoWordmark = {
@@ -22,7 +22,7 @@ const logos: LogoWordmark[] = [
 
 function LogoPill({ label }: { label: string }) {
   return (
-    <span className='inline-flex items-center whitespace-nowrap rounded-full border border-[var(--app-border)] bg-white/80 px-4 py-2 text-[11px] font-semibold tracking-wide text-[var(--app-foreground)]/80 shadow-sm backdrop-blur-sm transition duration-300 hover:border-[var(--app-primary)]/25 hover:shadow-md'>
+    <span className='inline-flex items-center whitespace-nowrap rounded-full border border-[var(--app-border)] bg-white/80 px-5 py-2.5 text-xs font-semibold tracking-wide text-[var(--app-foreground)]/80 shadow-sm backdrop-blur-sm transition duration-300 hover:border-[var(--app-primary)]/25 hover:shadow-md'>
       {label}
     </span>
   )
@@ -59,34 +59,33 @@ export default function TrustedByStrip() {
           </div>
         </ScrollReveal>
 
-        <div className='premium-glass-panel relative mt-8 overflow-hidden rounded-2xl border border-[var(--app-border)] px-4 py-6 shadow-sm md:py-7'>
-          <div
-            className='pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-[var(--app-card)] to-transparent'
-            aria-hidden
-          />
-          <div
-            className='pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-[var(--app-card)] to-transparent'
-            aria-hidden
-          />
-
-          {reduceMotion ? (
-            <div className='flex flex-wrap justify-center gap-3'>
-              {logos.map((l) => (
-                <LogoPill key={l.label} label={l.label} />
-              ))}
-            </div>
-          ) : (
-            <motion.div
-              className='Doorear-marquee flex w-max gap-3'
-              initial={{ x: 0 }}
-              animate={{ x: '-50%' }}
-              transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
-            >
-              {row.map((l, i) => (
-                <LogoPill key={`${l.label}-${i}`} label={l.label} />
-              ))}
-            </motion.div>
-          )}
+        <div className='studio-marquee-wrap relative mt-10 [perspective:900px]'>
+          <div className='space-y-3 [transform:rotateX(18deg)] [transform-style:preserve-3d] motion-reduce:[transform:none]'>
+            {reduceMotion ? (
+              <div className='flex flex-wrap justify-center gap-3'>
+                {logos.map((l) => (
+                  <LogoPill key={l.label} label={l.label} />
+                ))}
+              </div>
+            ) : (
+              <>
+                <div className='overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]'>
+                  <div className='studio-marquee'>
+                    {row.map((l, i) => (
+                      <LogoPill key={`a-${l.label}-${i}`} label={l.label} />
+                    ))}
+                  </div>
+                </div>
+                <div className='overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]'>
+                  <div className='studio-marquee studio-marquee-reverse' aria-hidden>
+                    {[...row].reverse().map((l, i) => (
+                      <LogoPill key={`b-${l.label}-${i}`} label={l.label} />
+                    ))}
+                  </div>
+                </div>
+              </>
+            )}
+          </div>
         </div>
       </div>
     </SectionShell>

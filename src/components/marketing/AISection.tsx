@@ -5,6 +5,7 @@ import { LinkButton } from '@/components/ui'
 import { IconBadge, ScrollReveal } from './primitives'
 import SectionHeading from './SectionHeading'
 import { APP_SIGNUP_URL } from '@/components/marketing/site-config'
+import { DepthReveal, Spotlight, TiltCard } from './home/fx'
 
 const aiCards = [
   {
@@ -46,6 +47,9 @@ export default function AISection() {
         className='aigocy-orb pointer-events-none absolute -left-20 top-1/4 h-72 w-72 bg-[var(--app-primary)]/25'
         aria-hidden
       />
+      <div aria-hidden className='studio-floor studio-floor-dark pointer-events-none absolute inset-x-0 bottom-0 h-[45%] opacity-70'>
+        <div className='studio-floor-grid' />
+      </div>
       <div className='marketing-container relative z-10'>
         <SectionHeading
           aigocy
@@ -54,12 +58,13 @@ export default function AISection() {
           description='“AI in logistics” only works when your data model matches reality. Doorear brings bookings, hub execution, and MIS into one disciplined workspace—then layers assistive intelligence on top.'
         />
 
-        <div className='mt-14 grid gap-6 lg:grid-cols-2 lg:gap-7'>
+        <Spotlight color='rgba(100,147,234,0.18)' size={640} className='mt-14 grid gap-6 lg:grid-cols-2 lg:gap-7'>
           {aiCards.map((card, i) => {
             const Icon = card.icon
             return (
-              <ScrollReveal key={card.title} delay={0.06 * i}>
-                <article className='aigocy-dark-card group relative overflow-hidden rounded-2xl p-6 transition duration-300 lg:p-7'>
+              <DepthReveal key={card.title} delay={0.08 * i} className='relative z-10 h-full'>
+                <TiltCard dark className='h-full'>
+                <article className='aigocy-dark-card studio-orbit-border group relative h-full overflow-hidden rounded-2xl p-6 transition duration-300 lg:p-7'>
                   <div
                     aria-hidden
                     className='pointer-events-none absolute -right-10 -top-12 h-44 w-44 rounded-full bg-[var(--app-primary)]/20 blur-3xl'
@@ -83,10 +88,11 @@ export default function AISection() {
                     ))}
                   </ul>
                 </article>
-              </ScrollReveal>
+                </TiltCard>
+              </DepthReveal>
             )
           })}
-        </div>
+        </Spotlight>
 
         <ScrollReveal className='mt-12 flex flex-wrap items-center justify-center gap-4' delay={0.08}>
           <LinkButton href={APP_SIGNUP_URL} variant='primary' size='sectionWide' className='group'>

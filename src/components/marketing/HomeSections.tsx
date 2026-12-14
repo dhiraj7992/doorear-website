@@ -2,7 +2,9 @@
 
 import Link from 'next/link'
 import { LinkButton } from '@/components/ui'
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion'
+import { useRef } from 'react'
+import { DepthReveal, ParallaxY, TiltCard, WordReveal } from './home/fx'
 import {
   ArrowRight,
   BarChart3,
@@ -27,7 +29,7 @@ export function IndiaMarketSection() {
               India logistics context
             </p>
             <h2 className='mt-3 text-3xl font-bold tracking-tight text-[var(--app-foreground)] md:text-4xl lg:text-[2.75rem] lg:leading-[1.12]'>
-              Built for branch-heavy courier &amp; 3PL realities
+              <WordReveal text='Built for branch-heavy courier & 3PL realities' />
             </h2>
             <p className='mt-5 text-base leading-relaxed text-[var(--app-muted)] md:text-lg'>
               India&apos;s courier, express and parcel segment is expanding as
@@ -54,7 +56,7 @@ export function IndiaMarketSection() {
               <ArrowRight className='h-4 w-4' />
             </Link>
           </ScrollReveal>
-          <div className='grid gap-4 sm:grid-cols-2'>
+          <ParallaxY distance={40} className='grid gap-4 sm:grid-cols-2'>
             {[
               {
                 icon: LineChart,
@@ -79,24 +81,22 @@ export function IndiaMarketSection() {
             ].map((card, i) => {
               const Icon = card.icon
               return (
-                <PremiumCard
-                  key={card.title}
-                  as='div'
-                  glass
-                  reveal
-                  revealDelay={0.05 * i}
-                  className='p-5'>
-                  <IconBadge icon={Icon} size='sm' />
-                  <h3 className='mt-3 text-sm font-semibold text-[var(--app-foreground)]'>
-                    {card.title}
-                  </h3>
-                  <p className='mt-2 text-xs leading-relaxed text-[var(--app-muted)]'>
-                    {card.text}
-                  </p>
-                </PremiumCard>
+                <DepthReveal key={card.title} delay={0.08 * i} className={i % 2 === 1 ? 'sm:translate-y-8' : ''}>
+                  <TiltCard className='h-full'>
+                    <PremiumCard as='div' glass hoverLift={false} className='studio-orbit-border h-full p-6'>
+                      <IconBadge icon={Icon} size='sm' />
+                      <h3 className='mt-4 text-base font-semibold leading-snug text-[var(--app-foreground)]'>
+                        {card.title}
+                      </h3>
+                      <p className='mt-2 text-sm leading-relaxed text-[var(--app-muted)]'>
+                        {card.text}
+                      </p>
+                    </PremiumCard>
+                  </TiltCard>
+                </DepthReveal>
               )
             })}
-          </div>
+          </ParallaxY>
         </div>
       </div>
     </SectionShell>
@@ -132,15 +132,18 @@ const steps = [
 
 export function WorkflowSection() {
   const reduceMotion = useReducedMotion()
+  const trackRef = useRef<HTMLDivElement>(null)
+  const { scrollYProgress } = useScroll({ target: trackRef, offset: ['start 85%', 'end 55%'] })
+  const progress = useSpring(scrollYProgress, { stiffness: 90, damping: 22, mass: 0.3 })
   return (
-    <SectionShell spacing='default'>
+    <SectionShell spacing='default' className='relative overflow-hidden'>
       <div className='marketing-container'>
         <ScrollReveal className='mx-auto max-w-2xl text-center'>
           <p className='aigocy-section-eyebrow text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--app-muted)]'>
             End-to-end flow
           </p>
           <h2 className='mt-3 text-3xl font-bold tracking-tight text-[var(--app-foreground)] md:text-4xl lg:text-[2.75rem] lg:leading-[1.12]'>
-            From booking intent to proof of delivery
+            <WordReveal text='From booking intent to proof of delivery' />
           </h2>
           <p className='mt-4 text-base text-[var(--app-muted)] md:text-lg'>
             Doorear connects operational steps your teams already perform—now with
@@ -148,44 +151,48 @@ export function WorkflowSection() {
             responsibility.
           </p>
         </ScrollReveal>
-        <div className='relative mt-14'>
+        <div ref={trackRef} className='relative mt-16'>
+          {/* Scroll-drawn route line connecting the steps */}
           <div
-            className='pointer-events-none absolute left-0 right-0 top-[4.5rem] hidden h-px bg-gradient-to-r from-transparent via-[var(--app-primary)]/20 to-transparent lg:block'
-            aria-hidden
-          />
-          <div className='grid gap-6 md:grid-cols-2 lg:grid-cols-4 lg:gap-5'>
+            className='pointer-events-none absolute left-[6%] right-[6%] top-[3.25rem] hidden h-[3px] rounded-full bg-[var(--app-border)] lg:block'
+            aria-hidden>
+            <motion.div
+              style={reduceMotion ? undefined : { scaleX: progress }}
+              className='h-full origin-left rounded-full bg-gradient-to-r from-[var(--app-primary)] via-[#6493ea] to-amber-500 shadow-[0_0_16px_rgba(37,99,235,0.5)]'
+            />
+          </div>
+          <ol className='grid gap-6 md:grid-cols-2 lg:grid-cols-4 lg:gap-5'>
             {steps.map((s, i) => {
               const Icon = s.icon
               return (
-                <PremiumCard
-                  key={s.n}
-                  reveal
-                  revealDelay={0.07 * i}
-                  className='relative p-6 lg:p-7'>
-                  <span className='text-xs font-bold tabular-nums text-[var(--app-primary)]'>
-                    {s.n}
-                  </span>
-                  <div className='mt-3'>
-                    <IconBadge icon={Icon} size='lg' />
-                  </div>
-                  <h3 className='mt-4 text-lg font-semibold text-[var(--app-foreground)]'>
-                    {s.title}
-                  </h3>
-                  <p className='mt-2 text-sm leading-relaxed text-[var(--app-muted)]'>
-                    {s.body}
-                  </p>
-                  {i < steps.length - 1 && !reduceMotion ? (
-                    <motion.span
-                      className='absolute -right-3 top-1/2 hidden h-2 w-2 rounded-full bg-[var(--app-primary)]/40 lg:block'
-                      animate={{ scale: [1, 1.2, 1], opacity: [0.5, 1, 0.5] }}
-                      transition={{ duration: 2.5, repeat: Infinity, delay: i * 0.4 }}
-                      aria-hidden
-                    />
-                  ) : null}
-                </PremiumCard>
+                <li key={s.n}>
+                  <DepthReveal delay={0.12 * i} className='h-full'>
+                    <TiltCard className='h-full'>
+                      <PremiumCard as='div' hoverLift={false} className='studio-orbit-border relative h-full p-6 lg:p-7'>
+                        <div className='flex items-center justify-between'>
+                          <span className='relative z-10 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[var(--app-primary)] to-[#6493ea] text-white shadow-lg shadow-blue-600/30'>
+                            <Icon className='h-5 w-5' aria-hidden />
+                          </span>
+                          <span
+                            aria-hidden
+                            className='text-5xl font-extrabold tabular-nums text-transparent [-webkit-text-stroke:1.5px_rgba(37,99,235,0.28)]'>
+                            {s.n}
+                          </span>
+                        </div>
+                        <h3 className='mt-5 text-lg font-semibold leading-snug text-[var(--app-foreground)]'>
+                          <span className='sr-only'>Step {s.n}: </span>
+                          {s.title}
+                        </h3>
+                        <p className='mt-2 text-sm leading-relaxed text-[var(--app-muted)]'>
+                          {s.body}
+                        </p>
+                      </PremiumCard>
+                    </TiltCard>
+                  </DepthReveal>
+                </li>
               )
             })}
-          </div>
+          </ol>
         </div>
         <ScrollReveal className='mt-14 flex flex-wrap justify-center gap-4' delay={0.1}>
           <LinkButton
