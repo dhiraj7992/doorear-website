@@ -2,6 +2,10 @@ export type SolutionPage = {
   slug: string
   metaTitle: string
   description: string
+  /** Optional search-result title; metaTitle stays the visible page title. */
+  seoTitle?: string
+  /** Optional search-result description; description stays visible on cards. */
+  seoDescription?: string
   keywords: string[]
   eyebrow: string
   title: string
@@ -171,6 +175,10 @@ export const solutionPages: SolutionPage[] = [
   },
   {
     slug: 'courier-aggregation',
+    seoTitle:
+      'Courier Aggregator Software for B2B Networks India',
+    seoDescription:
+      'What is a courier aggregator for B2B? Doorear lets Indian courier and 3PL teams run many partner carriers, AWB bookings, hubs and MIS in one workspace.',
     metaTitle: 'Courier Aggregator Platform | B2B India',
     description:
       'Doorear is a courier aggregator platform for Indian B2B operators—onboard partner carriers, run branch-scoped bookings, manifests, hub handoffs, and MIS from one logistics operating system.',
@@ -205,6 +213,10 @@ export const solutionPages: SolutionPage[] = [
   },
   {
     slug: 'multi-carrier-shipping',
+    seoTitle:
+      'Multi Carrier Shipping Software for India',
+    seoDescription:
+      'Multi carrier shipping software for Indian courier and 3PL networks: pick the right partner per PIN and lane, book AWBs, run hubs and track every carrier in one place.',
     metaTitle: 'Multi Carrier Shipping Software | India B2B',
     description:
       'Multi carrier shipping software for Indian courier and 3PL networks—one workspace for AWB bookings, hub execution, PIN validation, partner lanes, and branch-scoped MIS on Doorear.',
@@ -342,6 +354,10 @@ export const solutionPages: SolutionPage[] = [
   },
   {
     slug: 'courier-franchise',
+    seoTitle:
+      'Courier Franchise Software India: Control Every Branch',
+    seoDescription:
+      'Run a courier franchise network from one system: branches book AWBs, hubs scan and dispatch, and head office sees MIS and billing for every franchise point.',
     metaTitle: 'Courier Franchise Software | Multi-Branch India',
     description:
       'Courier franchise software for Indian networks—franchise branches, hub supervisors, booking discipline, PIN validation, and central MIS without losing local execution control.',
@@ -377,6 +393,10 @@ export const solutionPages: SolutionPage[] = [
   },
   {
     slug: 'last-mile-delivery',
+    seoTitle:
+      'Last Mile Delivery Software India: OFD, POD & Runs',
+    seoDescription:
+      'Last mile delivery software for Indian courier and 3PL networks: plan rider runs, track OFD, capture POD and cut RTO, with hub-to-doorstep MIS by branch.',
     metaTitle: 'Last Mile Delivery Platform | India B2B',
     description:
       'Last mile delivery platform for Indian courier and 3PL networks—delivery runs, OFD tracking, POD discipline, hub handoffs, and branch-scoped MIS on Doorear.',

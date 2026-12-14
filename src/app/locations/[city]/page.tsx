@@ -25,8 +25,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!location) return { title: 'Location not found' }
 
   return {
-    title: `${location.city} Courier Management Software`,
-    description: `${SITE_NAME} in ${location.city}: logistics management software for ${location.titleQualifier}.`,
+    title: `Courier Management Software in ${location.city}`,
+    description: `Courier and logistics management software for ${location.city}, ${location.state}: AWB booking, hub scans, OFD runs, POD and branch MIS for courier and 3PL teams.`,
     alternates: { canonical: `/locations/${location.slug}` },
     openGraph: {
       title: `${location.city} | ${SITE_NAME}`,

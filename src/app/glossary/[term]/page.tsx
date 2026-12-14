@@ -27,12 +27,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!entry) return { title: 'Term not found' }
 
   return {
-    title: `What is ${entry.term}?`,
-    description: entry.shortDefinition,
+    title: entry.metaTitle ?? `What is ${entry.term}?`,
+    description: entry.metaDescription ?? entry.shortDefinition,
     alternates: { canonical: `/glossary/${entry.slug}` },
     openGraph: {
       title: `${entry.term} | ${SITE_NAME} Glossary`,
-      description: entry.shortDefinition,
+      description: entry.metaDescription ?? entry.shortDefinition,
       url: `/glossary/${entry.slug}`,
     },
   }

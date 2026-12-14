@@ -25,24 +25,26 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return { title: 'Not found' }
   const url = `${getSiteUrl()}/blog/${post.slug}`
   const ogImage = `${getSiteUrl()}${post.heroImage ?? '/images/insights/analytics-ops.png'}`
+  const seoTitle = post.seoTitle ?? post.title
+  const seoDescription = post.seoDescription ?? post.description
   return {
-    title: post.title,
-    description: post.description,
+    title: seoTitle,
+    description: seoDescription,
     keywords: post.keywords,
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
       type: 'article',
       url,
-      title: post.title,
-      description: post.description,
+      title: seoTitle,
+      description: seoDescription,
       publishedTime: post.datePublished,
       modifiedTime: post.dateModified ?? post.datePublished,
       images: [{ url: ogImage, alt: post.title }],
     },
     twitter: {
       card: 'summary_large_image',
-      title: post.title,
-      description: post.description,
+      title: seoTitle,
+      description: seoDescription,
       images: [post.heroImage ? ogImage : getOgImageUrl()],
     },
   }
