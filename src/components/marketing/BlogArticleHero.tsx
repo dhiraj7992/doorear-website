@@ -14,7 +14,7 @@ export default function BlogArticleHero({ post }: Props) {
   const reduceMotion = useSafeReducedMotion()
 
   return (
-    <section className='studio-hero studio-page-hero relative isolate overflow-hidden border-b border-[var(--app-border)]/60'>
+    <section className='studio-hero studio-page-hero relative isolate py-0 overflow-hidden border-b border-[var(--app-border)]/60'>
       {/* Reading progress */}
       <ScrollProgressBar />
       <div aria-hidden className='studio-aurora pointer-events-none absolute inset-0 -z-10' />
