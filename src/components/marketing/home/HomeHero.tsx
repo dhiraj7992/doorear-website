@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { ArrowRight, Bot, CheckCircle2, PackageCheck, Sparkle, Sparkles } from 'lucide-react'
+import { ArrowRight, Bot, CheckCircle2, ChevronDown, PackageCheck, Sparkle, Sparkles } from 'lucide-react'
 import dynamic from 'next/dynamic'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { LinkButton } from '@/components/ui'
@@ -53,57 +53,69 @@ export default function HomeHero() {
   const heroCopyRef = useRef<HTMLDivElement>(null)
   const chapterRefs = useRef<(HTMLDivElement | null)[]>([])
   const bgRefs = useRef<(HTMLDivElement | null)[]>([])
+  const railFillRef = useRef<HTMLSpanElement>(null)
+  const cueRef = useRef<HTMLDivElement>(null)
   const [chapter, setChapter] = useState(0)
   const [want3D, setWant3D] = useState(false)
   const [ready, setReady] = useState(false)
   const [inView, setInView] = useState(true)
 
-  // Scroll → staged chapter value. Styles are written directly to avoid re-renders.
+  // Scroll → staged chapter value, eased every frame so wheel steps never jump.
+  // Styles are written directly to avoid React re-renders.
   useEffect(() => {
     let raf = 0
-    const update = () => {
-      raf = 0
+    let last = performance.now()
+    let shown = -1
+    let target = 0
+    let cur = 0
+    const readTarget = () => {
       const sec = sectionRef.current
       const sticky = stickyRef.current
-      if (!sec || !sticky) return
+      if (!sec || !sticky) return 0
       const range = sec.offsetHeight - sticky.offsetHeight
-      if (range < 40) {
-        stageRef.current = 0
-        return
-      }
-      const raw = clamp01(-sec.getBoundingClientRect().top / range) * STORY_LAST
-      const s = stageOf(raw)
+      if (range < 40) return 0
+      return stageOf(clamp01(-sec.getBoundingClientRect().top / range) * STORY_LAST)
+    }
+    const paint = (s: number) => {
       stageRef.current = s
       const hero = heroCopyRef.current
       if (hero) {
-        const k = clamp01(1 - s * 2.2)
+        const k = clamp01(1 - s * 2)
         hero.style.opacity = String(k)
-        hero.style.transform = `translate3d(0, ${(-40 * (1 - k)).toFixed(1)}px, 0)`
+        hero.style.transform = `translate3d(0, ${(-48 * (1 - k)).toFixed(1)}px, 0)`
         hero.style.pointerEvents = k > 0.5 ? 'auto' : 'none'
       }
       chapterRefs.current.forEach((el, i) => {
         if (!el) return
-        const k = clamp01(1 - Math.abs(s - i) * 2.2)
+        const k = clamp01(1 - Math.abs(s - i) * 2)
         el.style.opacity = String(k)
-        el.style.transform = `translate3d(0, ${((s - i) * -36).toFixed(1)}px, 0) translateY(-50%)`
+        el.style.transform = `translate3d(0, calc(-50% + ${((s - i) * -40).toFixed(1)}px), 0)`
         el.style.visibility = k > 0.01 ? 'visible' : 'hidden'
       })
       bgRefs.current.forEach((el, i) => {
         if (el) el.style.opacity = String(clamp01(1 - Math.abs(s - i)))
       })
-      setChapter(Math.round(s))
+      if (railFillRef.current) railFillRef.current.style.transform = `scaleY(${(s / STORY_LAST).toFixed(4)})`
+      if (cueRef.current) cueRef.current.style.opacity = String(clamp01(1 - s * 4))
+      const r = Math.round(s)
+      if (r !== shown) {
+        shown = r
+        setChapter(r)
+      }
     }
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update)
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, (now - last) / 1000)
+      last = now
+      target = readTarget()
+      cur += (target - cur) * (1 - Math.exp(-dt * 7))
+      if (Math.abs(target - cur) < 0.0004) cur = target
+      paint(cur)
+      raf = requestAnimationFrame(tick)
     }
-    update()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
-      if (raf) cancelAnimationFrame(raf)
-    }
+    cur = target = readTarget()
+    paint(cur)
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
   }, [])
 
   // Load the 3D chunk on first interaction (or after a quiet period).
@@ -164,7 +176,7 @@ export default function HomeHero() {
     <section
       ref={sectionRef}
       aria-labelledby='home-hero-title'
-      className='studio-hero relative isolate border-b border-[var(--app-border)]/60 py-0 lg:motion-safe:h-[420vh]'>
+      className='studio-hero relative isolate border-b border-[var(--app-border)]/60 py-0 lg:motion-safe:h-[400vh]'>
       <div
         ref={stickyRef}
         className='relative overflow-hidden lg:motion-safe:sticky lg:motion-safe:top-[70px] lg:motion-safe:h-[calc(100svh-70px)]'>
@@ -286,25 +298,55 @@ export default function HomeHero() {
                   key={c.key}
                   ref={(el) => void (chapterRefs.current[i] = el)}
                   style={{ opacity: 0, visibility: 'hidden' }}
-                  className='absolute left-0 top-1/2 hidden max-w-md will-change-transform lg:motion-safe:block xl:max-w-lg'>
+                  className='absolute left-0 top-1/2 hidden max-w-lg will-change-transform lg:motion-safe:block'>
                   <p
                     className={`text-xs font-bold uppercase tracking-[0.2em] ${c.dark ? 'text-amber-400' : 'text-[var(--app-primary)]'}`}>
-                    {c.step} · {c.label}
+                    Step {c.step} of 05 · {c.label}
                   </p>
                   <h2
-                    className={`mt-3 text-[2.4rem] font-extrabold leading-[1.08] tracking-[-0.025em] xl:text-[2.75rem] ${
+                    className={`mt-3 text-[2.2rem] font-extrabold leading-[1.08] tracking-[-0.025em] xl:text-[2.6rem] [@media(min-width:1024px)_and_(max-height:760px)]:text-[2rem] ${
                       c.dark ? 'text-white' : 'text-[var(--app-foreground)]'
                     }`}>
                     {c.title}
                   </h2>
-                  <p className={`mt-4 text-[17px] leading-[1.65] ${c.dark ? 'text-slate-300' : 'text-[var(--app-muted)]'}`}>{c.body}</p>
-                  <p
-                    className={`mt-6 inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold ${
-                      c.dark ? 'bg-white/10 text-white ring-1 ring-white/15' : 'bg-white/80 text-[var(--app-foreground)] ring-1 ring-[var(--app-border)]'
+                  <p className={`mt-4 max-w-md text-[16px] leading-[1.65] xl:text-[17px] ${c.dark ? 'text-slate-300' : 'text-[var(--app-muted)]'}`}>{c.body}</p>
+                  <div
+                    className={`mt-7 max-w-md rounded-2xl p-4 ${
+                      c.dark ? 'bg-white/[0.06] ring-1 ring-white/10' : 'bg-white/80 shadow-[0_18px_40px_-28px_rgba(15,23,42,0.45)] ring-1 ring-[var(--app-border)]'
                     }`}>
-                    {c.ai ? <Bot className='h-4 w-4 text-amber-400' aria-hidden /> : <CheckCircle2 className='h-4 w-4 text-emerald-600' aria-hidden />}
-                    Doorear · {c.tag}
-                  </p>
+                    <div className='flex items-center justify-between gap-3'>
+                      <p className={`font-mono text-[11px] font-semibold ${c.dark ? 'text-slate-300' : 'text-[var(--app-muted)]'}`}>
+                        AWB 29499 · DEL → BOM
+                      </p>
+                      <span
+                        className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
+                          c.ai ? 'bg-amber-400/15 text-amber-300' : i === STORY_LAST ? 'bg-emerald-50 text-emerald-700' : 'bg-blue-50 text-[var(--app-primary)]'
+                        }`}>
+                        {c.ai ? <Bot className='h-3 w-3' aria-hidden /> : <CheckCircle2 className='h-3 w-3' aria-hidden />}
+                        {c.tag}
+                      </span>
+                    </div>
+                    <ol className='mt-3 flex items-center gap-1.5' aria-label='Shipment progress'>
+                      {STORY.map((st, j) => (
+                        <li key={st.key} className='flex flex-1 flex-col gap-1.5'>
+                          <span
+                            className={`h-1 rounded-full ${
+                              j <= i ? (c.dark ? 'bg-amber-400' : j === STORY_LAST ? 'bg-emerald-500' : 'bg-[var(--app-primary)]') : c.dark ? 'bg-white/15' : 'bg-slate-200'
+                            }`}
+                          />
+                          <span
+                            className={`text-[10px] font-semibold ${
+                              j === i ? (c.dark ? 'text-white' : 'text-[var(--app-foreground)]') : c.dark ? 'text-slate-500' : 'text-slate-400'
+                            }`}>
+                            {st.label}
+                          </span>
+                        </li>
+                      ))}
+                    </ol>
+                    <p className={`mt-2.5 text-sm font-semibold leading-snug ${c.dark ? 'text-white' : 'text-[var(--app-foreground)]'}`}>
+                      {c.action}
+                    </p>
+                  </div>
                 </div>
               ),
             )}
@@ -320,53 +362,69 @@ export default function HomeHero() {
           </div>
         </div>
 
-        {/* What Doorear did at this stop (desktop story) */}
-        <div
-          aria-live='polite'
-          className={`pointer-events-none absolute bottom-6 right-[calc(30%-170px)] z-10 hidden w-[340px] rounded-2xl p-4 backdrop-blur-xl transition-colors duration-500 lg:motion-safe:block ${
-            dark ? 'bg-white/10 ring-1 ring-white/15' : 'bg-white/80 shadow-[0_20px_50px_-30px_rgba(15,23,42,0.5)] ring-1 ring-[var(--app-border)]'
-          }`}>
-          <p className={`text-[10px] font-bold uppercase tracking-[0.16em] ${dark ? 'text-amber-400' : 'text-[var(--app-primary)]'}`}>
-            {current.step} · {current.label} · {current.tag}
-          </p>
-          <p className={`mt-1.5 text-sm font-semibold leading-snug ${dark ? 'text-white' : 'text-[var(--app-foreground)]'}`}>{current.action}</p>
-        </div>
-
-        {/* Chapter rail */}
+        {/* Chapter rail: numbered steps with a progress line */}
         <nav
-          aria-label='Shipment journey'
-          className='absolute right-5 top-1/2 z-10 hidden -translate-y-1/2 flex-col gap-3 lg:motion-safe:flex xl:right-8'>
-          {STORY.map((c, i) => (
-            <button
-              key={c.key}
-              type='button'
-              onClick={() => goTo(i)}
-              className='group flex items-center justify-end gap-2.5'
-              aria-current={i === chapter ? 'step' : undefined}>
-              <span
-                className={`text-[11px] font-semibold opacity-0 transition group-hover:opacity-100 ${
-                  dark ? 'text-slate-300' : 'text-[var(--app-muted)]'
-                } ${i === chapter ? 'opacity-100' : ''}`}>
-                {c.label}
-              </span>
-              <span
-                className={`block rounded-full transition-all duration-300 ${
-                  i === chapter
-                    ? 'h-6 w-1.5 bg-[var(--app-primary)]'
-                    : `h-1.5 w-1.5 ${dark ? 'bg-white/40' : 'bg-slate-300'} group-hover:bg-[var(--app-primary)]`
-                }`}
-              />
-            </button>
-          ))}
+          aria-label='Shipment journey steps'
+          className='absolute right-5 top-1/2 z-10 hidden -translate-y-1/2 lg:motion-safe:block xl:right-8'>
+          <span aria-hidden className={`absolute bottom-3 right-[11px] top-3 w-0.5 rounded-full ${dark ? 'bg-white/15' : 'bg-slate-200'}`} />
+          <span
+            ref={railFillRef}
+            aria-hidden
+            style={{ transform: 'scaleY(0)' }}
+            className='absolute bottom-3 right-[11px] top-3 w-0.5 origin-top rounded-full bg-[var(--app-primary)]'
+          />
+          <ol className='relative flex flex-col gap-5'>
+            {STORY.map((c, i) => (
+              <li key={c.key}>
+                <button
+                  type='button'
+                  onClick={() => goTo(i)}
+                  className='group flex w-full items-center justify-end gap-3'
+                  aria-current={i === chapter ? 'step' : undefined}>
+                  <span
+                    className={`text-[11px] font-semibold transition ${
+                      i === chapter
+                        ? dark
+                          ? 'text-white'
+                          : 'text-[var(--app-foreground)]'
+                        : dark
+                          ? 'text-slate-400 group-hover:text-white'
+                          : 'text-slate-400 group-hover:text-[var(--app-foreground)]'
+                    }`}>
+                    {c.label}
+                  </span>
+                  <span
+                    className={`flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-bold transition-all duration-300 ${
+                      i < chapter
+                        ? 'bg-[var(--app-primary)] text-white'
+                        : i === chapter
+                          ? 'bg-[var(--app-primary)] text-white ring-4 ring-[var(--app-primary)]/20'
+                          : dark
+                            ? 'bg-slate-800 text-slate-400 ring-1 ring-white/15'
+                            : 'bg-white text-slate-400 ring-1 ring-slate-200'
+                    }`}>
+                    {i < chapter ? '✓' : c.step.slice(1)}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ol>
         </nav>
 
-        {/* Scroll cue */}
+        {/* Scroll cue: tells visitors the hero is a story */}
         <div
-          aria-hidden
-          className={`pointer-events-none absolute bottom-4 left-1/2 hidden -translate-x-1/2 transition-opacity xl:block ${chapter === 0 ? 'opacity-100' : 'opacity-0'}`}>
-          <div className='flex h-9 w-5 justify-center rounded-full border-2 border-[var(--app-foreground)]/20 pt-1.5'>
-            <span className='studio-scroll-dot h-1.5 w-1 rounded-full bg-[var(--app-primary)]' />
-          </div>
+          ref={cueRef}
+          className='pointer-events-none absolute bottom-5 left-1/2 z-10 hidden -translate-x-1/2 lg:motion-safe:block'>
+          <button
+            type='button'
+            onClick={() => goTo(1)}
+            className='pointer-events-auto group flex items-center gap-3 rounded-full bg-white/85 py-2 pl-2 pr-4 text-xs font-semibold text-[var(--app-foreground)] shadow-[0_14px_34px_-18px_rgba(15,23,42,0.55)] ring-1 ring-[var(--app-border)] backdrop-blur-md transition hover:ring-[var(--app-primary)]/40'>
+            <span className='flex h-8 w-5 justify-center rounded-full border-2 border-[var(--app-foreground)]/25 pt-1.5'>
+              <span className='studio-scroll-dot h-1.5 w-1 rounded-full bg-[var(--app-primary)]' />
+            </span>
+            Scroll to follow a live shipment
+            <ChevronDown className='h-4 w-4 animate-bounce text-[var(--app-primary)] motion-reduce:animate-none' aria-hidden />
+          </button>
         </div>
       </div>
     </section>

@@ -311,6 +311,7 @@ function Conveyor({ stage }: { stage: React.RefObject<number> }) {
     const grp = g.current
     if (!grp) return
     grp.visible = k > 0.01
+    if (!grp.visible) return
     grp.position.y = FLOOR - R - (1 - k) * 2.4
     const t = state.clock.elapsedTime
     xs.forEach((x, i) => {
@@ -379,6 +380,7 @@ function SlaDial({ stage }: { stage: React.RefObject<number> }) {
   const arcRef = useRef<THREE.Mesh>(null)
   const arcMat = useRef<THREE.MeshStandardMaterial>(null)
   const hand = useRef<THREE.Group>(null)
+  const lastQ = useRef(0)
   const ticks = useMemo(() => Array.from({ length: 24 }, (_, i) => (i / 24) * Math.PI * 2), [])
   const RADIUS = 2.15
 
@@ -388,13 +390,16 @@ function SlaDial({ stage }: { stage: React.RefObject<number> }) {
     const grp = g.current
     if (!grp) return
     grp.visible = k > 0.01
+    if (!grp.visible) return
     grp.scale.setScalar(0.6 + 0.4 * k)
     // progress through the chapter drives the dial: risk (amber) → prioritised (blue)
     const p = THREE.MathUtils.clamp((s - 1.5) / 1.0, 0, 1)
-    const arc = Math.max(0.02, p * Math.PI * 1.65)
-    if (arcRef.current) {
+    // Rebuild the arc only when it visibly changes (64 steps), not every frame.
+    const q = Math.max(1, Math.round(p * 64))
+    if (arcRef.current && q !== lastQ.current) {
+      lastQ.current = q
       arcRef.current.geometry.dispose()
-      arcRef.current.geometry = new THREE.TorusGeometry(RADIUS, 0.055, 12, 96, arc)
+      arcRef.current.geometry = new THREE.TorusGeometry(RADIUS, 0.055, 10, Math.max(6, q * 2), (q / 64) * Math.PI * 1.65)
     }
     if (arcMat.current) {
       const c = new THREE.Color(AMBER).lerp(new THREE.Color('#60a5fa'), THREE.MathUtils.clamp((p - 0.55) / 0.3, 0, 1))
@@ -583,7 +588,7 @@ function Rig({ stage }: { stage: React.RefObject<number> }) {
   // camera keyframes per chapter: [x, y, z, lookX, lookY, lookZ]
   const KEYS = useMemo(
     () => [
-      [5.0, 3.2, 7.6, -0.2, -0.1, 0],
+      [4.6, 2.95, 7.0, -0.25, -0.1, 0],
       [1.4, 2.1, 9.6, -0.3, -0.1, 0],
       [-4.4, 1.7, 9.2, 0, 0.3, -0.6],
       [0.7, 10.8, 3.4, 0, -0.4, 0],
@@ -625,7 +630,7 @@ function Rig({ stage }: { stage: React.RefObject<number> }) {
         position={[-3, 10, 5]}
         intensity={2.4}
         castShadow
-        shadow-mapSize={[2048, 2048]}
+        shadow-mapSize={[1024, 1024]}
         shadow-camera-left={-7}
         shadow-camera-right={7}
         shadow-camera-top={7}
@@ -633,7 +638,7 @@ function Rig({ stage }: { stage: React.RefObject<number> }) {
         shadow-bias={-0.0003}
         shadow-normalBias={0.02}
         shadow-radius={14}
-        shadow-blurSamples={24}
+        shadow-blurSamples={12}
       />
       <pointLight ref={rim} position={[3.5, 2.5, -3]} color={AMBER} intensity={0} distance={14} decay={1.6} />
     </>
@@ -669,9 +674,9 @@ export default function ParcelStoryScene({
   return (
     <Canvas
       shadows='variance'
-      dpr={[1, 1.75]}
+      dpr={[1, 1.5]}
       frameloop={active ? 'always' : 'never'}
-      camera={{ position: [5.0, 3.2, 7.6], fov: 30, near: 0.1, far: 80 }}
+      camera={{ position: [4.6, 2.95, 7.0], fov: 30, near: 0.1, far: 80 }}
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
       onCreated={({ gl }) => {
         gl.toneMapping = THREE.ACESFilmicToneMapping
