@@ -90,7 +90,7 @@ export default function ModuleConsoleStory() {
         title='Doorear workspace'
         badge='Product tour'
         status={<StatusPill tone='blue'>{step + 1} / {MODULES.length} modules</StatusPill>}>
-        <div className='grid grid-cols-[minmax(0,0.42fr)_minmax(0,1fr)]'>
+        <div className='grid grid-cols-[minmax(0,0.52fr)_minmax(0,1fr)]'>
           {/* sidebar */}
           <ul className='space-y-1 border-r border-[var(--app-border)] bg-[#0f172a] p-2.5'>
             {MODULES.map((mod, i) => {
@@ -99,7 +99,7 @@ export default function ModuleConsoleStory() {
               return (
                 <li
                   key={mod.name}
-                  className={`relative flex items-center gap-2 rounded-xl px-2.5 py-2 text-[11.5px] font-semibold transition-colors duration-300 ${
+                  className={`relative flex items-center gap-2 rounded-xl px-2 py-2 text-[11px] font-semibold transition-colors duration-300 ${
                     active ? 'text-white' : 'text-slate-400'
                   }`}>
                   {active ? (
