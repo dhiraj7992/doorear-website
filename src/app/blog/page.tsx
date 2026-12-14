@@ -5,6 +5,7 @@ import BlogPostList from '@/components/marketing/BlogPostList'
 import MarketingPageHero from '@/components/marketing/MarketingPageHero'
 import { ScrollReveal, SectionShell } from '@/components/marketing/primitives'
 import { SITE_NAME } from '@/components/marketing/site-config'
+import ArticleStackStory from '@/components/marketing/stories/ArticleStackStory'
 
 export const metadata: Metadata = {
   title: 'Blog — Logistics, Courier & Cost Optimization',
@@ -63,17 +64,24 @@ export default function BlogIndexPage() {
             pages to evaluate fit before you book a demo.
           </>
         }
-        image={{
-          src: '/images/marketing/web-ops-6.jpg',
-          alt: 'Desk with analytics and planning — strategy and writing',
-        }}
-        imagePresentation='default'
         imageCaption='Long-form guides aligned to real modules: bookings, hubs, MIS, procurement, and billing transparency.'
         cta={{ href: '/contact', label: 'Suggest a topic' }}
         secondaryCta={{ href: '/pricing', label: 'View pricing' }}
+        story={
+          <ArticleStackStory
+            title='Doorear blog'
+            badge='Guides for operators'
+            items={sorted.map((p) => ({
+              tag: p.keywords[0] ?? 'Logistics',
+              title: p.title,
+              meta: `Updated ${new Date(p.dateModified ?? p.datePublished).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })}`,
+            }))}
+          />
+        }
+        summary='The Doorear blog publishes practical guides for Indian courier and 3PL leaders on branch operations, PIN validation, MIS, GST invoicing, procurement RFQs and logistics cost optimization.'
       />
 
-      <SectionShell tone='surface' bordered spacing='default'>
+      <SectionShell tone='surface' bordered spacing='compact'>
         <div className='marketing-container'>
           <BlogPostList posts={sorted} />
           <ScrollReveal className='mt-14 text-center' delay={0.1}>

@@ -1,6 +1,7 @@
 'use client'
 
-import { motion, useReducedMotion } from 'framer-motion'
+import { useSafeReducedMotion } from '@/lib/use-safe-reduced-motion'
+import { motion } from 'framer-motion'
 import {
   Building2,
   Gauge,
@@ -61,7 +62,7 @@ const glance = [
 ] as const
 
 export default function HomeOperatorStats() {
-  const reduceMotion = useReducedMotion()
+  const reduceMotion = useSafeReducedMotion()
 
   return (
     <SectionShell tone='surface' bordered spacing='compact' className='relative overflow-hidden py-16 md:py-24'>

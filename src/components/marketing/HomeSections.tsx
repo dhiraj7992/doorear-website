@@ -1,8 +1,9 @@
 'use client'
 
+import { useSafeReducedMotion } from '@/lib/use-safe-reduced-motion'
 import Link from 'next/link'
 import { LinkButton } from '@/components/ui'
-import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion'
+import { motion, useScroll, useSpring } from 'framer-motion'
 import { useRef } from 'react'
 import { DepthReveal, TiltCard, WordReveal } from './home/fx'
 import {
@@ -131,7 +132,7 @@ const steps = [
 ]
 
 export function WorkflowSection() {
-  const reduceMotion = useReducedMotion()
+  const reduceMotion = useSafeReducedMotion()
   const trackRef = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: trackRef, offset: ['start 85%', 'end 55%'] })
   const progress = useSpring(scrollYProgress, { stiffness: 90, damping: 22, mass: 0.3 })

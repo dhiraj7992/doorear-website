@@ -72,7 +72,7 @@ export default async function BlogPostPage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }}
       />
       <BlogArticleHero post={post} />
-      <SectionShell tone='surface' bordered spacing='default'>
+      <SectionShell tone='surface' bordered spacing='compact'>
         <div className='marketing-container max-w-3xl'>
           <ScrollReveal>
             <div className='premium-glass-panel rounded-3xl border border-[var(--app-border)] p-8 shadow-sm md:p-10'>

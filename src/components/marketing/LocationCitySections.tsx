@@ -10,7 +10,7 @@ export default function LocationCitySections({
   location: LocationPage
 }) {
   return (
-    <SectionShell tone='surface' bordered spacing='default'>
+    <SectionShell tone='surface' bordered spacing='compact'>
       <div className='marketing-container max-w-4xl space-y-8'>
         <ScrollReveal>
           <PremiumCard as='div' glass className='p-7 md:p-8'>

@@ -1,6 +1,7 @@
 'use client'
 
-import { motion, useReducedMotion } from 'framer-motion'
+import { useSafeReducedMotion } from '@/lib/use-safe-reduced-motion'
+import { motion } from 'framer-motion'
 import { cn } from '@/lib/cn'
 import type { ReactNode } from 'react'
 
@@ -17,7 +18,7 @@ export default function ScrollReveal({
   delay = 0,
   y = 18,
 }: ScrollRevealProps) {
-  const reduceMotion = useReducedMotion()
+  const reduceMotion = useSafeReducedMotion()
   return (
     <motion.div
       className={cn(className)}

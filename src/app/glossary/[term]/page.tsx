@@ -13,6 +13,7 @@ import {
   breadcrumbJsonLd,
   definedTermJsonLd,
 } from '@/lib/seo-jsonld'
+import ArticleStackStory from '@/components/marketing/stories/ArticleStackStory'
 
 type Props = { params: Promise<{ term: string }> }
 
@@ -72,8 +73,18 @@ export default async function GlossaryTermPage({ params }: Props) {
         description={entry.shortDefinition}
         cta={{ href: '/contact', label: 'Book a demo' }}
         secondaryCta={{ href: '/glossary', label: 'All terms' }}
+        story={
+          <ArticleStackStory
+            title='Related terms'
+            badge='Glossary'
+            readingLabel='Term'
+            items={[entry, ...(entry.relatedSlugs ?? []).map((s) => getGlossaryBySlug(s)).filter((t): t is NonNullable<typeof t> => Boolean(t)), ...glossaryTerms.filter((t) => t.slug !== entry.slug && !(entry.relatedSlugs ?? []).includes(t.slug))]
+              .slice(0, 5)
+              .map((t) => ({ tag: t.term, title: t.shortDefinition }))}
+          />
+        }
       />
-      <SectionShell tone='surface' bordered spacing='default'>
+      <SectionShell tone='surface' bordered spacing='compact'>
         <div className='marketing-container max-w-3xl'>
           <ScrollReveal>
             <div className='premium-glass-panel rounded-3xl border border-[var(--app-border)] p-8 md:p-10'>

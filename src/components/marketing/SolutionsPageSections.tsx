@@ -48,8 +48,8 @@ const secondary = [
 
 export default function SolutionsPageSections() {
   return (
-    <SectionShell tone='surface' bordered spacing='default'>
-      <div className='marketing-container space-y-14 md:space-y-16'>
+    <SectionShell tone='surface' bordered spacing='compact'>
+      <div className='marketing-container space-y-10 md:space-y-12'>
         <SectionHeading
           aigocy
           eyebrow='Primary audiences'

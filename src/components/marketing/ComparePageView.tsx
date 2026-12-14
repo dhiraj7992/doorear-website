@@ -1,5 +1,7 @@
 import Link from 'next/link'
 import CTABlock from '@/components/marketing/CTABlock'
+import MarketingPageHero from '@/components/marketing/MarketingPageHero'
+import CompareStory from '@/components/marketing/stories/CompareStory'
 import FAQSection from '@/components/marketing/FAQSection'
 import { ScrollReveal, SectionShell } from '@/components/marketing/primitives'
 import type { ComparePage } from '@/lib/compare-pages'
@@ -7,21 +9,23 @@ import type { ComparePage } from '@/lib/compare-pages'
 export default function ComparePageView({ page }: { page: ComparePage }) {
   return (
     <>
-      <SectionShell tone='surface' bordered spacing='default'>
+      <MarketingPageHero
+        eyebrow='Resources · Compare'
+        title={page.h1}
+        description={page.summary}
+        cta={{ href: '/contact', label: 'Book a demo' }}
+        secondaryCta={{ href: '/compare', label: 'All comparisons' }}
+        story={
+          <CompareStory
+            left={page.leftColumnLabel ?? 'Logistics OS (Doorear)'}
+            right={page.rightColumnLabel ?? 'Typical TMS'}
+            rows={page.comparisonRows}
+          />
+        }
+      />
+      <SectionShell tone='surface' bordered spacing='compact'>
         <div className='marketing-container max-w-4xl'>
-          <ScrollReveal>
-            <p className='text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--app-muted)]'>
-              Compare
-            </p>
-            <h1 className='mt-3 text-3xl font-bold tracking-tight text-[var(--app-foreground)] md:text-4xl'>
-              {page.h1}
-            </h1>
-            <p className='mt-6 text-lg leading-relaxed text-[var(--app-muted)]'>
-              {page.summary}
-            </p>
-          </ScrollReveal>
-
-          <ScrollReveal className='mt-12 overflow-x-auto'>
+          <ScrollReveal className='overflow-x-auto'>
             <table className='w-full min-w-[520px] border-collapse text-left text-sm'>
               <thead>
                 <tr className='border-b border-[var(--app-border)]'>

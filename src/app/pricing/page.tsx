@@ -6,6 +6,7 @@ import { pricingFaqs } from '@/components/marketing/faq-content'
 import { getSiteUrl, SITE_NAME } from '@/components/marketing/site-config'
 import { faqJsonLdFromItems, pricingSoftwareJsonLd } from '@/lib/seo-jsonld'
 import { PRICING_PLANS } from '@/components/marketing/pricing-calculator-config'
+import PricingScaleStory from '@/components/marketing/stories/PricingScaleStory'
 
 export const metadata: Metadata = {
   title: 'Pricing + Plan & Usage Calculator',
@@ -67,9 +68,9 @@ export default function PricingPage() {
           </>
         }
         description='Use the calculator below to compare billing cycles, add users, shipment packs, and support SLA tiers. Everything updates in real time with no backend calls.'
-        motionVisual={{ variant: 'pricing' }}
-        imagePresentation='default'
         imageCaption='Interactive estimate for planning budgets and capacity.'
+        story={<PricingScaleStory />}
+        summary='Doorear has a 10-day Free trial, then Launch (₹499/month), Growth (₹9,999/month), Scale (₹24,999/month) and Enterprise (from ₹45,000/month). Annual billing saves 10%, and you can add users, shipment packs and support SLAs.'
       />
       <PricingCalculatorSection />
       <FAQSection items={pricingFaqs} title='Pricing FAQ' />

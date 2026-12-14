@@ -1,6 +1,7 @@
 'use client'
 
-import { useReducedMotion } from 'framer-motion'
+import { useSafeReducedMotion } from '@/lib/use-safe-reduced-motion'
+
 import { ScrollReveal, SectionShell } from './primitives'
 
 type LogoWordmark = {
@@ -29,7 +30,7 @@ function LogoPill({ label }: { label: string }) {
 }
 
 export default function TrustedByStrip() {
-  const reduceMotion = useReducedMotion()
+  const reduceMotion = useSafeReducedMotion()
   const row = [...logos, ...logos]
 
   return (

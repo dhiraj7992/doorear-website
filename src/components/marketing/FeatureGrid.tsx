@@ -85,7 +85,8 @@ export default function FeatureGrid({
             reveal={!interactive}
             hoverLift={!interactive}
             revealDelay={Math.min(i * 0.05, 0.35)}
-            className={cn('p-6 lg:p-7', interactive && 'studio-orbit-border h-full', !interactive && bentoClass)}>
+            outerClassName={!interactive ? bentoClass : undefined}
+            className={cn('p-6 lg:p-7', interactive && 'studio-orbit-border h-full', !interactive && 'h-full')}>
             <IconBadge icon={Icon} size='md' />
             <h3 className='mt-4 text-lg font-semibold tracking-tight text-[var(--app-foreground)]'>
               {item.title}

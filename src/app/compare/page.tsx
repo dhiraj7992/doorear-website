@@ -7,6 +7,7 @@ import { SITE_NAME } from '@/components/marketing/site-config'
 import { comparePages } from '@/lib/compare-pages'
 import { breadcrumbJsonLd } from '@/lib/seo-jsonld'
 import { safeJsonLdStringify } from '@/lib/safe-jsonld'
+import ArticleStackStory from '@/components/marketing/stories/ArticleStackStory'
 
 export const metadata: Metadata = {
   title: 'Compare — Logistics Software & Marketplace',
@@ -40,15 +41,18 @@ export default function CompareHubPage() {
           </>
         }
         description='Side-by-side guides for operators evaluating a logistics operating system, TMS, courier software, or consumer shipping aggregators.'
-        image={{
-          src: '/images/marketing/page-solutions.jpg',
-          alt: 'Doorear compare hub',
-        }}
-        imagePresentation='default'
         cta={{ href: '/contact', label: 'Book a demo' }}
         secondaryCta={{ href: '/learn', label: 'Learn guides' }}
+        story={
+          <ArticleStackStory
+            title='Compare approaches'
+            badge='Side-by-side'
+            readingLabel='Comparing'
+            items={comparePages.map((p) => ({ tag: 'Compare', title: p.h1, meta: `${p.comparisonRows.length} aspects compared` }))}
+          />
+        }
       />
-      <SectionShell tone='card' bordered spacing='default'>
+      <SectionShell tone='card' bordered spacing='compact'>
         <div className='marketing-container max-w-3xl'>
           <ScrollReveal>
             <ul className='space-y-5'>

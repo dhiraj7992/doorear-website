@@ -1,9 +1,9 @@
 'use client'
 
+import { useSafeReducedMotion } from '@/lib/use-safe-reduced-motion'
 import {
   motion,
   useMotionValue,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
@@ -32,7 +32,7 @@ const chips = [
 ]
 
 export default function HomeHero() {
-  const reduce = useReducedMotion()
+  const reduce = useSafeReducedMotion()
   const sectionRef = useRef<HTMLElement>(null)
 
   // Scroll: the 3D stage flattens and recedes as the hero leaves the viewport.

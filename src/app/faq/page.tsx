@@ -5,6 +5,7 @@ import MarketingPageHero from '@/components/marketing/MarketingPageHero'
 import { SITE_NAME } from '@/components/marketing/site-config'
 import { faqCategories, getAllFaqsFlat } from '@/lib/geo-faq-hub'
 import { breadcrumbJsonLd, faqJsonLdFromItems } from '@/lib/seo-jsonld'
+import ChatStory from '@/components/marketing/stories/ChatStory'
 
 export const metadata: Metadata = {
   title: 'FAQ — Logistics Marketplace & Operating System',
@@ -44,13 +45,20 @@ export default function FaqPage() {
           </>
         }
         description='Clear, quotable answers for operators, finance, and IT teams evaluating a logistics marketplace and operating system in India.'
-        image={{
-          src: '/images/marketing/page-blog-ai.jpg',
-          alt: 'Doorear FAQ — logistics software questions',
-        }}
-        imagePresentation='default'
         cta={{ href: '/contact', label: 'Ask our team' }}
         secondaryCta={{ href: '/glossary', label: 'Glossary' }}
+        story={
+          <ChatStory
+            title='Ask Doorear'
+            badge='FAQ'
+            statusLabel='Quotable answers'
+            lines={allFaqs.slice(0, 2).flatMap((f) => [
+              { from: 'you' as const, text: f.q },
+              { from: 'doorear' as const, text: f.a.length > 150 ? `${f.a.slice(0, 147).trimEnd()}…` : f.a },
+            ])}
+            outcome={{ label: 'More answers', detail: `${allFaqs.length} answers across ${faqCategories.length} topics below` }}
+          />
+        }
       />
       <FaqHubSections categories={faqCategories} />
       <CTABlock

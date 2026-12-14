@@ -1,6 +1,7 @@
 'use client'
 
-import { motion, useReducedMotion } from 'framer-motion'
+import { useSafeReducedMotion } from '@/lib/use-safe-reduced-motion'
+import { motion } from 'framer-motion'
 
 export function MotionInView({
   children,
@@ -12,7 +13,7 @@ export function MotionInView({
   /** Stagger delay when multiple blocks animate in sequence */
   delay?: number
 }) {
-  const reduceMotion = useReducedMotion()
+  const reduceMotion = useSafeReducedMotion()
   return (
     <motion.div
       className={className}

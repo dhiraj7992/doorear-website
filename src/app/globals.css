@@ -869,3 +869,17 @@ body {
 .studio-route-dash { animation: studio-route-dash 1.2s linear infinite; }
 @keyframes studio-route-dash { to { stroke-dashoffset: -12; } }
 @media (prefers-reduced-motion: reduce) { .studio-route-dash { animation: none; } }
+
+/* Inner marketing pages reuse the studio hero; page titles keep their
+   existing aigocy-gradient-text markup but get the animated studio gradient. */
+.studio-page-hero .aigocy-gradient-text {
+  background: linear-gradient(100deg, var(--app-primary) 0%, #1d4ed8 30%, #6493ea 55%, #f59e0b 80%, var(--app-primary) 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: studio-gradient-pan 9s ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio-page-hero .aigocy-gradient-text { animation: none; }
+}

@@ -11,7 +11,7 @@ export default function GlossaryIndex({ terms }: { terms: GlossaryTerm[] }) {
   }, {})
 
   return (
-    <SectionShell tone='surface' bordered spacing='default'>
+    <SectionShell tone='surface' bordered spacing='compact'>
       <div className='marketing-container max-w-4xl'>
         <ScrollReveal>
           <p className='text-sm leading-relaxed text-[var(--app-muted)] md:text-base'>

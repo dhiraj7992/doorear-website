@@ -9,6 +9,7 @@ import { getSiteUrl, SITE_NAME } from '@/components/marketing/site-config'
 import { getLearnBySlug, learnPages } from '@/lib/learn-pages'
 import { breadcrumbJsonLd } from '@/lib/seo-jsonld'
 import { safeJsonLdStringify } from '@/lib/safe-jsonld'
+import BeforeAfterStory from '@/components/marketing/stories/BeforeAfterStory'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -73,13 +74,17 @@ export default async function LearnGuidePage({ params }: Props) {
           </>
         }
         description={page.intro}
-        image={{
-          src: page.heroImage ?? '/images/marketing/page-solutions.jpg',
-          alt: `${page.metaTitle} — Doorear`,
-        }}
-        imagePresentation='default'
         cta={{ href: '/contact', label: 'Discuss your rollout' }}
         secondaryCta={{ href: '/solutions', label: 'View solutions' }}
+        story={
+          <BeforeAfterStory
+            title={page.metaTitle.split('|')[0].trim()}
+            badge='Guide'
+            icon='doc'
+            pains={page.painPoints}
+            fixes={page.benefits}
+          />
+        }
       />
       <SolutionAudienceSections solution={page} />
       <RelatedGuidesSection slugs={page.relatedBlogSlugs} title='Related articles' />

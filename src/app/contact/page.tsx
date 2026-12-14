@@ -6,6 +6,7 @@ import {
   getSiteUrl,
   SITE_NAME,
 } from '@/components/marketing/site-config'
+import ChatStory from '@/components/marketing/stories/ChatStory'
 
 export const metadata: Metadata = {
   title: 'Contact Sales — Book a Demo',
@@ -66,14 +67,23 @@ export default function ContactPage() {
           </>
         }
         extra='We respond with concrete next steps and honest scope—not generic brochures or integration promises your tenant has not deployed.'
-        image={{
-          src: '/images/marketing/web-ops-5.jpg',
-          alt: 'Open communication and partnership — contact Doorear',
-        }}
-        imagePresentation='default'
         imageCaption='Sales & onboarding for Indian courier and 3PL operators—branch rollouts, MIS workshops, and finance alignment.'
         cta={{ href: '#contact-form', label: 'Send a message' }}
         secondaryCta={{ href: APP_SIGNUP_URL, label: 'Get Started' }}
+        story={
+          <ChatStory
+            title='Talk to Doorear'
+            badge='Demo request'
+            lines={[
+              { from: 'you', text: 'We run 12 branches and about 3,000 shipments a month. Can Doorear fit?' },
+              { from: 'doorear', text: 'Yes. Let’s map your branches, seats and shipment limits to a plan first.' },
+              { from: 'you', text: 'We also need GST-ready billing and branch-wise MIS.' },
+              { from: 'doorear', text: 'Both are built in. We’ll show them on a walkthrough with your hub set.' },
+            ]}
+            outcome={{ label: 'Next step', detail: 'Live walkthrough booked with your rollout plan' }}
+          />
+        }
+        summary='Contact Doorear to book a demo or get a quote. Share your branches, booking volumes and seat count, and the team will map them to Standard, Enterprise or a Custom plan with concrete next steps.'
       />
       <ContactPageSections />
     </>

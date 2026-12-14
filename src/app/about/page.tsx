@@ -3,6 +3,7 @@ import CTABlock from '@/components/marketing/CTABlock'
 import MarketingPageHero from '@/components/marketing/MarketingPageHero'
 import { AboutBeliefsSection, AboutPillarsSection } from '@/components/marketing/AboutPageSections'
 import { getSiteUrl, SITE_NAME } from '@/components/marketing/site-config'
+import UnifyStory from '@/components/marketing/stories/UnifyStory'
 
 export const metadata: Metadata = {
   title: 'About Doorear — Courier & Logistics Platform',
@@ -68,10 +69,10 @@ export default function AboutPage() {
           </>
         }
         extra='Our mission: give mid-market and growing Indian networks operational discipline without rigid tools that ignore branch reality, PIN coverage, or how finance closes the month.'
-        motionVisual={{ variant: 'profileAccount' }}
-        imagePresentation='default'
         imageCaption='Transparent partnerships with operators: software that respects how your network actually runs.'
         cta={{ href: '/contact', label: 'Talk to us' }}
+        story={<UnifyStory />}
+        summary='Doorear exists so courier, 3PL and logistics teams in India can replace spreadsheets, chat groups and separate billing tools with one cloud platform for bookings, hubs, delivery, MIS and GST-aware accounts.'
       />
       <AboutPillarsSection />
       <AboutBeliefsSection />

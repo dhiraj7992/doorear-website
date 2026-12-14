@@ -2,6 +2,7 @@
 
 import { cn } from '@/lib/cn'
 import ScrollReveal from './primitives/ScrollReveal'
+import { WordReveal } from './home/fx'
 
 type SectionHeadingProps = {
   eyebrow?: string
@@ -40,7 +41,7 @@ export default function SectionHeading({
             ? 'text-3xl sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]'
             : 'mt-2 text-3xl sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]'
         )}>
-        {title}
+        <WordReveal text={title} />
       </h2>
       {description ? (
         <p className='mt-4 text-base leading-relaxed text-[var(--app-muted)] md:text-lg md:leading-relaxed'>

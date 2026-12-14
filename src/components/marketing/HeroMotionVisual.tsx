@@ -1,6 +1,7 @@
 'use client'
 
-import { motion, useReducedMotion } from 'framer-motion'
+import { useSafeReducedMotion } from '@/lib/use-safe-reduced-motion'
+import { motion } from 'framer-motion'
 import { AlertTriangle, Bot, CheckCircle2, Radar, Route, Sparkles } from 'lucide-react'
 
 function StatChip({
@@ -38,7 +39,7 @@ function StatChip({
 }
 
 export default function HeroMotionVisual() {
-  const reduceMotion = useReducedMotion()
+  const reduceMotion = useSafeReducedMotion()
 
   return (
     <div className='relative w-full overflow-hidden rounded-2xl border border-[var(--app-border)] bg-gradient-to-b from-white to-slate-50 shadow-[0_28px_75px_-44px_rgba(15,23,42,0.5)]'>

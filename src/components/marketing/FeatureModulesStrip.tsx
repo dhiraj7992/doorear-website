@@ -4,7 +4,7 @@ import { featurePages } from '@/lib/feature-pages'
 
 export default function FeatureModulesStrip() {
   return (
-    <SectionShell tone='card' bordered spacing='default'>
+    <SectionShell tone='card' bordered spacing='compact'>
       <div className='marketing-container'>
         <ScrollReveal>
           <h2 className='text-2xl font-bold text-[var(--app-foreground)]'>

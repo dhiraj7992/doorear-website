@@ -65,7 +65,7 @@ export function LocationsIndexSections({
   buyerPersonas,
 }: Props) {
   return (
-    <SectionShell tone='surface' bordered spacing='default'>
+    <SectionShell tone='surface' bordered spacing='compact'>
       <div className='marketing-container'>
         <LocationsPersonasCard buyerPersonas={buyerPersonas} />
         <LocationsCityGrid locations={locations} />

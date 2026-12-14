@@ -94,7 +94,7 @@ export default function PricingCalculatorSection() {
   }, [billingCycle, extraUsers, packQuantity, selectedPack, selectedPlan, selectedSupportTier])
 
   return (
-    <SectionShell tone='surface' bordered spacing='default'>
+    <SectionShell tone='surface' bordered spacing='compact'>
       <div className='marketing-container'>
         <SectionHeading
           aigocy

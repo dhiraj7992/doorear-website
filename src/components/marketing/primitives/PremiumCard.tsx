@@ -1,6 +1,6 @@
 'use client'
 
-import { motion, useReducedMotion } from 'framer-motion'
+import { DepthReveal, TiltCard } from '../home/fx'
 import { cn } from '@/lib/cn'
 import type { ComponentPropsWithoutRef, ElementType, ReactNode } from 'react'
 
@@ -8,6 +8,8 @@ type PremiumCardProps<T extends ElementType = 'article'> = {
   as?: T
   children: ReactNode
   className?: string
+  /** Classes for the outermost wrapper (e.g. grid spans) when the card is wrapped for tilt/reveal. */
+  outerClassName?: string
   glass?: boolean
   hoverLift?: boolean
   reveal?: boolean
@@ -23,12 +25,13 @@ const glassClasses =
 const solidClasses = 'bg-[var(--app-card)]'
 
 const hoverClasses =
-  'hover:-translate-y-0.5 hover:border-[var(--app-primary)]/25 hover:shadow-lg hover:shadow-[var(--app-primary)]/10'
+  'h-full hover:border-[var(--app-primary)]/25 hover:shadow-xl hover:shadow-[var(--app-primary)]/12'
 
 export default function PremiumCard<T extends ElementType = 'article'>({
   as,
   children,
   className,
+  outerClassName,
   glass = false,
   hoverLift = true,
   reveal = false,
@@ -36,7 +39,6 @@ export default function PremiumCard<T extends ElementType = 'article'>({
   ...props
 }: PremiumCardProps<T>) {
   const Component = (as ?? 'article') as ElementType
-  const reduceMotion = useReducedMotion()
 
   const card = (
     <Component
@@ -44,6 +46,7 @@ export default function PremiumCard<T extends ElementType = 'article'>({
         baseClasses,
         glass ? glassClasses : solidClasses,
         hoverLift && hoverClasses,
+        !hoverLift && !reveal && outerClassName,
         className
       )}
       {...props}>
@@ -55,18 +58,20 @@ export default function PremiumCard<T extends ElementType = 'article'>({
     </Component>
   )
 
-  if (!reveal) return card
+  // Hoverable cards tilt in 3D toward the cursor (fine pointers only, off for reduced motion).
+  const body = hoverLift ? (
+    <TiltCard max={6} className={cn('h-full', !reveal && outerClassName)}>
+      {card}
+    </TiltCard>
+  ) : (
+    card
+  )
+
+  if (!reveal) return body
 
   return (
-    <motion.div
-      initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-48px' }}
-      transition={{
-        duration: 0.45,
-        delay: reduceMotion ? 0 : revealDelay,
-      }}>
-      {card}
-    </motion.div>
+    <DepthReveal className={cn('h-full', outerClassName)} delay={revealDelay}>
+      {body}
+    </DepthReveal>
   )
 }

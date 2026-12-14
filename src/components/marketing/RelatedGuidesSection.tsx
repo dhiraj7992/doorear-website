@@ -23,7 +23,7 @@ export default function RelatedGuidesSection({
   if (guides.length === 0) return null
 
   return (
-    <SectionShell tone='card' bordered spacing='default'>
+    <SectionShell tone='card' bordered spacing='compact'>
       <div className='marketing-container max-w-3xl'>
         <ScrollReveal>
           <h2 className='text-2xl font-bold text-[var(--app-foreground)]'>{title}</h2>
