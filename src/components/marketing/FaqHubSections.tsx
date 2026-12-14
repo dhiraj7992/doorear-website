@@ -15,7 +15,7 @@ export default function FaqHubSections({ categories }: Props) {
   )
 
   return (
-    <SectionShell tone='surface' bordered spacing='default'>
+    <SectionShell tone='surface' bordered spacing='compact'>
       <div className='marketing-container max-w-3xl'>
         <ScrollReveal>
           <p className='text-sm leading-relaxed text-[var(--app-muted)]'>

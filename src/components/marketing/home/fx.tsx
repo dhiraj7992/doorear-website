@@ -1,5 +1,6 @@
 'use client'
 
+import { useSafeReducedMotion } from '@/lib/use-safe-reduced-motion'
 /**
  * Homepage motion primitives: 3D tilt cards, cursor spotlights, scroll progress,
  * and scroll-linked reveals. Every effect is disabled for prefers-reduced-motion
@@ -10,7 +11,6 @@ import {
   motion,
   useMotionTemplate,
   useMotionValue,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
@@ -46,7 +46,7 @@ export function TiltCard({
   glare?: boolean
   dark?: boolean
 }) {
-  const reduce = useReducedMotion()
+  const reduce = useSafeReducedMotion()
   const fine = useFinePointer()
   const enabled = !reduce && fine
   const ref = useRef<HTMLDivElement>(null)
@@ -109,7 +109,7 @@ export function Spotlight({
   color?: string
   size?: number
 }) {
-  const reduce = useReducedMotion()
+  const reduce = useSafeReducedMotion()
   const x = useMotionValue(-1000)
   const y = useMotionValue(-1000)
   const bg = useMotionTemplate`radial-gradient(${size}px circle at ${x}px ${y}px, ${color}, transparent 65%)`
@@ -161,7 +161,7 @@ export function DepthReveal({
   className?: string
   delay?: number
 }) {
-  const reduce = useReducedMotion()
+  const reduce = useSafeReducedMotion()
   return (
     <div className={cn('[perspective:1200px]', className)}>
       <motion.div
@@ -187,7 +187,7 @@ export function WordReveal({
   className?: string
   delay?: number
 }) {
-  const reduce = useReducedMotion()
+  const reduce = useSafeReducedMotion()
   const words = text.split(' ')
   if (reduce) return <span className={className}>{text}</span>
   // In-view is observed on the parent: the words start clipped by their masks,
@@ -223,7 +223,7 @@ export function ParallaxY({
   className?: string
   distance?: number
 }) {
-  const reduce = useReducedMotion()
+  const reduce = useSafeReducedMotion()
   const ref = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
   const y = useTransform(scrollYProgress, [0, 1], [distance, -distance])

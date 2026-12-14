@@ -1,8 +1,9 @@
 'use client'
 
+import { useSafeReducedMotion } from '@/lib/use-safe-reduced-motion'
 import Image from 'next/image'
 import Link from 'next/link'
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
 import { BarChart3, ShieldCheck, Truck, TrendingUp } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { SectionShell } from '../primitives'
@@ -56,7 +57,7 @@ const screens = [
 ] as const
 
 export default function HomeProductShowcase() {
-  const reduce = useReducedMotion()
+  const reduce = useSafeReducedMotion()
   const [active, setActive] = useState(0)
   const stageRef = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: stageRef, offset: ['start end', 'center center'] })

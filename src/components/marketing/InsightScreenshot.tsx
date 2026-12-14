@@ -1,8 +1,9 @@
 'use client'
 
+import { useSafeReducedMotion } from '@/lib/use-safe-reduced-motion'
 import type { ReactNode } from 'react'
 import Image from 'next/image'
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import ProductMotionVisual, { type ProductMotionVariant } from './ProductMotionVisual'
 
 /** Preserves the product’s left navigation rail in screenshots (SaaS “full UI” previews). */
@@ -94,7 +95,7 @@ export function InsightSpotlightBlock({
   children?: ReactNode
   flush?: boolean
 }) {
-  const reduceMotion = useReducedMotion()
+  const reduceMotion = useSafeReducedMotion()
   const copy = (
     <div className='flex flex-col justify-center'>
       <p className='text-[10px] font-semibold uppercase tracking-wider text-[var(--app-muted)]'>

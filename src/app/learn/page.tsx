@@ -7,6 +7,7 @@ import { getSiteUrl, SITE_NAME } from '@/components/marketing/site-config'
 import { learnPages } from '@/lib/learn-pages'
 import { breadcrumbJsonLd } from '@/lib/seo-jsonld'
 import { safeJsonLdStringify } from '@/lib/safe-jsonld'
+import ArticleStackStory from '@/components/marketing/stories/ArticleStackStory'
 
 export const metadata: Metadata = {
   title: 'Learn — Logistics Marketplace & Operations Guides',
@@ -53,13 +54,15 @@ export default function LearnHubPage() {
           </>
         }
         description='Pillar guides on logistics operating systems, courier operations, and procurement—written for Indian B2B networks evaluating Doorear.'
-        image={{
-          src: '/images/marketing/page-blog-ai.jpg',
-          alt: 'Doorear learn hub — logistics guides',
-        }}
-        imagePresentation='default'
         cta={{ href: '/contact', label: 'Book a demo' }}
         secondaryCta={{ href: '/blog', label: 'Read blog' }}
+        story={
+          <ArticleStackStory
+            title='Doorear learn hub'
+            badge='Pillar guides'
+            items={learnPages.map((p) => ({ tag: p.eyebrow.replace(/^.*·\s*/, ''), title: `${p.title} ${p.titleHighlight}`, meta: 'Pillar guide' }))}
+          />
+        }
       />
       <SolutionPagesGrid
         pages={learnPages}

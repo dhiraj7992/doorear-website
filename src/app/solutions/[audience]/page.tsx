@@ -11,6 +11,7 @@ import {
   getSolutionBySlug,
   solutionPages,
 } from '@/lib/solution-pages'
+import BeforeAfterStory from '@/components/marketing/stories/BeforeAfterStory'
 
 type Props = { params: Promise<{ audience: string }> }
 
@@ -76,13 +77,17 @@ export default async function SolutionAudiencePage({ params }: Props) {
           </>
         }
         description={solution.intro}
-        image={{
-          src: solution.heroImage ?? '/images/marketing/page-solutions.jpg',
-          alt: `${solution.metaTitle} — Doorear logistics platform`,
-        }}
-        imagePresentation='default'
         cta={{ href: '/contact', label: 'Discuss your rollout' }}
         secondaryCta={{ href: '/pricing', label: 'View pricing' }}
+        story={
+          <BeforeAfterStory
+            title={solution.metaTitle.split('|')[0].trim()}
+            badge='Solution'
+            icon='network'
+            pains={solution.painPoints}
+            fixes={solution.benefits}
+          />
+        }
       />
       <SolutionAudienceSections solution={solution} />
       <RelatedGuidesSection

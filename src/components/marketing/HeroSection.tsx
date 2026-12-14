@@ -1,7 +1,8 @@
 'use client'
 
+import { useSafeReducedMotion } from '@/lib/use-safe-reduced-motion'
 import { LinkButton } from '@/components/ui'
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import {
   ArrowRight,
   Bot,
@@ -15,7 +16,7 @@ import HeroFloatingVisual from './HeroFloatingVisual'
 import { APP_SIGNUP_URL } from './site-config'
 
 export default function HeroSection() {
-  const reduceMotion = useReducedMotion()
+  const reduceMotion = useSafeReducedMotion()
 
   return (
     <section className='home-hero-compact aigocy-hero-shell relative overflow-hidden border-b border-[var(--app-border)]/50'>

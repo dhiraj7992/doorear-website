@@ -16,6 +16,7 @@ import {
 import SectionHeading from '@/components/marketing/SectionHeading'
 import FeatureGrid from '@/components/marketing/FeatureGrid'
 import CTABlock from '@/components/marketing/CTABlock'
+import ModuleConsoleStory from '@/components/marketing/stories/ModuleConsoleStory'
 import MarketingPageHero from '@/components/marketing/MarketingPageHero'
 import { IconBadge, PremiumCard, ScrollReveal, SectionShell } from '@/components/marketing/primitives'
 import {
@@ -184,9 +185,8 @@ export default function FeaturesPageView() {
             navigation included—followed by the full capability matrix.
           </>
         }
-        motionVisual={{ variant: 'ops' }}
-        imagePresentation='default'
-        imageCaption='Operational MIS: pipeline health, delays, and branch throughput—the kind of screen leadership and hub heads use in daily standups.'
+        story={<ModuleConsoleStory />}
+        summary='Doorear is logistics management software that connects booking, bags and manifests, hub operations, delivery runs, MIS, GST-aware accounts and role-based access for Indian courier and 3PL teams in one multi-tenant workspace.'
         cta={{ href: '/contact', label: 'Book a feature walkthrough' }}
       />
 

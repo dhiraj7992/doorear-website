@@ -8,6 +8,7 @@ import { getSiteUrl, SITE_NAME } from '@/components/marketing/site-config'
 import { integrationsPage } from '@/lib/integrations-page'
 import { breadcrumbJsonLd } from '@/lib/seo-jsonld'
 import { safeJsonLdStringify } from '@/lib/safe-jsonld'
+import BeforeAfterStory from '@/components/marketing/stories/BeforeAfterStory'
 
 export const metadata: Metadata = {
   title: integrationsPage.metaTitle,
@@ -55,13 +56,17 @@ export default function IntegrationsPage() {
           </>
         }
         description={integrationsPage.intro}
-        image={{
-          src: integrationsPage.heroImage ?? '/images/marketing/page-features-ai.jpg',
-          alt: `${integrationsPage.metaTitle} — Doorear`,
-        }}
-        imagePresentation='default'
         cta={{ href: '/contact', label: 'Discuss integrations' }}
         secondaryCta={{ href: '/features', label: 'View features' }}
+        story={
+          <BeforeAfterStory
+            title='Integrations that extend your system of record'
+            badge='Integrations'
+            icon='plug'
+            pains={integrationsPage.painPoints}
+            fixes={integrationsPage.benefits}
+          />
+        }
       />
       <SolutionAudienceSections solution={integrationsPage} />
       <RelatedGuidesSection

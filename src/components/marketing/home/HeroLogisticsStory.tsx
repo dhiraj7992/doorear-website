@@ -1,11 +1,11 @@
 'use client'
 
+import { useSafeReducedMotion } from '@/lib/use-safe-reduced-motion'
 import {
   animate,
   motion,
   useMotionValue,
   useMotionValueEvent,
-  useReducedMotion,
 } from 'framer-motion'
 import {
   Bot,
@@ -82,7 +82,7 @@ const TRAVEL = 1.7
 const DWELL = 1.5
 
 export default function HeroLogisticsStory() {
-  const reduce = useReducedMotion()
+  const reduce = useSafeReducedMotion()
   const pathRef = useRef<SVGPathElement>(null)
   const [stopAt, setStopAt] = useState<number[]>([0, 0.25, 0.5, 0.75, 1])
   const [step, setStep] = useState(reduce ? STOPS.length - 1 : 0)
@@ -126,6 +126,7 @@ export default function HeroLogisticsStory() {
   useEffect(() => {
     if (reduce) {
       progress.set(1)
+      setStep(STOPS.length - 1)
       return
     }
     let cancelled = false

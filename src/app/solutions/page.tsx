@@ -10,6 +10,7 @@ import {
   audienceSolutionPages,
   capabilitySolutionPages,
 } from '@/lib/solution-pages'
+import HubSpokeStory from '@/components/marketing/stories/HubSpokeStory'
 
 export const metadata: Metadata = {
   title: 'Logistics Marketplace & 3PL Solutions for Supply Chain Teams',
@@ -91,10 +92,20 @@ export default function SolutionsPage() {
             subscription economics in one unified workspace.
           </>
         }
-        motionVisual={{ variant: 'companySetup' }}
-        imagePresentation='default'
-        imageCaption='Hub & inward operations: queues, handoffs, and execution views supervisors use before SLAs slip.'
         cta={{ href: '/contact', label: 'Discuss your branch model' }}
+        story={
+          <HubSpokeStory
+            title='One marketplace, every role'
+            badge='4 audiences'
+            nodes={[
+              { icon: 'factory', label: 'Manufacturers', detail: 'Outbound freight, hub handoffs and distributor deliveries on one branch-aware system.' },
+              { icon: 'cart', label: 'eCommerce', detail: 'Bookings with PIN checks, delivery runs and POD tied back to every order.' },
+              { icon: 'truck', label: 'Transporters', detail: 'Linehaul manifests, inward scans and lane performance in shared MIS.' },
+              { icon: 'hub', label: '3PL operators', detail: 'Multi-client, multi-branch execution with roles, billing and accountability.' },
+            ]}
+          />
+        }
+        summary='Doorear is a logistics marketplace and operating system where manufacturers, eCommerce brands, transporters and 3PL operators in India run bookings, hub execution, delivery and MIS in one multi-branch workspace.'
       />
       <SolutionPagesGrid
         pages={capabilitySolutionPages}

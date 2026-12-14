@@ -9,6 +9,7 @@ import {
 } from '@/lib/location-pages'
 import { getSiteUrl, SITE_NAME } from '@/components/marketing/site-config'
 import { breadcrumbJsonLd } from '@/lib/seo-jsonld'
+import HubNetworkStory from '@/components/marketing/stories/HubNetworkStory'
 
 type Props = {
   params: Promise<{ city: string }>
@@ -89,12 +90,8 @@ export default async function LocationCityPage({ params }: Props) {
         }
         description={`Doorear helps operators in ${location.city} run bookings, hub operations, delivery runs, and MIS in one branch-aware platform.`}
         extra={`Designed for ${location.titleQualifier}.`}
-        image={{
-          src: '/images/marketing/web-ops-3.jpg',
-          alt: `${location.city} courier and logistics operations workflow`,
-        }}
-        imagePresentation='default'
         cta={{ href: '/contact', label: `Book ${location.city} demo` }}
+        story={<HubNetworkStory focus={location.slug} />}
       />
       <LocationCitySections location={location} />
     </>

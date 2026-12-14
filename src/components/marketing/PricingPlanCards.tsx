@@ -1,7 +1,8 @@
 'use client'
 
+import { useSafeReducedMotion } from '@/lib/use-safe-reduced-motion'
 import Link from 'next/link'
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { ArrowUpRight, Crown, Mail } from 'lucide-react'
 import { LinkButton, marketingPricingOutlineClasses } from '@/components/ui'
 import { cn } from '@/lib/cn'
@@ -21,7 +22,7 @@ export type PricingPlan = {
 type Props = { plans: PricingPlan[] }
 
 export default function PricingPlanCards({ plans }: Props) {
-  const reduceMotion = useReducedMotion()
+  const reduceMotion = useSafeReducedMotion()
 
   return (
     <div className='grid gap-6 lg:grid-cols-4'>

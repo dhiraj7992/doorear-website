@@ -1,6 +1,7 @@
 'use client'
 
-import { motion, useReducedMotion } from 'framer-motion'
+import { useSafeReducedMotion } from '@/lib/use-safe-reduced-motion'
+import { motion } from 'framer-motion'
 import {
   BadgeCheck,
   Bot,
@@ -128,7 +129,7 @@ export default function ProductMotionVisual({
   variant: ProductMotionVariant
   aspectClassName?: string
 }) {
-  const reduceMotion = useReducedMotion()
+  const reduceMotion = useSafeReducedMotion()
   const copy = variantCopy[variant]
 
   return (

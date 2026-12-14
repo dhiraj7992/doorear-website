@@ -11,6 +11,7 @@ import {
   getFeatureBySlug,
 } from '@/lib/feature-pages'
 import { breadcrumbJsonLd } from '@/lib/seo-jsonld'
+import BeforeAfterStory from '@/components/marketing/stories/BeforeAfterStory'
 
 type Props = { params: Promise<{ module: string }> }
 
@@ -76,13 +77,17 @@ export default async function FeatureModulePage({ params }: Props) {
           </>
         }
         description={feature.intro}
-        image={{
-          src: feature.heroImage ?? '/images/marketing/page-features.jpg',
-          alt: `${feature.metaTitle} — Doorear`,
-        }}
-        imagePresentation='default'
         cta={{ href: '/contact', label: 'See this module live' }}
         secondaryCta={{ href: '/features', label: 'All features' }}
+        story={
+          <BeforeAfterStory
+            title={feature.metaTitle.split('|')[0].trim()}
+            badge='Module'
+            icon='boxes'
+            pains={feature.painPoints}
+            fixes={feature.benefits}
+          />
+        }
       />
       <SolutionAudienceSections solution={feature} />
       <RelatedGuidesSection

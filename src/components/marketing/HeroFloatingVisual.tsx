@@ -1,7 +1,8 @@
 'use client'
 
+import { useSafeReducedMotion } from '@/lib/use-safe-reduced-motion'
 import Image from 'next/image'
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import {
   AlertTriangle,
   Bot,
@@ -46,7 +47,7 @@ function FloatStatCard({
 }
 
 export default function HeroFloatingVisual() {
-  const reduceMotion = useReducedMotion()
+  const reduceMotion = useSafeReducedMotion()
   const floatTransition = reduceMotion
     ? { duration: 0 }
     : { duration: 7, repeat: Infinity, ease: 'easeInOut' as const }

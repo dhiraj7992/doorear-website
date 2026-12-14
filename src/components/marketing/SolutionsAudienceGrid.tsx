@@ -30,7 +30,7 @@ export function SolutionPagesGrid({
 }: Props) {
   const Icon = ICONS[iconKey]
   return (
-    <SectionShell tone='surface' bordered spacing='default'>
+    <SectionShell tone='surface' bordered spacing='compact'>
       <div className='marketing-container'>
         <ScrollReveal>
           <h2 className='text-2xl font-bold text-[var(--app-foreground)] md:text-3xl'>

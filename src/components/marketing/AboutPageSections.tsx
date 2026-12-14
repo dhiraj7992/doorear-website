@@ -1,8 +1,9 @@
 'use client'
 
-import { Compass, HeartHandshake, Layers, Sparkles } from 'lucide-react'
+import { Ban, Compass, HeartHandshake, Layers, Palette, Sparkles, Target } from 'lucide-react'
+import { DarkTiltCard, StudioDarkBand } from '@/components/marketing/home/StudioDarkBand'
 import SectionHeading from '@/components/marketing/SectionHeading'
-import { AudienceCard, ScrollReveal, SectionShell } from '@/components/marketing/primitives'
+import { AudienceCard, SectionShell } from '@/components/marketing/primitives'
 import { SITE_NAME } from '@/components/marketing/site-config'
 
 const pillars = [
@@ -30,7 +31,7 @@ const pillars = [
 
 export function AboutPillarsSection() {
   return (
-    <SectionShell tone='surface' bordered spacing='default'>
+    <SectionShell tone='surface' bordered spacing='compact'>
       <div className='marketing-container'>
         <SectionHeading
           aigocy
@@ -39,7 +40,7 @@ export function AboutPillarsSection() {
           title='Principles behind the product'
           description={`These pillars keep ${SITE_NAME} aligned with courier operations on the ground—and with how enterprises in India evaluate and buy software.`}
         />
-        <div className='mt-14 grid gap-6 sm:grid-cols-2'>
+        <div className='mt-10 grid gap-5 sm:grid-cols-2'>
           {pillars.map((p, i) => (
             <AudienceCard key={p.title} {...p} revealDelay={0.05 * i} />
           ))}
@@ -50,10 +51,7 @@ export function AboutPillarsSection() {
 }
 
 export function AboutBeliefsSection() {
-  return (
-    <SectionShell tone='card' bordered spacing='default'>
-      <ScrollReveal className='marketing-container relative max-w-3xl space-y-10'>
-        {[
+  const blocks = [
           {
             title: 'What we believe',
             body: (
@@ -94,19 +92,23 @@ export function AboutBeliefsSection() {
               </>
             ),
           },
-        ].map((block) => (
-          <div
-            key={block.title}
-            className='premium-glass-panel rounded-2xl border border-[var(--app-border)] p-6 md:p-8'>
-            <h2 className='text-2xl font-bold text-[var(--app-foreground)]'>
-              {block.title}
-            </h2>
-            <p className='mt-4 text-base leading-relaxed text-[var(--app-muted)]'>
-              {block.body}
-            </p>
-          </div>
+        ]
+  const icons = [Target, Ban, Palette]
+  return (
+    <StudioDarkBand ariaLabel='What we believe'>
+      <SectionHeading
+        aigocy
+        eyebrow='Beliefs'
+        title='How we think about courier software'
+        description='Three commitments that shape what we build, what we promise, and how the product looks.'
+      />
+      <div className='mt-10 grid gap-5 md:grid-cols-3'>
+        {blocks.map((block, i) => (
+          <DarkTiltCard key={block.title} icon={icons[i]} title={block.title} titleAs='h2' delay={0.08 * i}>
+            <p>{block.body}</p>
+          </DarkTiltCard>
         ))}
-      </ScrollReveal>
-    </SectionShell>
+      </div>
+    </StudioDarkBand>
   )
 }

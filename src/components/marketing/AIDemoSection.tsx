@@ -1,7 +1,8 @@
 'use client'
 
+import { useSafeReducedMotion } from '@/lib/use-safe-reduced-motion'
 import { useMemo, useState } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { AlertTriangle, Bot, CheckCircle2, Radar, Route, Sparkles } from 'lucide-react'
 import { LinkButton } from '@/components/ui'
 import SectionHeading from './SectionHeading'
@@ -95,7 +96,7 @@ function toneClass(tone?: 'ok' | 'warn' | 'muted') {
 }
 
 export default function AIDemoSection() {
-  const reduceMotion = useReducedMotion()
+  const reduceMotion = useSafeReducedMotion()
   const [active, setActive] = useState(baseSteps[0].key)
 
   const steps = useMemo(() => baseSteps, [])

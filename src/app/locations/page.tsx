@@ -3,6 +3,7 @@ import MarketingPageHero from '@/components/marketing/MarketingPageHero'
 import { LocationsIndexSections } from '@/components/marketing/LocationsPageGrid'
 import { locationPages } from '@/lib/location-pages'
 import { SITE_NAME } from '@/components/marketing/site-config'
+import HubNetworkStory from '@/components/marketing/stories/HubNetworkStory'
 
 const buyerPersonas = [
   'Operations Head / COO (courier networks)',
@@ -38,12 +39,9 @@ export default function LocationsIndexPage() {
         }
         description='Choose your city to see how Doorear aligns booking, hubs, delivery runs, and MIS for branch-heavy courier and 3PL networks.'
         extra='Each city page speaks to real lane pressure, branch coordination, and SLA expectations in that market. Use these pages to evaluate rollout fit, then map branches, users, and shipment limits with our team before go-live.'
-        image={{
-          src: '/images/marketing/web-ops-2.jpg',
-          alt: 'Indian city operations and branch rollout planning',
-        }}
-        imagePresentation='default'
         cta={{ href: '/contact', label: 'Discuss your rollout' }}
+        story={<HubNetworkStory />}
+        summary='Doorear is courier and logistics management software for branch-heavy networks in Indian cities such as Delhi, Mumbai and Bangalore, giving each branch its own bookings, hub operations, delivery runs and MIS inside one multi-branch workspace.'
       />
       <LocationsIndexSections
         locations={locationPages}

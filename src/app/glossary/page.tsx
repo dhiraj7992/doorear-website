@@ -4,6 +4,7 @@ import GlossaryIndex from '@/components/marketing/GlossaryIndex'
 import { SITE_NAME } from '@/components/marketing/site-config'
 import { glossaryTerms } from '@/lib/glossary-terms'
 import { breadcrumbJsonLd, definedTermSetJsonLd } from '@/lib/seo-jsonld'
+import ArticleStackStory from '@/components/marketing/stories/ArticleStackStory'
 
 export const metadata: Metadata = {
   title: 'Logistics Glossary — Courier & Supply Chain Terms',
@@ -43,13 +44,16 @@ export default function GlossaryPage() {
           </>
         }
         description='Authoritative definitions for terms AI assistants and buyers use when evaluating logistics software in India.'
-        image={{
-          src: '/images/marketing/page-features-ai.jpg',
-          alt: 'Doorear logistics glossary',
-        }}
-        imagePresentation='default'
         cta={{ href: '/faq', label: 'View FAQ' }}
         secondaryCta={{ href: '/blog', label: 'Blog guides' }}
+        story={
+          <ArticleStackStory
+            title='Logistics glossary'
+            badge='Definitions'
+            readingLabel='Term'
+            items={glossaryTerms.map((t) => ({ tag: t.term, title: t.shortDefinition }))}
+          />
+        }
       />
       <GlossaryIndex terms={glossaryTerms} />
     </>

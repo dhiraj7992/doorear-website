@@ -24,7 +24,7 @@ const bullets = [
 
 export default function ContactPageSections() {
   return (
-    <SectionShell tone='surface' bordered spacing='default'>
+    <SectionShell tone='surface' bordered spacing='compact'>
       <div className='marketing-container'>
         <div className='grid gap-6 lg:grid-cols-3'>
           {bullets.map((b, i) => {
@@ -43,7 +43,7 @@ export default function ContactPageSections() {
           })}
         </div>
 
-        <ScrollReveal className='mx-auto mt-14 max-w-2xl' delay={0.08}>
+        <ScrollReveal className='mx-auto mt-10 max-w-2xl' delay={0.08}>
           <div
             id='contact-form'
             className='premium-glass-panel scroll-mt-28 rounded-3xl border border-[var(--app-border)] p-8 shadow-lg shadow-slate-900/5 md:p-10'>
