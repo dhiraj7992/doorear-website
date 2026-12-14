@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import DepthGuideSection from '@/components/marketing/DepthGuideSection'
+import { getDepthGuide } from '@/lib/depth-guides'
 import { notFound } from 'next/navigation'
 import CTABlock from '@/components/marketing/CTABlock'
 import MarketingPageHero from '@/components/marketing/MarketingPageHero'
@@ -42,6 +44,7 @@ export default async function SolutionAudiencePage({ params }: Props) {
   const solution = getSolutionBySlug(audience)
   if (!solution) notFound()
 
+  const guide = getDepthGuide(`solutions/${solution.slug}`)
   const siteUrl = getSiteUrl()
   const breadcrumbs = breadcrumbJsonLd([
     { name: 'Home', path: '/' },
@@ -90,6 +93,7 @@ export default async function SolutionAudiencePage({ params }: Props) {
         }
       />
       <SolutionAudienceSections solution={solution} />
+      {guide && <DepthGuideSection guide={guide} />}
       <RelatedGuidesSection
         slugs={solution.relatedBlogSlugs}
         title='Guides for this audience'

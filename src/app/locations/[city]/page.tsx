@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import DepthGuideSection from '@/components/marketing/DepthGuideSection'
+import { getDepthGuide } from '@/lib/depth-guides'
 import { notFound } from 'next/navigation'
 import MarketingPageHero from '@/components/marketing/MarketingPageHero'
 import LocationCitySections from '@/components/marketing/LocationCitySections'
@@ -67,6 +69,7 @@ export default async function LocationCityPage({ params }: Props) {
   const location = getLocationBySlug(city)
   if (!location) notFound()
 
+  const guide = getDepthGuide(`locations/${location.slug}`)
   const breadcrumbs = breadcrumbJsonLd([
     { name: 'Home', path: '/' },
     { name: 'Locations', path: '/locations' },
@@ -93,6 +96,7 @@ export default async function LocationCityPage({ params }: Props) {
         cta={{ href: '/contact', label: `Book ${location.city} demo` }}
         story={<HubNetworkStory focus={location.slug} />}
       />
+      {guide && <DepthGuideSection guide={guide} />}
       <LocationCitySections location={location} />
     </>
   )

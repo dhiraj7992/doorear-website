@@ -216,7 +216,7 @@ export const solutionPages: SolutionPage[] = [
     seoTitle:
       'Multi Carrier Shipping Software for India',
     seoDescription:
-      'Multi carrier shipping software for Indian courier and 3PL networks: pick the right partner per PIN and lane, book AWBs, run hubs and track every carrier in one place.',
+      'Multi carrier shipping software for Indian courier and 3PL networks: one AWB record per shipment, PIN checks per partner lane, hub scans and MIS for every carrier.',
     metaTitle: 'Multi Carrier Shipping Software | India B2B',
     description:
       'Multi carrier shipping software for Indian courier and 3PL networks—one workspace for AWB bookings, hub execution, PIN validation, partner lanes, and branch-scoped MIS on Doorear.',
@@ -357,7 +357,7 @@ export const solutionPages: SolutionPage[] = [
     seoTitle:
       'Courier Franchise Software India: Control Every Branch',
     seoDescription:
-      'Run a courier franchise network from one system: branches book AWBs, hubs scan and dispatch, and head office sees MIS and billing for every franchise point.',
+      'Run a courier franchise network from one system: branches book AWBs, hubs scan and dispatch, and head office sees MIS for every franchise point and lane.',
     metaTitle: 'Courier Franchise Software | Multi-Branch India',
     description:
       'Courier franchise software for Indian networks—franchise branches, hub supervisors, booking discipline, PIN validation, and central MIS without losing local execution control.',
@@ -396,7 +396,7 @@ export const solutionPages: SolutionPage[] = [
     seoTitle:
       'Last Mile Delivery Software India: OFD, POD & Runs',
     seoDescription:
-      'Last mile delivery software for Indian courier and 3PL networks: plan rider runs, track OFD, capture POD and cut RTO, with hub-to-doorstep MIS by branch.',
+      'Last mile delivery software for Indian courier and 3PL networks: create delivery runs, track OFD, record POD and catch bad PINs early, with branch-wise MIS.',
     metaTitle: 'Last Mile Delivery Platform | India B2B',
     description:
       'Last mile delivery platform for Indian courier and 3PL networks—delivery runs, OFD tracking, POD discipline, hub handoffs, and branch-scoped MIS on Doorear.',
