@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import DepthGuideSection from '@/components/marketing/DepthGuideSection'
+import { getDepthGuide } from '@/lib/depth-guides'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import CTABlock from '@/components/marketing/CTABlock'
@@ -27,12 +29,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!entry) return { title: 'Term not found' }
 
   return {
-    title: `What is ${entry.term}?`,
-    description: entry.shortDefinition,
+    title: entry.metaTitle ?? `What is ${entry.term}?`,
+    description: entry.metaDescription ?? entry.shortDefinition,
     alternates: { canonical: `/glossary/${entry.slug}` },
     openGraph: {
       title: `${entry.term} | ${SITE_NAME} Glossary`,
-      description: entry.shortDefinition,
+      description: entry.metaDescription ?? entry.shortDefinition,
       url: `/glossary/${entry.slug}`,
     },
   }
@@ -49,6 +51,7 @@ export default async function GlossaryTermPage({ params }: Props) {
     { name: entry.term, path: `/glossary/${entry.slug}` },
   ])
 
+  const guide = getDepthGuide(`glossary/${entry.slug}`)
   const related = (entry.relatedSlugs ?? [])
     .map((s) => getGlossaryBySlug(s))
     .filter(Boolean)
@@ -132,6 +135,7 @@ export default async function GlossaryTermPage({ params }: Props) {
           </ScrollReveal>
         </div>
       </SectionShell>
+      {guide && <DepthGuideSection guide={guide} />}
       <CTABlock
         title={`See how ${SITE_NAME} applies this in your network`}
         description='Walk through bookings, hubs, MIS, and permissions on a live demo—scoped to modules deployed for your tenant.'

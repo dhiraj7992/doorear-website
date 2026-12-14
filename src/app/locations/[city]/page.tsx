@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import DepthGuideSection from '@/components/marketing/DepthGuideSection'
+import { getDepthGuide } from '@/lib/depth-guides'
 import { notFound } from 'next/navigation'
 import MarketingPageHero from '@/components/marketing/MarketingPageHero'
 import LocationCitySections from '@/components/marketing/LocationCitySections'
@@ -25,8 +27,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!location) return { title: 'Location not found' }
 
   return {
-    title: `${location.city} Courier Management Software`,
-    description: `${SITE_NAME} in ${location.city}: logistics management software for ${location.titleQualifier}.`,
+    title: `Courier Management Software in ${location.city}`,
+    description: `Courier and logistics management software for ${location.city}, ${location.state}: AWB booking, hub scans, OFD runs, POD and branch MIS for courier and 3PL teams.`,
     alternates: { canonical: `/locations/${location.slug}` },
     openGraph: {
       title: `${location.city} | ${SITE_NAME}`,
@@ -67,6 +69,7 @@ export default async function LocationCityPage({ params }: Props) {
   const location = getLocationBySlug(city)
   if (!location) notFound()
 
+  const guide = getDepthGuide(`locations/${location.slug}`)
   const breadcrumbs = breadcrumbJsonLd([
     { name: 'Home', path: '/' },
     { name: 'Locations', path: '/locations' },
@@ -93,6 +96,7 @@ export default async function LocationCityPage({ params }: Props) {
         cta={{ href: '/contact', label: `Book ${location.city} demo` }}
         story={<HubNetworkStory focus={location.slug} />}
       />
+      {guide && <DepthGuideSection guide={guide} />}
       <LocationCitySections location={location} />
     </>
   )

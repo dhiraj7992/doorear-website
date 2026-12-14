@@ -3,6 +3,10 @@ export type BlogPost = {
   slug: string
   title: string
   description: string
+  /** Optional search-result title; title stays the visible H1. */
+  seoTitle?: string
+  /** Optional search-result description; description stays visible. */
+  seoDescription?: string
   datePublished: string
   dateModified?: string
   heroImage?: string
@@ -250,6 +254,8 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: 'what-is-logistics-operating-system',
+    seoDescription:
+      'A logistics operating system (LOS) is one platform for bookings, hub scans, delivery runs, MIS, RFQs and billing. Meaning, examples, and how an LOS differs from a TMS.',
     title: 'What is a logistics operating system (LOS)?',
     description:
       'A logistics operating system unifies bookings, hub execution, MIS, procurement, and billing for Indian supply chains—how Doorear differs from courier apps and generic TMS tools.',
@@ -439,6 +445,10 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: 'shipment-tracking-software-b2b-operators',
+    seoTitle:
+      'Shipment Tracking Software for B2B Courier Teams',
+    seoDescription:
+      'B2B shipment tracking software for Indian courier and 3PL teams: track every AWB from booking to hub, OFD and POD, and give CS, dispatch and leaders one record.',
     title: 'Shipment tracking software for operators—not only customer pings',
     description:
       'B2B shipment tracking software ties AWB lifecycle stages to hub and OFD MIS so CS, dispatch, and leadership share one consignment record.',
