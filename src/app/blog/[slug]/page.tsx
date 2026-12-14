@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { GuideSectionBody } from '@/components/marketing/DepthGuideSection'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import {
@@ -78,19 +79,26 @@ export default async function BlogPostPage({ params }: Props) {
         <div className='marketing-container max-w-3xl'>
           <ScrollReveal>
             <div className='premium-glass-panel rounded-3xl border border-[var(--app-border)] p-8 shadow-sm md:p-10'>
-              <div className='space-y-10'>
+              <p className='text-sm text-[var(--app-muted)]'>
+                By <span className='font-semibold text-[var(--app-foreground)]'>{post.authorName ?? 'Doorear Team'}</span>
+              </p>
+              {post.answer && (
+                <div className='mt-6 rounded-2xl border-l-4 border-[var(--app-primary)] bg-[var(--app-primary)]/5 px-5 py-4'>
+                  <p className='text-xs font-semibold uppercase tracking-wider text-[var(--app-primary)]'>
+                    Quick answer
+                  </p>
+                  <p className='mt-2 text-base leading-relaxed text-[var(--app-foreground)]'>
+                    {post.answer}
+                  </p>
+                </div>
+              )}
+              <div className='mt-10 space-y-10'>
                 {post.sections.map((section) => (
                   <section key={section.heading}>
                     <h2 className='text-2xl font-bold tracking-tight text-[var(--app-foreground)]'>
                       {section.heading}
                     </h2>
-                    {section.paragraphs.map((p, i) => (
-                      <p
-                        key={`${section.heading}-${i}`}
-                        className='mt-4 text-base leading-relaxed text-[var(--app-muted)]'>
-                        {p}
-                      </p>
-                    ))}
+                    <GuideSectionBody section={section} />
                   </section>
                 ))}
               </div>
