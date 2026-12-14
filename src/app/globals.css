@@ -865,3 +865,7 @@ body {
     animation: none !important;
   }
 }
+
+.studio-route-dash { animation: studio-route-dash 1.2s linear infinite; }
+@keyframes studio-route-dash { to { stroke-dashoffset: -12; } }
+@media (prefers-reduced-motion: reduce) { .studio-route-dash { animation: none; } }

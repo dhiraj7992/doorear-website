@@ -60,10 +60,9 @@ export default function HomeProductShowcase() {
   const [active, setActive] = useState(0)
   const stageRef = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: stageRef, offset: ['start end', 'center center'] })
-  const rotateX = useTransform(scrollYProgress, [0, 1], [32, 0])
-  const scale = useTransform(scrollYProgress, [0, 1], [0.86, 1])
-  const y = useTransform(scrollYProgress, [0, 1], [80, 0])
-  const screen = screens[active]
+  const rotateX = useTransform(scrollYProgress, [0, 1], [16, 0])
+  const scale = useTransform(scrollYProgress, [0, 1], [0.94, 1])
+    const screen = screens[active]
 
   return (
     <SectionShell tone='card' bordered spacing='default' className='relative overflow-hidden' aria-labelledby='product-showcase-title'>
@@ -86,7 +85,7 @@ export default function HomeProductShowcase() {
           </p>
         </div>
 
-        <div role='tablist' aria-label='Product screens' className='mx-auto mt-10 flex max-w-3xl flex-wrap justify-center gap-2'>
+        <div role='tablist' aria-label='Product screens' className='mx-auto mt-8 flex max-w-3xl flex-wrap justify-center gap-2'>
           {screens.map((s, i) => {
             const Icon = s.icon
             const selected = i === active
@@ -118,9 +117,9 @@ export default function HomeProductShowcase() {
           })}
         </div>
 
-        <div ref={stageRef} className='mt-10 [perspective:1600px]'>
+        <div ref={stageRef} className='mt-8 [perspective:1600px]'>
           <motion.div
-            style={reduce ? undefined : { rotateX, scale, y, transformOrigin: '50% 100%' }}
+            style={reduce ? undefined : { rotateX, scale, transformOrigin: '50% 100%' }}
             className='relative mx-auto max-w-5xl'>
             <div
               id='product-showcase-panel'
@@ -170,7 +169,7 @@ export default function HomeProductShowcase() {
             </AnimatePresence>
           </motion.div>
         </div>
-        <div className='h-10' />
+        <div className='h-6' />
       </div>
     </SectionShell>
   )

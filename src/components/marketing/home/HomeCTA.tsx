@@ -8,11 +8,11 @@ import { DepthReveal, Spotlight, WordReveal } from './fx'
 
 export default function HomeCTA({ title, description }: { title: string; description: string }) {
   return (
-    <section aria-labelledby='home-cta-title' className='px-4 py-16 md:py-24'>
+    <section aria-labelledby='home-cta-title' className='px-4 py-10 md:py-14'>
       <DepthReveal className='mx-auto max-w-[1280px]'>
         <Spotlight
           color='rgba(100,147,234,0.22)'
-          className='relative isolate overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-b from-[#0f172a] to-[#0b1220] px-6 py-16 text-center shadow-[0_50px_120px_-50px_rgba(37,99,235,0.7)] md:px-16 md:py-24'>
+          className='relative isolate overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-b from-[#0f172a] to-[#0b1220] px-6 py-14 text-center shadow-[0_50px_120px_-50px_rgba(37,99,235,0.7)] md:px-16 md:py-20'>
           {/* 3D orbit rings */}
           <div aria-hidden className='pointer-events-none absolute left-1/2 top-1/2 -z-0 h-[560px] w-[560px] -translate-x-1/2 -translate-y-1/2 [perspective:900px] md:h-[720px] md:w-[720px]'>
             <div className='studio-rings relative h-full w-full'>

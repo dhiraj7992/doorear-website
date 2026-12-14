@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { LinkButton } from '@/components/ui'
 import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion'
 import { useRef } from 'react'
-import { DepthReveal, ParallaxY, TiltCard, WordReveal } from './home/fx'
+import { DepthReveal, TiltCard, WordReveal } from './home/fx'
 import {
   ArrowRight,
   BarChart3,
@@ -56,7 +56,7 @@ export function IndiaMarketSection() {
               <ArrowRight className='h-4 w-4' />
             </Link>
           </ScrollReveal>
-          <ParallaxY distance={40} className='grid gap-4 sm:grid-cols-2'>
+          <div className='grid auto-rows-fr gap-4 sm:grid-cols-2'>
             {[
               {
                 icon: LineChart,
@@ -81,7 +81,7 @@ export function IndiaMarketSection() {
             ].map((card, i) => {
               const Icon = card.icon
               return (
-                <DepthReveal key={card.title} delay={0.08 * i} className={i % 2 === 1 ? 'sm:translate-y-8' : ''}>
+                <DepthReveal key={card.title} delay={0.08 * i} className='h-full'>
                   <TiltCard className='h-full'>
                     <PremiumCard as='div' glass hoverLift={false} className='studio-orbit-border h-full p-6'>
                       <IconBadge icon={Icon} size='sm' />
@@ -96,7 +96,7 @@ export function IndiaMarketSection() {
                 </DepthReveal>
               )
             })}
-          </ParallaxY>
+          </div>
         </div>
       </div>
     </SectionShell>
