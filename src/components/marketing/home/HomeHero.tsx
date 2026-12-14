@@ -21,7 +21,7 @@ import { useRef } from 'react'
 import { LinkButton } from '@/components/ui'
 import { trackEvent } from '@/lib/analytics'
 import { APP_SIGNUP_URL } from '../site-config'
-import HeroLogisticsStory from './HeroLogisticsStory'
+import HeroJourney3D from './HeroJourney3D'
 
 const ease = [0.16, 1, 0.3, 1] as const
 
@@ -144,7 +144,8 @@ export default function HomeHero() {
           </motion.p>
         </motion.div>
 
-        {/* Story stage: how a shipment moves, and what Doorear does at each stop. Decorative. */}
+        {/* Story stage: how a shipment moves, and what Doorear does at each stop. Decorative.
+            Interactive Three.js scene on desktop/tablet; SVG story on mobile and reduced motion. */}
         <div aria-hidden className='relative w-full [perspective:1400px]'>
           <motion.div
             initial={reduce ? false : { opacity: 0, rotateX: 18, rotateY: -16, y: 40 }}
@@ -156,7 +157,7 @@ export default function HomeHero() {
               style={reduce ? undefined : { rotateY: tiltY, rotateX: tiltX, transformStyle: 'preserve-3d' }}
               className='relative'>
               <div className='hero-image-glow pointer-events-none absolute -inset-6 -z-10 rounded-[2.5rem] bg-gradient-to-br from-[var(--app-primary)]/20 via-[#6493ea]/10 to-amber-500/10 blur-2xl' />
-              <HeroLogisticsStory />
+              <HeroJourney3D />
 
               <div
                 style={{ transform: 'translateZ(60px)' }}
