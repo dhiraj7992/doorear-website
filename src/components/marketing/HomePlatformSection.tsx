@@ -104,7 +104,7 @@ export default function HomePlatformSection() {
           title='Courier management software that maps to your operating model'
           description='Doorear connects booking, network execution, analytics, procurement (when enabled), and GST-oriented account artifacts—so Indian courier and 3PL operators replace stitched spreadsheets with a disciplined operator workspace.'
         />
-        <FeatureGrid items={homeFeatures} columns={2} bento />
+        <FeatureGrid items={homeFeatures} columns={2} bento interactive />
       </div>
     </SectionShell>
   )

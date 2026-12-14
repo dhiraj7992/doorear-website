@@ -641,3 +641,231 @@ body {
     animation: none;
   }
 }
+
+/* ------------------------------------------------------------------
+   Studio homepage layer — motion, depth and 3D (brand tokens unchanged)
+   ------------------------------------------------------------------ */
+.studio-hero {
+  background: linear-gradient(180deg, #ffffff 0%, var(--app-surface) 100%);
+}
+
+.studio-aurora {
+  background:
+    radial-gradient(ellipse 60% 55% at 8% 12%, rgba(37, 99, 235, 0.18), transparent 60%),
+    radial-gradient(ellipse 45% 45% at 92% 18%, rgba(100, 147, 234, 0.2), transparent 60%),
+    radial-gradient(ellipse 50% 45% at 70% 92%, rgba(245, 158, 11, 0.14), transparent 60%);
+  animation: studio-aurora 18s ease-in-out infinite alternate;
+}
+
+@keyframes studio-aurora {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-2%, 2%, 0) scale(1.05); }
+  100% { transform: translate3d(2%, -1%, 0) scale(1.02); }
+}
+
+.studio-noise {
+  opacity: 0.35;
+  background-image: radial-gradient(rgba(15, 23, 42, 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 70% 60% at 40% 40%, black 10%, transparent 75%);
+}
+
+/* Perspective grid floor */
+.studio-floor {
+  perspective: 600px;
+  overflow: hidden;
+  mask-image: linear-gradient(to top, black 10%, transparent 95%);
+}
+
+.studio-floor-grid {
+  position: absolute;
+  inset: -100% -50% 0 -50%;
+  transform: rotateX(68deg);
+  transform-origin: 50% 100%;
+  background-image:
+    linear-gradient(to right, rgba(37, 99, 235, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.16) 1px, transparent 1px);
+  background-size: 64px 64px;
+  animation: studio-floor-move 6s linear infinite;
+}
+
+.studio-floor-dark .studio-floor-grid {
+  background-image:
+    linear-gradient(to right, rgba(100, 147, 234, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(100, 147, 234, 0.22) 1px, transparent 1px);
+}
+
+@keyframes studio-floor-move {
+  from { background-position: 0 0; }
+  to { background-position: 0 64px; }
+}
+
+.studio-eyebrow {
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px -18px rgba(37, 99, 235, 0.55);
+}
+
+.studio-gradient-text {
+  background: linear-gradient(100deg, var(--app-primary) 0%, #1d4ed8 30%, #6493ea 55%, #f59e0b 80%, var(--app-primary) 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: studio-gradient-pan 9s ease-in-out infinite alternate;
+}
+
+@keyframes studio-gradient-pan {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+
+.studio-cta-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.35) 50%, transparent 80%);
+  transform: translateX(-120%);
+  animation: studio-shine 3.8s ease-in-out infinite;
+}
+
+@keyframes studio-shine {
+  0%, 55% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+
+.studio-scanline {
+  background: linear-gradient(180deg, transparent 0%, rgba(37, 99, 235, 0.08) 50%, transparent 100%);
+  background-size: 100% 40%;
+  background-repeat: no-repeat;
+  animation: studio-scan 5.5s ease-in-out infinite;
+}
+
+@keyframes studio-scan {
+  0% { background-position: 0 -60%; }
+  100% { background-position: 0 220%; }
+}
+
+.studio-float-a { animation: studio-bob 6s ease-in-out infinite; }
+.studio-float-b { animation: studio-bob 7s ease-in-out -2s infinite; }
+.studio-float-c { animation: studio-bob 5.5s ease-in-out -1s infinite; }
+
+@keyframes studio-bob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -10px; }
+}
+
+.studio-bar {
+  transform-origin: left;
+  animation: studio-bar-grow 2.4s cubic-bezier(0.16, 1, 0.3, 1) both 0.8s;
+}
+
+@keyframes studio-bar-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.studio-scroll-dot { animation: studio-scroll-dot 1.8s ease-in-out infinite; }
+
+@keyframes studio-scroll-dot {
+  0% { transform: translateY(0); opacity: 1; }
+  80% { transform: translateY(12px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+
+/* Marquee (CSS only, pauses on hover) */
+.studio-marquee {
+  display: flex;
+  width: max-content;
+  gap: 0.75rem;
+  animation: studio-marquee 36s linear infinite;
+}
+.studio-marquee-reverse { animation-direction: reverse; animation-duration: 42s; }
+.studio-marquee-wrap:hover .studio-marquee { animation-play-state: paused; }
+
+@keyframes studio-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Gradient border that orbits around a card */
+.studio-orbit-border {
+  position: relative;
+  isolation: isolate;
+}
+.studio-orbit-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from var(--studio-angle, 0deg), transparent 0deg, rgba(100, 147, 234, 0.9) 60deg, rgba(245, 158, 11, 0.7) 110deg, transparent 170deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  animation: studio-orbit 4s linear infinite;
+}
+.studio-orbit-border:hover::before { opacity: 1; }
+
+@property --studio-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes studio-orbit {
+  to { --studio-angle: 360deg; }
+}
+
+/* 3D rings for the closing CTA */
+.studio-rings {
+  transform-style: preserve-3d;
+  animation: studio-rings-spin 24s linear infinite;
+}
+.studio-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1px solid rgba(147, 180, 245, 0.35);
+  transform-style: preserve-3d;
+}
+.studio-ring::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  height: 10px;
+  width: 10px;
+  border-radius: 9999px;
+  background: #f59e0b;
+  box-shadow: 0 0 18px 4px rgba(245, 158, 11, 0.6);
+}
+@keyframes studio-rings-spin {
+  from { transform: rotateX(68deg) rotateZ(0deg); }
+  to { transform: rotateX(68deg) rotateZ(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-aurora,
+  .studio-floor-grid,
+  .studio-gradient-text,
+  .studio-cta-primary::before,
+  .studio-scanline,
+  .studio-float-a,
+  .studio-float-b,
+  .studio-float-c,
+  .studio-bar,
+  .studio-scroll-dot,
+  .studio-marquee,
+  .studio-orbit-border::before,
+  .studio-rings {
+    animation: none !important;
+  }
+}
+
+.studio-route-dash { animation: studio-route-dash 1.2s linear infinite; }
+@keyframes studio-route-dash { to { stroke-dashoffset: -12; } }
+@media (prefers-reduced-motion: reduce) { .studio-route-dash { animation: none; } }
