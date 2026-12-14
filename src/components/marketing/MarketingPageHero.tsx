@@ -97,7 +97,7 @@ export default function MarketingPageHero({
       <div aria-hidden className='studio-noise pointer-events-none absolute inset-0 -z-10' />
 
       <div
-        className={`marketing-container relative grid items-center gap-8 pb-12 pt-6 md:pb-14 md:pt-10 lg:gap-10 lg:pb-16 lg:pt-12 xl:gap-14 ${
+        className={`marketing-container relative grid items-center gap-8 pb-10 pt-6 md:pb-12 md:pt-8 lg:gap-10 lg:pb-12 lg:pt-8 xl:gap-14 [@media(min-width:1024px)_and_(max-height:760px)]:pb-8 [@media(min-width:1024px)_and_(max-height:760px)]:pt-5 ${
           hasVisual ? 'lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]' : ''
         }`}>
         <motion.div
@@ -114,34 +114,22 @@ export default function MarketingPageHero({
             <span>{eyebrow}</span>
           </motion.p>
 
-          <h1 className='mt-5 text-[2.15rem] font-extrabold leading-[1.06] tracking-[-0.03em] text-[var(--app-foreground)] sm:text-[2.6rem] md:text-5xl lg:text-[3rem] xl:text-[3.35rem]'>
+          <h1 className='mt-4 text-[2.1rem] font-extrabold leading-[1.07] tracking-[-0.03em] text-[var(--app-foreground)] sm:text-[2.5rem] md:text-[2.75rem] lg:text-[2.6rem] xl:text-[2.9rem] [@media(min-width:1024px)_and_(max-height:760px)]:text-[2.3rem]'>
             {title}
           </h1>
 
-          <div className='mt-5 max-w-xl text-lg leading-relaxed text-[var(--app-muted)] md:leading-[1.6]'>
+          <div className='mt-4 max-w-xl text-base leading-relaxed text-[var(--app-muted)] md:text-[17px] md:leading-[1.6] [@media(min-width:1024px)_and_(max-height:760px)]:text-[15px]'>
             {description}
           </div>
 
           {extra ? (
-            <motion.div {...fade(0.12)} className='mt-4 max-w-xl text-base leading-relaxed text-[var(--app-muted)]'>
+            <motion.div {...fade(0.12)} className='mt-3 max-w-xl text-sm leading-relaxed text-[var(--app-muted)] md:text-[15px]'>
               {extra}
             </motion.div>
           ) : null}
 
-          {summary ? (
-            <motion.p
-              {...fade(0.18)}
-              className='mt-5 flex max-w-xl gap-2.5 rounded-2xl border border-[var(--app-primary)]/15 bg-white/75 px-4 py-3 text-sm font-medium leading-relaxed text-[var(--app-foreground)] shadow-sm backdrop-blur-md'>
-              <Quote className='mt-0.5 h-4 w-4 shrink-0 text-[var(--app-primary)]' aria-hidden />
-              <span>
-                <span className='font-bold'>In short: </span>
-                {summary}
-              </span>
-            </motion.p>
-          ) : null}
-
           {cta || secondaryCta ? (
-            <motion.div {...fade(0.24)} className='mt-7 flex flex-wrap items-center gap-3'>
+            <motion.div {...fade(0.24)} className='mt-6 flex flex-wrap items-center gap-3'>
               {cta ? (
                 <LinkButton
                   href={cta.href}
@@ -166,6 +154,18 @@ export default function MarketingPageHero({
               ) : null}
             </motion.div>
           ) : null}
+          {summary ? (
+            <motion.p
+              {...fade(0.18)}
+              className='mt-6 flex max-w-xl gap-2.5 rounded-2xl border border-[var(--app-primary)]/15 bg-white/75 px-3.5 py-2.5 text-[13px] font-medium leading-relaxed text-[var(--app-foreground)] shadow-sm backdrop-blur-md'>
+              <Quote className='mt-0.5 h-4 w-4 shrink-0 text-[var(--app-primary)]' aria-hidden />
+              <span>
+                <span className='font-bold'>In short: </span>
+                {summary}
+              </span>
+            </motion.p>
+          ) : null}
+
         </motion.div>
 
         {hasVisual ? (
@@ -175,7 +175,7 @@ export default function MarketingPageHero({
               animate={{ opacity: 1, rotateX: 0, rotateY: 0, y: 0 }}
               transition={{ duration: 1.1, delay: 0.1, ease }}
               style={reduce ? undefined : { y: stageY }}
-              className='relative mx-auto w-full max-w-[600px]'>
+              className='relative mx-auto w-full max-w-[580px] [@media(min-width:1024px)_and_(max-height:760px)]:max-w-[500px]'>
               <motion.div
                 style={reduce ? undefined : { rotateY: tiltY, rotateX: tiltX, transformStyle: 'preserve-3d' }}
                 className='relative'>

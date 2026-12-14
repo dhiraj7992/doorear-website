@@ -73,7 +73,7 @@ export default function HomeHero() {
       </div>
       <div aria-hidden className='studio-noise pointer-events-none absolute inset-0 -z-10' />
 
-      <div className='marketing-container relative grid items-center gap-8 pb-12 lg:gap-10 pt-6 md:pb-16 md:pt-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-10 lg:pb-16 lg:pt-12 xl:gap-14'>
+      <div className='marketing-container relative grid items-center gap-8 pb-10 pt-6 md:pb-12 md:pt-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-10 lg:pb-12 lg:pt-8 xl:gap-14 [@media(min-width:1024px)_and_(max-height:760px)]:pb-8 [@media(min-width:1024px)_and_(max-height:760px)]:pt-5'>
         <motion.div style={reduce ? undefined : { y: textY }} className='relative z-10 flex min-w-0 max-w-2xl flex-col'>
           <motion.p
             {...fade(0)}
@@ -89,19 +89,19 @@ export default function HomeHero() {
           {/* H1 and intro paragraph paint immediately (no opacity animation) to protect LCP. */}
           <h1
             id='home-hero-title'
-            className='mt-5 text-[2.3rem] font-extrabold leading-[1.05] tracking-[-0.03em] text-[var(--app-foreground)] sm:text-5xl md:text-[3.25rem] lg:text-[3.05rem] xl:text-[3.6rem]'>
+            className='mt-4 text-[2.2rem] font-extrabold leading-[1.06] tracking-[-0.03em] text-[var(--app-foreground)] sm:text-[2.75rem] md:text-[3rem] lg:text-[2.8rem] xl:text-[3.15rem] [@media(min-width:1024px)_and_(max-height:760px)]:text-[2.45rem]'>
             Logistics management software for{' '}
             <span className='studio-gradient-text'>courier &amp; 3PL networks</span>
           </h1>
 
           <p
-            className='mt-5 max-w-xl text-lg leading-relaxed text-[var(--app-muted)] md:leading-[1.6] xl:text-xl'>
+            className='mt-4 max-w-xl text-base leading-relaxed text-[var(--app-muted)] md:text-[17px] md:leading-[1.6] [@media(min-width:1024px)_and_(max-height:760px)]:text-[15px]'>
             Doorear is a logistics marketplace and operating system—book and track shipments,
             coordinate hubs and delivery runs, and read MIS the way dispatchers work, with
             assistive AI for risk, exceptions, and branch-aware decisions.
           </p>
 
-          <motion.ul {...fade(0.2)} className='mt-6 flex flex-wrap items-center gap-2.5' aria-label='Highlights'>
+          <motion.ul {...fade(0.2)} className='mt-5 flex flex-wrap items-center gap-2.5' aria-label='Highlights'>
             {chips.map((chip) => {
               const ChipIcon = chip.icon
               return (
@@ -115,7 +115,7 @@ export default function HomeHero() {
             })}
           </motion.ul>
 
-          <motion.div {...fade(0.28)} className='mt-7 flex flex-wrap items-center gap-3'>
+          <motion.div {...fade(0.28)} className='mt-6 flex flex-wrap items-center gap-3'>
             <LinkButton
               href={APP_SIGNUP_URL}
               variant='primary'
@@ -138,7 +138,7 @@ export default function HomeHero() {
             </LinkButton>
           </motion.div>
 
-          <motion.p {...fade(0.36)} className='mt-6 flex items-center gap-2 text-xs font-medium text-[var(--app-muted)]'>
+          <motion.p {...fade(0.36)} className='mt-5 flex items-center gap-2 text-xs font-medium text-[var(--app-muted)]'>
             <CheckCircle2 className='h-4 w-4 text-emerald-600' aria-hidden />
             Free trial available · Built for multi-branch courier &amp; 3PL teams in India
           </motion.p>
@@ -151,7 +151,7 @@ export default function HomeHero() {
             animate={{ opacity: 1, rotateX: 0, rotateY: 0, y: 0 }}
             transition={{ duration: 1.1, delay: 0.1, ease }}
             style={reduce ? undefined : { y: stageY }}
-            className='relative mx-auto w-full max-w-[600px]'>
+            className='relative mx-auto w-full max-w-[580px] [@media(min-width:1024px)_and_(max-height:760px)]:max-w-[500px]'>
             <motion.div
               style={reduce ? undefined : { rotateY: tiltY, rotateX: tiltX, transformStyle: 'preserve-3d' }}
               className='relative'>
