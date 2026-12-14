@@ -88,7 +88,7 @@ export default function MarketingPageHero({
         px.set(((e.clientX - r.left) / r.width - 0.5) * 2)
         py.set(((e.clientY - r.top) / r.height - 0.5) * 2)
       }}
-      className='studio-hero studio-page-hero relative isolate overflow-hidden border-b border-[var(--app-border)]/60'>
+      className='studio-hero studio-page-hero relative isolate py-0 overflow-hidden border-b border-[var(--app-border)]/60'>
       <ScrollProgressBar />
       <div aria-hidden className='studio-aurora pointer-events-none absolute inset-0 -z-10' />
       <div aria-hidden className='studio-floor pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[46%]'>
@@ -97,7 +97,7 @@ export default function MarketingPageHero({
       <div aria-hidden className='studio-noise pointer-events-none absolute inset-0 -z-10' />
 
       <div
-        className={`marketing-container relative grid items-center gap-8 pb-10 pt-6 md:pb-12 md:pt-8 lg:gap-10 lg:pb-12 lg:pt-8 xl:gap-14 [@media(min-width:1024px)_and_(max-height:760px)]:pb-8 [@media(min-width:1024px)_and_(max-height:760px)]:pt-5 ${
+        className={`marketing-container relative grid items-center content-center gap-8 pb-10 pt-6 lg:min-h-[min(calc(100svh-70px),52rem)] md:pb-12 md:pt-8 lg:gap-10 lg:pb-12 lg:pt-8 xl:gap-14 [@media(min-width:1024px)_and_(max-height:760px)]:pb-8 [@media(min-width:1024px)_and_(max-height:760px)]:pt-5 ${
           hasVisual ? 'lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]' : ''
         }`}>
         <motion.div
@@ -114,11 +114,11 @@ export default function MarketingPageHero({
             <span>{eyebrow}</span>
           </motion.p>
 
-          <h1 className='mt-4 text-[2.1rem] font-extrabold leading-[1.07] tracking-[-0.03em] text-[var(--app-foreground)] sm:text-[2.5rem] md:text-[2.75rem] lg:text-[2.6rem] xl:text-[2.9rem] [@media(min-width:1024px)_and_(max-height:760px)]:text-[2.3rem]'>
+          <h1 className='mt-4 text-[2.1rem] font-extrabold leading-[1.07] tracking-[-0.03em] text-[var(--app-foreground)] sm:text-[2.5rem] md:text-[2.75rem] lg:text-[2.6rem] xl:text-[2.9rem] [@media(min-width:1280px)_and_(min-height:880px)]:text-[3.3rem] [@media(min-width:1024px)_and_(max-height:760px)]:text-[2.3rem]'>
             {title}
           </h1>
 
-          <div className='mt-4 max-w-xl text-base leading-relaxed text-[var(--app-muted)] md:text-[17px] md:leading-[1.6] [@media(min-width:1024px)_and_(max-height:760px)]:text-[15px]'>
+          <div className='mt-4 max-w-xl text-base leading-relaxed text-[var(--app-muted)] md:text-[17px] md:leading-[1.6] [@media(min-width:1280px)_and_(min-height:880px)]:text-lg [@media(min-width:1024px)_and_(max-height:760px)]:text-[15px]'>
             {description}
           </div>
 
@@ -175,7 +175,7 @@ export default function MarketingPageHero({
               animate={{ opacity: 1, rotateX: 0, rotateY: 0, y: 0 }}
               transition={{ duration: 1.1, delay: 0.1, ease }}
               style={reduce ? undefined : { y: stageY }}
-              className='relative mx-auto w-full max-w-[580px] [@media(min-width:1024px)_and_(max-height:760px)]:max-w-[500px]'>
+              className='relative mx-auto w-full max-w-[580px] [@media(min-width:1280px)_and_(min-height:880px)]:max-w-[620px] [@media(min-width:1024px)_and_(max-height:760px)]:max-w-[500px]'>
               <motion.div
                 style={reduce ? undefined : { rotateY: tiltY, rotateX: tiltX, transformStyle: 'preserve-3d' }}
                 className='relative'>
