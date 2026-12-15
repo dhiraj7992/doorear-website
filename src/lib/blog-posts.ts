@@ -17,6 +17,8 @@ export type BlogPost = {
   answer?: string
   /** Byline; defaults to "Doorear Team". */
   authorName?: string
+  /** Optional link for the "Next steps" box; falls back to the ranking landing link. */
+  nextStepLink?: { label: string; href: string }
   sections: {
     heading: string
     paragraphs: string[]
@@ -304,7 +306,7 @@ export const blogPosts: BlogPost[] = [
     slug: 'logistics-marketplace-vs-courier-software',
     title: 'Logistics marketplace vs courier software: which do you need?',
     description:
-      'Compare a logistics marketplace and operating system with standalone courier management software—when shippers, 3PLs, and transporters should choose Doorear\'s unified model.',
+      "Compare a logistics marketplace and operating system with standalone courier management software—when shippers, 3PLs, and transporters should choose Doorear's unified model.",
     datePublished: '2026-04-08',
     dateModified: '2026-06-04',
     heroImage: '/images/marketing/page-solutions.jpg',
@@ -395,7 +397,7 @@ export const blogPosts: BlogPost[] = [
         heading: 'Courier aggregator meaning, in simple words',
         paragraphs: [
           'A courier aggregator sits between a shipper and several courier partners. Instead of opening an account, a portal and a billing relationship with each courier, the shipper works with one platform. The platform passes each shipment to a partner and brings the status back into one view.',
-          'For a small online seller, that mostly means cheaper labels and less admin. For a courier company or 3PL, it means control: every partner\'s shipments follow the same booking rules, hub process and reporting.',
+          "For a small online seller, that mostly means cheaper labels and less admin. For a courier company or 3PL, it means control: every partner's shipments follow the same booking rules, hub process and reporting.",
         ],
       },
       {
@@ -420,12 +422,32 @@ export const blogPosts: BlogPost[] = [
           caption: 'D2C shipping aggregator compared with B2B courier aggregator software',
           headers: ['', 'D2C shipping aggregator', 'B2B courier aggregator software'],
           rows: [
-            ['Main user', 'Online sellers and D2C brands', 'Courier companies, franchises, 3PLs, enterprise shippers'],
-            ['Main goal', 'Cheapest or fastest label per order', 'Run partner shipments through your own network'],
-            ['Branches and hubs', 'Usually not modelled', 'Branch hierarchy, hub inward, sort, bag, manifest'],
-            ['Access control', 'One seller account', 'Role-based access per branch and franchise point'],
+            [
+              'Main user',
+              'Online sellers and D2C brands',
+              'Courier companies, franchises, 3PLs, enterprise shippers',
+            ],
+            [
+              'Main goal',
+              'Cheapest or fastest label per order',
+              'Run partner shipments through your own network',
+            ],
+            [
+              'Branches and hubs',
+              'Usually not modelled',
+              'Branch hierarchy, hub inward, sort, bag, manifest',
+            ],
+            [
+              'Access control',
+              'One seller account',
+              'Role-based access per branch and franchise point',
+            ],
             ['Reporting', 'Orders and shipments per seller', 'MIS by branch, partner and lane'],
-            ['Pricing', 'Pay per shipment, often bundled with freight', 'Software subscription; freight agreed with partners'],
+            [
+              'Pricing',
+              'Pay per shipment, often bundled with freight',
+              'Software subscription; freight agreed with partners',
+            ],
           ],
         },
       },
@@ -519,8 +541,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: 'shipment-tracking-software-b2b-operators',
-    seoTitle:
-      'Shipment Tracking Software for B2B Courier Teams',
+    seoTitle: 'Shipment Tracking Software for B2B Courier Teams',
     seoDescription:
       'B2B shipment tracking software for Indian courier and 3PL teams: track every AWB from booking to hub, OFD and POD, and give CS, dispatch and leaders one record.',
     title: 'Shipment tracking software for operators—not only customer pings',
@@ -697,7 +718,11 @@ export const blogPosts: BlogPost[] = [
     datePublished: '2026-06-01',
     dateModified: '2026-06-04',
     heroImage: '/images/marketing/page-solutions.jpg',
-    keywords: ['logistics marketplace India', 'choose logistics software', 'B2B logistics evaluation'],
+    keywords: [
+      'logistics marketplace India',
+      'choose logistics software',
+      'B2B logistics evaluation',
+    ],
     sections: [
       {
         heading: 'Start with execution, not introductions',
@@ -889,7 +914,11 @@ export const blogPosts: BlogPost[] = [
     datePublished: '2026-06-09',
     dateModified: '2026-06-04',
     heroImage: '/images/marketing/page-solutions-ai.jpg',
-    keywords: ['logistics software RBAC', 'multi tenant logistics security', 'branch scoped access'],
+    keywords: [
+      'logistics software RBAC',
+      'multi tenant logistics security',
+      'branch scoped access',
+    ],
     sections: [
       {
         heading: 'Least privilege by design',
@@ -934,7 +963,7 @@ export const blogPosts: BlogPost[] = [
     title: 'Best courier management software in India (2027): how to choose',
     seoTitle: 'Best Courier Management Software in India (2027)',
     description:
-      'A buyer\'s guide to courier management software in India: the four types of tools, a feature checklist, pricing ranges in INR, and questions to ask before you buy.',
+      "A buyer's guide to courier management software in India: the four types of tools, a feature checklist, pricing ranges in INR, and questions to ask before you buy.",
     seoDescription:
       'Compare courier management software in India for 2027: the 4 types of tools, must-have features, INR pricing ranges and a checklist for courier and 3PL teams.',
     datePublished: '2026-12-14',
@@ -958,19 +987,35 @@ export const blogPosts: BlogPost[] = [
           caption: 'Types of courier software in India',
           headers: ['Type', 'Built for', 'Typical features'],
           rows: [
-            ['Courier operations software', 'Courier companies, franchises, 3PLs with branches and hubs', 'AWB booking, hub inward and sorting, manifests, delivery runs, POD, branch MIS, billing'],
-            ['Delivery and route management', 'Businesses running their own riders or vans', 'Route planning, rider apps, live tracking, electronic POD'],
-            ['D2C shipping aggregators', 'Online sellers and D2C brands', 'Rate comparison across couriers, label printing, NDR and COD handling'],
-            ['Enterprise logistics platforms', 'Large shippers and carriers', 'TMS, carrier management, control towers, heavy integrations'],
+            [
+              'Courier operations software',
+              'Courier companies, franchises, 3PLs with branches and hubs',
+              'AWB booking, hub inward and sorting, manifests, delivery runs, POD, branch MIS, billing',
+            ],
+            [
+              'Delivery and route management',
+              'Businesses running their own riders or vans',
+              'Route planning, rider apps, live tracking, electronic POD',
+            ],
+            [
+              'D2C shipping aggregators',
+              'Online sellers and D2C brands',
+              'Rate comparison across couriers, label printing, NDR and COD handling',
+            ],
+            [
+              'Enterprise logistics platforms',
+              'Large shippers and carriers',
+              'TMS, carrier management, control towers, heavy integrations',
+            ],
           ],
         },
       },
       {
         heading: 'Examples of each type',
         paragraphs: [
-          'Indian software directories list dozens of tools. On Techjockey\'s courier management software category (checked December 2026), India-built courier operations tools include E Planet Courier Automation, Citta Courier365cloud, Micraft, cTrunk and Gateway. Route and delivery tools such as Track-POD, Tookan and LogiNext Mile appear on SoftwareSuggest\'s courier management list. D2C aggregators and enterprise platforms are usually listed under shipping or logistics software instead.',
+          "Indian software directories list dozens of tools. On Techjockey's courier management software category (checked December 2026), India-built courier operations tools include E Planet Courier Automation, Citta Courier365cloud, Micraft, cTrunk and Gateway. Route and delivery tools such as Track-POD, Tookan and LogiNext Mile appear on SoftwareSuggest's courier management list. D2C aggregators and enterprise platforms are usually listed under shipping or logistics software instead.",
           'Doorear is courier operations software: logistics management software for courier & 3PL networks, with bookings, hubs, delivery runs, MIS and procurement in one multi-branch workspace.',
-          'Directory listings change often, so treat any list (including this one) as a starting point and check each vendor\'s current product and pricing directly.',
+          "Directory listings change often, so treat any list (including this one) as a starting point and check each vendor's current product and pricing directly.",
         ],
       },
       {
@@ -995,7 +1040,7 @@ export const blogPosts: BlogPost[] = [
         heading: 'What courier software costs in India',
         paragraphs: [
           'Pricing varies widely. Directory listings show everything from one-time licences to monthly SaaS plans: on Techjockey in December 2026, listed starting prices for Indian courier tools ranged from about INR 1,500 to about INR 12,000 (some monthly, some per licence), and many vendors only quote on request. Global delivery tools on SoftwareSuggest list prices in US dollars, usually per user or per driver.',
-          'Doorear publishes INR pricing: a free plan (2 users, 100 shipments a month), Launch at INR 499 a month, Growth at INR 9,999 a month, Scale at INR 24,999 a month and Enterprise from INR 45,000 a month. Check the pricing page for current limits and add-ons.',
+          'Doorear publishes INR pricing: a free 10-day trial (2 users, 100 shipments), Launch at INR 499 a month, Growth at INR 9,999 a month, Scale at INR 24,999 a month and Enterprise from INR 45,000 a month. Check the pricing page for current limits and add-ons.',
           'Compare total cost, not the headline price: count users, monthly shipments, branches, add-ons, implementation and support.',
         ],
       },
@@ -1004,7 +1049,7 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [],
         bullets: [
           'Can you show a booking moving from counter to hub to POD on your own sample data?',
-          'How do branch and franchise permissions work? Can a branch see other branches\' data?',
+          "How do branch and franchise permissions work? Can a branch see other branches' data?",
           'Which courier partners and tools do you integrate with today, and which are custom work?',
           'How are shipment limits, extra users and add-ons priced in INR?',
           'How long does a typical rollout take for a network our size, and who trains our staff?',
@@ -1016,6 +1061,288 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           'Pick courier operations software if you run branches, hubs or franchise points and your pain is booking quality, hub delays or late MIS. Pick a route and delivery tool if your main problem is planning rider routes for your own fleet. Pick a D2C shipping aggregator if you are an online seller who just needs labels at good rates. Enterprise platforms make sense when you have large IT teams and many integrations.',
           'If you are a courier or 3PL network and want to see the operations approach on your own data, book a Doorear demo.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'courier-management-software-pricing-india',
+    title: 'Courier management software pricing in India: what you actually pay',
+    seoTitle: 'Courier Software Price in India (2027): Plans & Costs',
+    description:
+      'What courier management software costs in India: common pricing models, typical INR ranges, hidden costs, and worked examples to estimate your monthly bill.',
+    seoDescription:
+      'Courier management software price in India explained: pricing models, INR ranges, hidden costs like users, shipments and support, plus worked monthly examples.',
+    datePublished: '2026-12-15',
+    heroImage: '/images/marketing/web-ops-2.jpg',
+    keywords: [
+      'courier software price India',
+      'courier management software pricing',
+      'courier management software cost',
+      'logistics software price India',
+      'courier software subscription',
+    ],
+    answer:
+      'Courier management software in India ranges from free trials and entry plans under INR 1,000 a month to enterprise contracts above INR 45,000 a month. What you actually pay depends on users, monthly shipments, branches, add-ons and support level. Always compare total monthly cost for your real volume, not the headline price.',
+    nextStepLink: { label: 'Doorear pricing and calculator', href: '/pricing' },
+    sections: [
+      {
+        heading: 'How courier software is priced in India',
+        paragraphs: [
+          'Vendors in India use a handful of pricing models. Knowing which one you are looking at makes quotes easier to compare, because a low headline price on one model can cost more than a higher price on another.',
+        ],
+        table: {
+          caption: 'Common pricing models for courier software',
+          headers: ['Model', 'How it works', 'Watch out for'],
+          rows: [
+            [
+              'Monthly SaaS plan',
+              'Fixed fee per month with included users and shipments',
+              'Overage charges once you cross limits',
+            ],
+            ['Per user', 'Fee for each login or seat', 'Branch and hub staff add up fast'],
+            ['Per shipment', 'Fee per AWB or docket booked', 'Peak season bills can jump sharply'],
+            [
+              'One-time licence',
+              'Pay once, often installed on your own server',
+              'Yearly AMC, upgrades and hosting are extra',
+            ],
+            [
+              'Custom quote',
+              'Priced after a demo and scoping call',
+              'Hard to compare without a written breakdown',
+            ],
+          ],
+        },
+      },
+      {
+        heading: 'Typical price ranges in INR',
+        paragraphs: [
+          'Published prices are a useful sanity check. On Techjockey\'s courier management software category (checked December 2026), listed starting prices for India-built courier tools ranged from about INR 1,500 to about INR 12,000, with some quoted monthly and some per licence. Many vendors show "price on request" instead.',
+          'Global delivery and route tools listed on SoftwareSuggest usually price in US dollars per user or per driver, so the INR cost moves with the exchange rate and your team size.',
+          'For a small courier office, expect entry plans in the low thousands of rupees a month. For a multi-branch network with hubs, expect tens of thousands a month once users, shipments and support are counted. Large enterprise rollouts are usually custom.',
+        ],
+      },
+      {
+        heading: 'Costs that are easy to miss',
+        paragraphs: [
+          'The plan price is rarely the full bill. Ask every vendor to put these items in writing before you sign.',
+        ],
+        bullets: [
+          'Extra users beyond the included seats, especially for hub and delivery staff.',
+          'Shipment overage or top-up packs when monthly volume crosses the plan limit.',
+          'Additional branches, hubs or franchise points.',
+          'Paid support tiers with faster response times.',
+          'Setup, data migration from Excel or an old system, and staff training.',
+          'Integrations with courier partners, e-commerce stores or accounting tools.',
+          'Hardware such as barcode scanners and label printers.',
+          'GST on the subscription (software is billed with GST in India).',
+          'Annual maintenance (AMC) for one-time licences.',
+        ],
+      },
+      {
+        heading: 'Doorear pricing as a reference',
+        paragraphs: [
+          'Doorear publishes its INR plans on the pricing page so you can estimate cost before a sales call. Figures below are as listed in December 2026; check the pricing page for the current numbers.',
+        ],
+        table: {
+          caption: 'Doorear plans (December 2026)',
+          headers: ['Plan', 'Monthly fee', 'Included users', 'Included shipments'],
+          rows: [
+            ['Free (10-day trial)', 'INR 0', '2', '100'],
+            ['Launch', 'INR 499', '2', '500'],
+            ['Growth', 'INR 9,999', '15', '2,500'],
+            ['Scale', 'INR 24,999', '40', '8,000'],
+            ['Enterprise', 'From INR 45,000', 'Custom', 'Custom'],
+          ],
+        },
+      },
+      {
+        heading: 'Add-ons on Doorear plans',
+        paragraphs: [
+          'Extra users cost INR 499 a month each on Launch, INR 399 on Growth and INR 299 on Scale. Shipment top-up packs are INR 1,200 for 500 shipments, INR 4,200 for 2,000 and INR 9,500 for 5,000. Standard support (48 business hours) is included; Silver, Gold and Platinum support tiers cost INR 7,500, INR 20,000 and INR 45,000 a month. Annual billing gets a 10% discount.',
+        ],
+      },
+      {
+        heading: 'Worked examples',
+        paragraphs: [
+          "These examples use Doorear's December 2026 list prices before GST, to show how the pieces add up. Your vendor's numbers will differ, but the method is the same.",
+        ],
+        table: {
+          caption: 'Estimated monthly cost by network size (before GST)',
+          headers: ['Network', 'Needs', 'Estimate'],
+          rows: [
+            [
+              'Single courier office',
+              '2 users, about 400 shipments a month',
+              'Launch plan: INR 499',
+            ],
+            [
+              'Small network',
+              '4 users, about 900 shipments a month',
+              'Launch INR 499 + 2 extra users INR 998 + 500-shipment pack INR 1,200 = INR 2,697',
+            ],
+            [
+              'Growing multi-branch network',
+              '15 users, about 2,500 shipments a month',
+              'Growth plan: INR 9,999',
+            ],
+            [
+              'Regional network with hubs',
+              '45 users, about 9,500 shipments a month',
+              'Scale INR 24,999 + 5 extra users INR 1,495 + 2,000-shipment pack INR 4,200 = INR 30,694',
+            ],
+          ],
+        },
+      },
+      {
+        heading: 'How to compare quotes fairly',
+        paragraphs: [
+          'Put every quote into the same sheet: your users, monthly shipments in a normal month and a peak month, number of branches, the support level you need and any integrations. Then compare 12-month total cost including GST and one-time fees.',
+          'Price is only one side. A cheaper tool that misses hub scans, POD or branch MIS can cost more in rework and lost shipments than the subscription saves. Read our guide to the best courier management software in India for a feature checklist.',
+        ],
+        bullets: [
+          'Ask for a written price breakdown, not a single number.',
+          'Check what happens when you cross the shipment limit mid-month.',
+          'Confirm whether trial data carries over to a paid plan.',
+          'Ask about lock-in: notice period and data export on exit.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'start-courier-franchise-business-india',
+    title: 'How to start a courier franchise business in India: costs, setup and software',
+    seoTitle: 'How to Start a Courier Franchise Business in India (2027)',
+    description:
+      'A step-by-step guide to starting a courier franchise in India: choosing a brand, investment ranges, space, registrations, daily operations and the software you need to run it.',
+    seoDescription:
+      'Start a courier franchise business in India: steps, investment ranges, space, GST and registrations, daily operations and the software to manage bookings and MIS.',
+    datePublished: '2026-12-15',
+    heroImage: '/images/marketing/web-logistics-hub.jpg',
+    keywords: [
+      'courier franchise business India',
+      'how to start courier franchise',
+      'courier franchise cost India',
+      'courier business setup India',
+      'courier franchise software',
+    ],
+    answer:
+      "To start a courier franchise in India, pick a courier brand whose model fits your area, check its investment and space needs, register your business and GST where required, set up a small counter with a computer, printer and scale, and follow the brand's booking and handover process. Franchise directories in December 2026 list most courier franchises between about INR 10,000 and INR 5 lakh, with 100 to 500 sq ft of space.",
+    nextStepLink: { label: 'Courier franchise software', href: '/solutions/courier-franchise' },
+    sections: [
+      {
+        heading: 'Franchise or your own courier brand?',
+        paragraphs: [
+          "There are two ways into the courier business. A franchise (also called a booking counter, pickup point or channel partner) lets you sell an established brand's network under its rules and rates. Your own brand means you build partner tie-ups, branches and hubs yourself.",
+          'A franchise is faster and cheaper to start because the brand brings the network, rates and tracking. Your own brand gives you more control and margin but needs carrier partnerships, hub operations and software from day one. Many operators start as a franchise and later run several franchise points or launch their own network.',
+        ],
+      },
+      {
+        heading: 'Step-by-step: starting a courier franchise',
+        paragraphs: [],
+        bullets: [
+          'Study local demand: count nearby shops, offices, online sellers and residential areas that send parcels or documents.',
+          'Shortlist two or three courier brands that are strong in your area and in the lanes your customers need.',
+          "Compare each brand's investment, space requirement, commission or margin structure, and any monthly targets.",
+          "Apply through the brand's official partner or franchise page, and verify any agent or middleman before paying.",
+          'Sign the agreement only after reading the terms on territory, payouts, deposits, exit and liability for lost shipments.',
+          "Register the business, set up the counter and branding, and complete the brand's training.",
+          'Start local marketing: tie-ups with shops and small businesses usually bring steady repeat volume.',
+        ],
+      },
+      {
+        heading: 'Investment and space ranges',
+        paragraphs: [
+          "Courier franchise costs vary by brand and format. On Franchise India's courier and delivery listings (checked December 2026), many pickup-point style franchises were listed between INR 10,000 and INR 50,000, with 80 to 300 sq ft of space. Larger booking counters, including DTDC's listing, were shown at INR 2 lakh to INR 5 lakh with about 200 to 500 sq ft.",
+          'Listings change often and some figures come from brand-submitted profiles, so always confirm the current amount, deposits and fees directly with the brand in writing.',
+        ],
+        table: {
+          caption: 'Typical courier franchise formats in India (December 2026 listings)',
+          headers: ['Format', 'Listed investment', 'Space'],
+          rows: [
+            ['Pickup or delivery point', 'About INR 10,000 to INR 50,000', 'About 80 to 200 sq ft'],
+            [
+              'Booking counter or small franchise',
+              'About INR 50,000 to INR 2 lakh',
+              'About 100 to 300 sq ft',
+            ],
+            [
+              'Branded franchise office',
+              'About INR 2 lakh to INR 5 lakh',
+              'About 200 to 500 sq ft',
+            ],
+          ],
+        },
+      },
+      {
+        heading: 'Where the money goes',
+        paragraphs: [
+          'Beyond any franchise fee or security deposit, budget for the basics of running a counter.',
+        ],
+        bullets: [
+          'Shop rent and deposit in a visible, easy-to-reach location.',
+          "Branding and signage as per the brand's guidelines.",
+          'Computer, internet connection, label or receipt printer and a digital weighing scale.',
+          'Packing material and a small stock of envelopes and boxes.',
+          'Staff salary if you hire a counter assistant or pickup boy.',
+          'Working capital for the first few months until volume builds.',
+        ],
+      },
+      {
+        heading: 'Registrations and paperwork',
+        paragraphs: [
+          'Requirements depend on your state, business structure and turnover, so check with a local CA before you start. Common items include:',
+        ],
+        bullets: [
+          'PAN and a current bank account in the business name.',
+          "Shop and Establishment registration under your state's rules.",
+          'GST registration, which brands often ask for and which is mandatory above the turnover threshold.',
+          'Udyam (MSME) registration, which is optional but useful for some schemes and loans.',
+          'Rent or ownership papers for the premises, plus KYC documents the brand requests.',
+        ],
+      },
+      {
+        heading: 'Daily operations of a courier franchise',
+        paragraphs: [
+          "A typical day follows the same loop: accept bookings at the counter or on pickups, weigh and pack, generate the AWB or docket, collect payment, bag shipments and hand them over to the brand's pickup at cut-off time. Incoming shipments for your area may also need delivery runs and proof of delivery.",
+          'Most mistakes happen at booking: wrong PIN codes, unserviceable destinations, wrong weight or missing receiver details. Each one comes back as a delay, an RTO or a customer complaint, so a clean booking process matters more than speed.',
+        ],
+      },
+      {
+        heading: 'Software you need to run it',
+        paragraphs: [
+          "A single franchise counter usually works inside the courier brand's own booking portal. Software becomes your problem when you run several franchise points, work with more than one courier partner, or build your own brand with branches and hubs.",
+          'At that stage you need one system for bookings, PIN validation, hub handover, delivery runs, POD and branch-wise MIS, with role-based access so each franchise point sees only its own data. Doorear is logistics management software for courier & 3PL networks built for this multi-branch model; our courier franchise software page shows how head office and franchise points work together.',
+        ],
+        table: {
+          caption: 'Software needs by stage',
+          headers: ['Stage', 'What you need'],
+          rows: [
+            [
+              'One franchise counter',
+              "The brand's booking portal, a simple daily register or sheet",
+            ],
+            [
+              'Several counters or partners',
+              'Central bookings, PIN checks, partner-wise reports, billing',
+            ],
+            [
+              'Own brand with branches and hubs',
+              'Full courier operations software: bookings, hubs, delivery runs, POD, MIS, permissions',
+            ],
+          ],
+        },
+      },
+      {
+        heading: 'Mistakes to avoid',
+        paragraphs: [],
+        bullets: [
+          'Paying an unverified agent who claims to sell franchises on behalf of a big brand.',
+          'Choosing a brand that is weak in the lanes your customers actually ship to.',
+          'Ignoring monthly targets or penalties written into the agreement.',
+          'Running bookings on paper, which hides errors until shipments come back.',
+          "Expanding to more counters before you have a way to see each one's numbers.",
         ],
       },
     ],
