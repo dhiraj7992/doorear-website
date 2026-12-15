@@ -1531,6 +1531,206 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: 'courier-business-excel-vs-software',
+    title: 'Running a courier business on Excel vs courier software: when to switch',
+    seoTitle: 'Courier Business in Excel vs Software: When to Switch',
+    description:
+      'Many Indian courier companies start on Excel and WhatsApp. This guide shows where spreadsheets break, the signs it is time to switch, and how to move to courier software without stopping operations.',
+    seoDescription:
+      'Excel or courier software? See where spreadsheets break for courier and 3PL teams, 7 signs it is time to switch, costs compared, and a safe step-by-step move plan.',
+    datePublished: '2026-12-15',
+    heroImage: '/images/marketing/web-ops-3.jpg',
+    nextStepLink: {
+      label: 'Courier management software',
+      href: '/solutions/courier-management-software',
+    },
+    keywords: [
+      'courier software vs excel',
+      'courier booking excel sheet',
+      'courier management system',
+      'replace excel logistics software',
+      'courier business software India',
+    ],
+    answer:
+      'Excel works for a single courier counter with a few dozen bookings a day. Once you have more than one branch, a hub, several courier partners or staff updating the same sheet, Excel starts losing shipments, duplicating AWBs and delaying MIS. That is usually the point to move to courier management software, branch by branch, with the old sheet running in parallel for a week.',
+    sections: [
+      {
+        heading: 'Why courier businesses start on Excel',
+        paragraphs: [
+          'Excel is free, everyone knows it and it bends to any process. A new courier office can track bookings, weights, partners and payments in one sheet on day one, and share updates on WhatsApp. For a small, single-location business that is a sensible start.',
+        ],
+      },
+      {
+        heading: 'Where spreadsheets break',
+        paragraphs: ['The problems appear as soon as more people and places touch the same data.'],
+        table: {
+          caption: 'Excel vs courier management software',
+          headers: ['Task', 'Excel and WhatsApp', 'Courier management software'],
+          rows: [
+            [
+              'Booking',
+              'Typed by hand; wrong PINs and duplicate AWBs are common',
+              'Form with PIN checks and one AWB per shipment',
+            ],
+            [
+              'Hub and branch updates',
+              'Each site keeps its own copy of the sheet',
+              'Scans update one shared record',
+            ],
+            [
+              'Bags and manifests',
+              'Separate sheets or paper challans',
+              'Parcels scanned into bags and onto manifests',
+            ],
+            [
+              'Delivery runs',
+              'Rider lists on paper or WhatsApp',
+              'Riders assigned in the system, closed with POD',
+            ],
+            ['MIS', 'Built at night by merging sheets', 'Live by branch, partner and lane'],
+            [
+              'Access control',
+              'Anyone with the file sees everything',
+              'Each branch sees only its own data',
+            ],
+            [
+              'Billing',
+              'Copied into a billing sheet or tool',
+              'GST-ready invoices from the same records',
+            ],
+          ],
+        },
+      },
+      {
+        heading: 'Seven signs it is time to switch',
+        paragraphs: [],
+        bullets: [
+          'You run more than one branch, hub or franchise point.',
+          'Two people edit the same sheet and overwrite each other.',
+          'Shipments go missing between booking and hub inward, and no one can say where.',
+          'Daily MIS takes someone an hour or more to prepare.',
+          'Customers call to ask for status because your team cannot answer quickly.',
+          'Billing disputes come from wrong weights or missing POD.',
+          'You want to add franchise points but cannot control what each one sees.',
+        ],
+      },
+      {
+        heading: 'What it costs to switch',
+        paragraphs: [
+          'Excel looks free, but the cost shows up as staff hours, lost shipments and late billing. Courier software in India ranges from entry plans of a few hundred rupees a month to tens of thousands for large networks. Doorear, for example, has a free 10-day trial, then plans from INR 499 a month (December 2026 prices). Compare that with the salary hours your team spends merging sheets each week.',
+        ],
+      },
+      {
+        heading: 'How to move from Excel without stopping work',
+        paragraphs: [],
+        bullets: [
+          'Clean your master data first: branches, courier partners and serviceable PIN codes.',
+          'Start with one branch or hub, not the whole network.',
+          'Run the new software and the old sheet side by side for about a week.',
+          'Compare daily counts: booked, manifested, received, out for delivery, delivered.',
+          'Train counter, hub and rider-desk staff on their own screens only.',
+          'Switch off the old sheet for that branch once the numbers match, then add the next branch.',
+          'Keep an export of the old sheets for reference and audits.',
+        ],
+      },
+      {
+        heading: 'When Excel is still fine',
+        paragraphs: [
+          "If you run one counter, book through a single courier brand's portal and handle a few dozen shipments a day, a well-kept sheet may be enough. Revisit the decision when you add a second branch or partner.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'e-way-bill-guide-courier-3pl-india',
+    title: 'E-way bill for courier and 3PL companies: a practical guide',
+    seoTitle: 'E-Way Bill Rules for Courier & 3PL Companies (2027 Guide)',
+    description:
+      'What courier and 3PL teams need to know about e-way bills in India: the INR 50,000 rule, Part A and Part B, who generates what, validity by distance, consolidated e-way bills and the documents to carry.',
+    seoDescription:
+      'E-way bill rules for courier and 3PL teams in India: the INR 50,000 limit, Part A vs Part B, validity by distance, consolidated EWB-02 and documents to carry.',
+    datePublished: '2026-12-15',
+    heroImage: '/images/marketing/web-ops-1.jpg',
+    keywords: [
+      'e-way bill for courier',
+      'e-way bill rules',
+      'e-way bill transporter',
+      'consolidated e-way bill',
+      'e-way bill validity',
+    ],
+    answer:
+      'Under GST rule 138, an e-way bill is needed when a consignment worth more than INR 50,000 (including tax) is moved. Part A carries the invoice and goods details; Part B carries the vehicle or transport document number. For goods sent through a courier agency or e-commerce operator, the agency may fill Part A. Normal cargo gets one day of validity for every 200 km.',
+    sections: [
+      {
+        heading: 'When an e-way bill is needed',
+        paragraphs: [
+          'An e-way bill (form GST EWB-01) is required when goods with a consignment value above INR 50,000, including GST and cess, are moved. Inter-state movement to a job worker and inter-state movement of handicraft goods by exempted persons need one whatever the value. Below the limit, it can still be generated voluntarily.',
+          'Rules change and some states set their own limits for movement within the state, so check the current rule and your state notification before relying on any number here. This guide is general information, not tax advice; confirm specific cases with your CA.',
+          "Sources: CBIC e-way bill rules and Taxmann's summary of rule 138 (updated 8 December 2026).",
+        ],
+      },
+      {
+        heading: 'Part A and Part B: who fills what',
+        paragraphs: [],
+        table: {
+          caption: 'E-way bill parts (rule 138 and form GST EWB-01)',
+          headers: ['Part', 'What it contains', 'Who fills it'],
+          rows: [
+            [
+              'Part A',
+              'GSTIN of supplier and recipient, delivery PIN, invoice or challan number, value, HSN code and reason for transport',
+              'The registered person causing the movement, or the transporter on their behalf; for goods sent through a courier agency or e-commerce operator, that agency or operator may fill it',
+            ],
+            [
+              'Part B',
+              'Vehicle number for road transport, or the GR, RR, airway bill or bill of lading number',
+              'Whoever transports the goods',
+            ],
+          ],
+        },
+      },
+      {
+        heading: 'Validity by distance',
+        paragraphs: [
+          'For normal cargo, an e-way bill is valid for one day up to 200 km, plus one more day for every additional 200 km. Over-dimensional cargo gets one day for every 20 km. A transporter can extend validity within eight hours of expiry by giving a reason.',
+        ],
+        table: {
+          caption: 'Validity for normal cargo',
+          headers: ['Distance', 'Validity'],
+          rows: [
+            ['Up to 200 km', '1 day'],
+            ['201 to 400 km', '2 days'],
+            ['401 to 600 km', '3 days'],
+            ['Every further 200 km', '1 more day'],
+          ],
+        },
+      },
+      {
+        heading: 'Consolidated e-way bills for linehaul',
+        paragraphs: [
+          'Courier and 3PL vehicles usually carry many consignments together. In that case the transporter can generate a consolidated e-way bill (form GST EWB-02) that lists the individual e-way bills on the vehicle. It works like a trip sheet for that vehicle.',
+          'Vehicle details in Part B can be left out for movement of up to 50 km within the same state between the consignor and the transporter, or between the transporter and the consignee, which covers many first-mile and last-mile legs.',
+        ],
+      },
+      {
+        heading: 'Documents to carry',
+        paragraphs: [],
+        bullets: [
+          'The tax invoice, bill of supply or delivery challan.',
+          'The e-way bill, or its number, on paper or in electronic form.',
+          'For imports, a copy of the bill of entry.',
+        ],
+      },
+      {
+        heading: 'Making it part of daily operations',
+        paragraphs: [
+          'Most e-way bill problems in courier networks come from missing invoice values at booking and from vehicles leaving the hub without a matching list of consignments. Two habits help: capture invoice value and GSTIN details at booking for high-value B2B shipments, and check that every manifest for a linehaul vehicle matches the e-way bills for the goods on it.',
+          'Doorear keeps bookings, bags and manifests for each linehaul vehicle in one record, which makes that daily check easier. E-way bills themselves are generated on the government portal or through your GST software.',
+        ],
+      },
+    ],
+  },
 ]
 
 export function getPostBySlug(slug: string): BlogPost | undefined {
