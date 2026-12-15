@@ -57,7 +57,7 @@ export default async function BlogPostPage({ params }: Props) {
   if (!post) notFound()
 
   const related = getRelatedPosts(slug, 3)
-  const rankingLink = getRankingLinkByBlogSlug(slug)
+  const rankingLink = post.nextStepLink ?? getRankingLinkByBlogSlug(slug)
   const breadcrumbs = breadcrumbJsonLd([
     { name: 'Home', path: '/' },
     { name: 'Blog', path: '/blog' },
