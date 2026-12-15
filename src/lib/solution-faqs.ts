@@ -238,6 +238,10 @@ export const solutionPageFaqs: Record<string, readonly { q: string; a: string }[
       q: 'Does tracking integrate with partner systems?',
       a: 'Integration scope is deployment-specific—confirm with sales.',
     },
+    {
+      q: 'Is Doorear courier tracking software?',
+      a: 'Yes, for operators. Each AWB is tracked from booking through bag, manifest, hub inward, OFD and POD, based on scans in your own hubs and branches.',
+    },
   ],
   'procurement-rfq': [
     {
