@@ -32,6 +32,64 @@ export type DepthGuide = {
 }
 
 export const depthGuides: Record<string, DepthGuide> = {
+  'features/shipment-tracking': {
+    title: 'Courier tracking software: what operators should track',
+    answer:
+      'Courier tracking software records where every shipment is in the network: booked, received at hub, bagged and manifested, in transit, received at destination, out for delivery and delivered with proof. For a courier or 3PL company, good tracking software is fed by real scans from hubs and branches, so customer service, dispatch and head office all see the same status.',
+    sections: [
+      {
+        heading: 'Customer tracking vs operator tracking',
+        paragraphs: [
+          'Most "tracking software" results are tracking pages for online sellers or tools that read courier status from many carriers. A courier company needs the other side: the internal record that creates those statuses in the first place.',
+        ],
+        table: {
+          caption: 'Two kinds of tracking software',
+          headers: ['Question', 'Seller tracking tool', 'Operator tracking (Doorear)'],
+          rows: [
+            [
+              'Who uses it',
+              'Online sellers and their customers',
+              'Courier companies, franchises and 3PLs',
+            ],
+            [
+              'Where status comes from',
+              'Carrier updates read from outside',
+              'Scans and actions inside your own hubs and branches',
+            ],
+            [
+              'What it shows',
+              'Latest status per order',
+              'Every stage, with branch, manifest and delivery run',
+            ],
+            ['Main use', 'Fewer "where is my order" calls', 'Find delays early and fix them'],
+          ],
+        },
+      },
+      {
+        heading: 'Stages Doorear tracks for each AWB',
+        paragraphs: [],
+        bullets: [
+          'Booked at a branch, after the PIN serviceability check.',
+          'Scanned into a bag and added to a manifest at the origin hub.',
+          'Inward at the destination hub or branch.',
+          'Sorted by route and assigned to a rider: out for delivery (OFD).',
+          'Delivered, with proof of delivery (POD).',
+        ],
+      },
+      {
+        heading: 'Using tracking data every day',
+        paragraphs: [
+          'Tracking is most useful when someone acts on it. Doorear MIS tabs for bookings, manifests, received, OFD and deliveries show where shipments are stuck, by branch, so the morning stand-up starts with a list instead of phone calls.',
+        ],
+      },
+      {
+        heading: 'Customer-facing tracking',
+        paragraphs: [
+          'Doorear is operator-first. Customer-facing tracking pages and notifications depend on your deployment, so confirm the scope with our team during the demo.',
+        ],
+      },
+    ],
+  },
   'solutions/courier-management-software': {
     title: 'Courier management software: a guide for Indian courier networks',
     answer:

@@ -1417,6 +1417,120 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: 'logistics-software-india-types-courier-3pl',
+    title:
+      'Logistics software in India: types, features and how courier & 3PL companies should choose',
+    seoTitle: 'Logistics Software in India: Types & How to Choose (2027)',
+    description:
+      'A plain guide to logistics software in India: the main types (TMS, WMS, courier operations, shipping aggregators, fleet and last-mile tools), what each does, and how courier and 3PL companies should pick one.',
+    seoDescription:
+      'Logistics software in India explained: TMS, WMS, courier operations software, shipping aggregators and last-mile tools, what each does, and a checklist for courier and 3PL teams.',
+    datePublished: '2026-12-15',
+    heroImage: '/images/marketing/hero-logistics.jpg',
+    nextStepLink: {
+      label: 'Courier management software',
+      href: '/solutions/courier-management-software',
+    },
+    keywords: [
+      'logistics software India',
+      'logistics software',
+      'logistics management software India',
+      'logistics application',
+      'logistics software for courier companies',
+    ],
+    answer:
+      'Logistics software is any system that plans, runs or records the movement and storage of goods. In India it usually means one of six types: transport management (TMS), warehouse management (WMS), courier operations software, shipping aggregators, last-mile and route tools, or fleet tracking. Courier and 3PL companies with branches and hubs need courier operations software first; the other types solve different problems.',
+    sections: [
+      {
+        heading: 'The six types of logistics software',
+        paragraphs: [
+          'Most confusion comes from one word covering very different products. A steel plant, an online seller and a courier franchise all buy "logistics software", but they need different things.',
+        ],
+        table: {
+          caption: 'Types of logistics software used in India',
+          headers: ['Type', 'What it does', 'Typical buyer'],
+          rows: [
+            [
+              'Transport management system (TMS)',
+              'Plans freight, places vehicles, tracks trips and settles freight bills',
+              'Manufacturers, shippers and transporters moving truckloads',
+            ],
+            [
+              'Warehouse management system (WMS)',
+              'Runs receiving, storage, picking and packing inside a warehouse',
+              'Warehouses, fulfilment centres and brands with stock',
+            ],
+            [
+              'Courier operations software',
+              'Runs AWB booking, hubs, bags and manifests, delivery runs, POD, MIS and billing across branches',
+              'Courier companies, franchise networks and 3PLs',
+            ],
+            [
+              'Shipping aggregator',
+              'Compares courier rates and prints labels for orders',
+              'Online sellers and D2C brands',
+            ],
+            [
+              'Last-mile and route tools',
+              'Plans rider routes and tracks deliveries in the field',
+              'Businesses running their own delivery fleet',
+            ],
+            [
+              'Fleet tracking',
+              'GPS, fuel and driver tracking for owned vehicles',
+              'Fleet owners and transporters',
+            ],
+          ],
+        },
+      },
+      {
+        heading: 'Which type a courier or 3PL company needs',
+        paragraphs: [
+          'A courier or 3PL network sells movement of many small shipments through its own branches and hubs, often with partner carriers. Its daily problems are booking errors, hub delays, missing manifests, late delivery runs and MIS that arrives a day late. Those are solved by courier operations software, not by a freight TMS or a label tool.',
+          'Add other types only when a real need appears: a WMS if you start storing stock for clients, route tools if you run a large own rider fleet, fleet tracking if you own linehaul vehicles.',
+        ],
+      },
+      {
+        heading: 'Features checklist for courier and 3PL logistics software',
+        paragraphs: [],
+        bullets: [
+          'AWB or docket booking with PIN serviceability checks.',
+          'Hub inward scans, sorting, bags and manifests for each linehaul vehicle.',
+          'Delivery runs with rider assignment, OFD status and proof of delivery.',
+          'Branch hierarchy and role-based access for franchise points and hubs.',
+          'MIS by branch, partner and lane, available during the day, not only at month end.',
+          'GST-ready invoicing and accounts.',
+          'Partner and carrier management if you work with more than one courier.',
+          'Works on a phone for branch and hub staff.',
+          'Clear INR pricing and data export if you leave.',
+        ],
+      },
+      {
+        heading: 'Logistics software vs logistics application',
+        paragraphs: [
+          'People also search for a "logistics application" or "courier application". Most of those searches are from people who want to send a parcel, and the results are consumer apps from courier brands. Business software for running a courier network is usually a web application that staff open in a browser. Doorear, for example, can be installed on a phone from the mobile browser and opens like an app, without a Play Store download.',
+        ],
+      },
+      {
+        heading: 'Questions to ask before you buy',
+        paragraphs: [],
+        bullets: [
+          'Which of the six types is this product, really? Ask for a demo on your own sample shipments.',
+          'Does it model branches, hubs and franchise points, or only one account?',
+          'Which courier partners, e-commerce stores and accounting tools does it connect with today?',
+          'How is it priced in INR: per user, per shipment, per branch or one-time licence?',
+          'How long does rollout take for a network your size, and who trains staff?',
+        ],
+      },
+      {
+        heading: 'Where Doorear fits',
+        paragraphs: [
+          'Doorear is logistics management software for courier & 3PL networks in India. It is courier operations software: bookings, hubs, manifests, delivery runs, branch MIS, GST-ready accounts and optional procurement in one multi-branch workspace. It is not a WMS or a fleet GPS system. See the courier management software page or the pricing page to check fit.',
+        ],
+      },
+    ],
+  },
 ]
 
 export function getPostBySlug(slug: string): BlogPost | undefined {
