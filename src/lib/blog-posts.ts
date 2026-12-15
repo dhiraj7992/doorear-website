@@ -967,9 +967,15 @@ export const blogPosts: BlogPost[] = [
     seoDescription:
       'Compare courier management software in India for 2027: the 4 types of tools, must-have features, INR pricing ranges and a checklist for courier and 3PL teams.',
     datePublished: '2026-12-14',
+    dateModified: '2026-12-15',
     heroImage: '/images/marketing/web-logistics-hub.jpg',
+    nextStepLink: {
+      label: 'Courier management software',
+      href: '/solutions/courier-management-software',
+    },
     keywords: [
       'best courier management software India',
+      'top 10 courier management software in India',
       'courier management software',
       'courier software India',
       'courier management system',
@@ -1017,6 +1023,67 @@ export const blogPosts: BlogPost[] = [
           'Doorear is courier operations software: logistics management software for courier & 3PL networks, with bookings, hubs, delivery runs, MIS and procurement in one multi-branch workspace.',
           "Directory listings change often, so treat any list (including this one) as a starting point and check each vendor's current product and pricing directly.",
         ],
+      },
+      {
+        heading: 'Shortlist: courier software options in India (December 2026)',
+        paragraphs: [
+          'This shortlist uses only what each vendor or a public software directory showed in December 2026. It is not a ranking: the right pick depends on the type of business you run. Prices change, so confirm them with each vendor.',
+        ],
+        table: {
+          caption: 'Courier software options in India, with published prices where shown',
+          headers: ['Tool', 'Type', 'Built for', 'Published price (Dec 2026)', 'Where we checked'],
+          rows: [
+            [
+              'Doorear',
+              'Courier operations software',
+              'Courier companies, franchise networks and 3PLs with branches and hubs',
+              'Free 10-day trial; INR 499 to INR 24,999 a month; Enterprise from INR 45,000 a month',
+              'doorear.com pricing page',
+            ],
+            [
+              'Courier Mitra',
+              'Courier aggregator and booking software',
+              'Small courier and e-commerce businesses',
+              'Plans listed from INR 1,000 to INR 24,000, plus INR 30,000 one-time setup',
+              'Software Advice profile',
+            ],
+            [
+              'cTrunk',
+              'Courier and logistics software',
+              'Courier businesses: parcel booking, invoicing, billing and accounts',
+              'Annual subscription, price on request; 14-day trial',
+              'GoodFirms profile',
+            ],
+            [
+              'Courier365Cloud (Citta Solutions)',
+              'Courier management software',
+              'Courier companies',
+              'Listed at INR 1,50,000 a month',
+              'IndiaMART listing',
+            ],
+            [
+              'LogiNext Mile',
+              'Delivery and route management',
+              'Businesses running delivery fleets',
+              'Not shown on the pages we checked',
+              'Capterra India listing',
+            ],
+            [
+              'Locus',
+              'Enterprise last-mile platform',
+              'Large retail, FMCG, 3PL and e-commerce companies',
+              'Custom pricing',
+              'Locus website',
+            ],
+            [
+              'Shipsy',
+              'Enterprise logistics platform',
+              'Large shippers, 3PLs and courier companies',
+              'Not shown on the pages we checked',
+              'Shipsy website',
+            ],
+          ],
+        },
       },
       {
         heading: 'Features checklist for courier companies',
