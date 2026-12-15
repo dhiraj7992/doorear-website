@@ -23,6 +23,7 @@ Doorear connects manufacturers, eCommerce companies, distributors, courier compa
 - Solutions hub: https://doorear.com/solutions
 - Compare LOS vs TMS: https://doorear.com/compare/logistics-operating-system-vs-tms
 - Compare vs Shiprocket: https://doorear.com/compare/doorear-vs-shiprocket
+- Courier management software: https://doorear.com/solutions/courier-management-software
 - Logistics marketplace: https://doorear.com/solutions/logistics-marketplace
 - Courier aggregation: https://doorear.com/solutions/courier-aggregation
 - Multi-carrier shipping: https://doorear.com/solutions/multi-carrier-shipping
@@ -32,6 +33,7 @@ Doorear connects manufacturers, eCommerce companies, distributors, courier compa
 - RFQ module: https://doorear.com/features/procurement-rfq
 - Shipment tracking: https://doorear.com/features/shipment-tracking
 - Hub operations: https://doorear.com/features/hub-operations
+- Dispatch management: https://doorear.com/features/dispatch-management
 - Blog: https://doorear.com/blog
 
 ## Honest scope (do not over-claim)

@@ -1,15 +1,14 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import DepthGuideSection from '@/components/marketing/DepthGuideSection'
+import { getDepthGuide } from '@/lib/depth-guides'
 import CTABlock from '@/components/marketing/CTABlock'
 import MarketingPageHero from '@/components/marketing/MarketingPageHero'
 import PageFaqSection from '@/components/marketing/PageFaqSection'
 import RelatedGuidesSection from '@/components/marketing/RelatedGuidesSection'
 import SolutionAudienceSections from '@/components/marketing/SolutionAudienceSections'
 import { getSiteUrl, SITE_NAME } from '@/components/marketing/site-config'
-import {
-  featurePages,
-  getFeatureBySlug,
-} from '@/lib/feature-pages'
+import { featurePages, getFeatureBySlug } from '@/lib/feature-pages'
 import { breadcrumbJsonLd } from '@/lib/seo-jsonld'
 import BeforeAfterStory from '@/components/marketing/stories/BeforeAfterStory'
 
@@ -42,6 +41,7 @@ export default async function FeatureModulePage({ params }: Props) {
   const feature = getFeatureBySlug(module)
   if (!feature) notFound()
 
+  const guide = getDepthGuide(`features/${feature.slug}`)
   const siteUrl = getSiteUrl()
   const breadcrumbs = breadcrumbJsonLd([
     { name: 'Home', path: '/' },
@@ -72,8 +72,7 @@ export default async function FeatureModulePage({ params }: Props) {
         eyebrow={feature.eyebrow}
         title={
           <>
-            {feature.title}{' '}
-            <span className='aigocy-gradient-text'>{feature.titleHighlight}</span>
+            {feature.title} <span className='aigocy-gradient-text'>{feature.titleHighlight}</span>
           </>
         }
         description={feature.intro}
@@ -90,10 +89,8 @@ export default async function FeatureModulePage({ params }: Props) {
         }
       />
       <SolutionAudienceSections solution={feature} />
-      <RelatedGuidesSection
-        slugs={feature.relatedBlogSlugs}
-        title='Related guides'
-      />
+      {guide && <DepthGuideSection guide={guide} />}
+      <RelatedGuidesSection slugs={feature.relatedBlogSlugs} title='Related guides' />
       <PageFaqSection slug={feature.slug} />
       <CTABlock
         title={`Evaluate ${feature.eyebrow.replace(/^Features · /, '')} for your tenant`}

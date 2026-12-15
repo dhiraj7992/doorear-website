@@ -115,11 +115,7 @@ export const featurePages: FeaturePage[] = [
     metaTitle: 'Hub Operations Software | Courier India',
     description:
       'Hub operations software for inward queues, bagging, manifests, and handoffs to linehaul or last mile—on Doorear with stage-level accountability.',
-    keywords: [
-      'hub operations software',
-      'courier hub management',
-      'inward operations logistics',
-    ],
+    keywords: ['hub operations software', 'courier hub management', 'inward operations logistics'],
     eyebrow: 'Features · Hub operations',
     title: 'Hub operations software for',
     titleHighlight: 'sortation and handoffs',
@@ -203,6 +199,39 @@ export const featurePages: FeaturePage[] = [
       'subscription-plans-offline-billing-transparency',
     ],
     heroImage: '/images/marketing/page-pricing-ai.jpg',
+  },
+  {
+    slug: 'dispatch-management',
+    metaTitle: 'Dispatch Management Software | Courier India',
+    description:
+      'Courier dispatch software on Doorear: bag and manifest outbound shipments, record which vehicle leaves when, sort inward parcels by route, assign riders for out-for-delivery and close runs with POD.',
+    keywords: [
+      'dispatch software',
+      'dispatch management software',
+      'courier dispatch software',
+      'dispatch solutions logistics India',
+    ],
+    eyebrow: 'Features · Dispatch management',
+    title: 'Dispatch management software for',
+    titleHighlight: 'hubs, linehaul and delivery runs',
+    intro:
+      'In a courier network, dispatch happens twice: parcels leave the origin hub on a manifest, and they leave the destination branch on a delivery run. Doorear records both, so branch teams know exactly what left, on which vehicle and when, and which rider has which shipment.',
+    painPoints: [
+      'Outbound bags and vehicles tracked on paper challans or WhatsApp photos.',
+      'Inward parcels sorted by memory, with riders assigned by shouting across the floor.',
+      'No one can say at 11 AM how many shipments are out for delivery.',
+    ],
+    benefits: [
+      'Scan parcels into bags and onto manifests for each linehaul vehicle.',
+      'Sort inward parcels by route and assign a rider for out-for-delivery.',
+      'MIS tabs for bookings, manifests, received, OFD and deliveries.',
+    ],
+    relatedBlogSlugs: [
+      'ofd-metrics-courier-standups',
+      'hub-inward-queue-bottlenecks',
+      'booking-to-delivery-shipment-lifecycle-doorear',
+    ],
+    heroImage: '/images/marketing/hero-logistics-hub.jpg',
   },
 ]
 

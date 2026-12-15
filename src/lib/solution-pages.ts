@@ -175,8 +175,7 @@ export const solutionPages: SolutionPage[] = [
   },
   {
     slug: 'courier-aggregation',
-    seoTitle:
-      'Courier Aggregator Software for B2B Networks India',
+    seoTitle: 'Courier Aggregator Software for B2B Networks India',
     seoDescription:
       'What is a courier aggregator for B2B? Doorear lets Indian courier and 3PL teams run many partner carriers, AWB bookings, hubs and MIS in one workspace.',
     metaTitle: 'Courier Aggregator Platform | B2B India',
@@ -213,8 +212,7 @@ export const solutionPages: SolutionPage[] = [
   },
   {
     slug: 'multi-carrier-shipping',
-    seoTitle:
-      'Multi Carrier Shipping Software for India',
+    seoTitle: 'Multi Carrier Shipping Software for India',
     seoDescription:
       'Multi carrier shipping software for Indian courier and 3PL networks: one AWB record per shipment, PIN checks per partner lane, hub scans and MIS for every carrier.',
     metaTitle: 'Multi Carrier Shipping Software | India B2B',
@@ -285,6 +283,9 @@ export const solutionPages: SolutionPage[] = [
   },
   {
     slug: 'transport-management',
+    seoTitle: 'Transport Management Software for Courier & 3PL India',
+    seoDescription:
+      'Transport management software for Indian courier and 3PL networks: bookings, bags, manifests, linehaul legs, delivery runs, POD and branch MIS in one TMS.',
     metaTitle: 'Transport Management Platform | Courier & 3PL India',
     description:
       'Doorear is a transport management platform for Indian courier and 3PL operators—bookings, manifests, inward legs, delivery runs, hub coordination, and branch workflows in one TMS-aligned workspace.',
@@ -354,8 +355,7 @@ export const solutionPages: SolutionPage[] = [
   },
   {
     slug: 'courier-franchise',
-    seoTitle:
-      'Courier Franchise Software India: Control Every Branch',
+    seoTitle: 'Courier Franchise Software India: Control Every Branch',
     seoDescription:
       'Run a courier franchise network from one system: branches book AWBs, hubs scan and dispatch, and head office sees MIS for every franchise point and lane.',
     metaTitle: 'Courier Franchise Software | Multi-Branch India',
@@ -393,8 +393,7 @@ export const solutionPages: SolutionPage[] = [
   },
   {
     slug: 'last-mile-delivery',
-    seoTitle:
-      'Last Mile Delivery Software India: OFD, POD & Runs',
+    seoTitle: 'Last Mile Delivery Software India: OFD, POD & Runs',
     seoDescription:
       'Last mile delivery software for Indian courier and 3PL networks: create delivery runs, track OFD, record POD and catch bad PINs early, with branch-wise MIS.',
     metaTitle: 'Last Mile Delivery Platform | India B2B',
@@ -430,15 +429,50 @@ export const solutionPages: SolutionPage[] = [
     heroImage: '/images/marketing/page-features-ai.jpg',
     kind: 'capability',
   },
+  {
+    slug: 'courier-management-software',
+    seoTitle: 'Courier Management Software in India: Booking to POD',
+    seoDescription:
+      'Courier management software for Indian courier companies, franchises and 3PLs: AWB booking, PIN checks, hubs, manifests, delivery runs, POD, MIS and GST billing.',
+    metaTitle: 'Courier Management Software | India',
+    description:
+      'Courier management software for Indian courier companies, franchise networks and 3PLs: booking, hubs, manifests, delivery runs, POD, branch MIS and GST-ready accounts in one workspace.',
+    keywords: [
+      'courier management software',
+      'courier software',
+      'courier management system',
+      'courier software India',
+      'courier management app',
+    ],
+    eyebrow: 'Solutions · Courier management software',
+    title: 'Courier management software for',
+    titleHighlight: 'courier companies & 3PL networks',
+    intro:
+      'Courier management software should follow a shipment from the booking counter to proof of delivery. Doorear gives Indian courier companies, franchise networks and 3PLs one system for AWB booking, PIN validation, hub scans, bags and manifests, delivery runs, branch MIS and GST-ready accounts.',
+    painPoints: [
+      'Bookings in registers or Excel, with wrong PINs found only at the hub.',
+      'Hub, branch and delivery teams each keep their own status list.',
+      'Head office waits for end-of-day calls to know volumes and delays.',
+    ],
+    benefits: [
+      'One AWB record from booking through hub, manifest, OFD and POD.',
+      'Branch hierarchy and roles so every site sees only its own work.',
+      'Daily MIS by branch, partner and lane, plus GST-ready invoicing.',
+    ],
+    relatedBlogSlugs: [
+      'best-courier-management-software-india',
+      'courier-management-software-pricing-india',
+      'booking-to-delivery-shipment-lifecycle-doorear',
+      'multi-branch-courier-operations-one-dashboard',
+    ],
+    heroImage: '/images/marketing/web-logistics-hub.jpg',
+    kind: 'capability',
+  },
 ]
 
-export const audienceSolutionPages = solutionPages.filter(
-  (p) => p.kind !== 'capability'
-)
+export const audienceSolutionPages = solutionPages.filter((p) => p.kind !== 'capability')
 
-export const capabilitySolutionPages = solutionPages.filter(
-  (p) => p.kind === 'capability'
-)
+export const capabilitySolutionPages = solutionPages.filter((p) => p.kind === 'capability')
 
 export function getSolutionBySlug(slug: string) {
   return solutionPages.find((page) => page.slug === slug)

@@ -1,6 +1,46 @@
 /** Page-level FAQs for GEO — keyed by solution or feature slug */
 
 export const solutionPageFaqs: Record<string, readonly { q: string; a: string }[]> = {
+  'courier-management-software': [
+    {
+      q: 'What is courier management software?',
+      a: 'Software that runs a courier business end to end: booking shipments with an AWB, checking PIN serviceability, hub scans, bags and manifests, delivery runs, proof of delivery, MIS and billing.',
+    },
+    {
+      q: 'Who is Doorear courier management software for?',
+      a: 'Courier companies, courier franchise networks and 3PLs in India that run branches and hubs. Online sellers who only need labels are better served by a shipping aggregator.',
+    },
+    {
+      q: 'Is there a Doorear mobile app?',
+      a: 'Yes. Doorear installs on a phone from the mobile browser and opens like an app. It is not listed on the Play Store or App Store, so there is no separate download.',
+    },
+    {
+      q: 'How much does Doorear cost?',
+      a: 'Plans start with a free 10-day trial, then Launch at INR 499 a month, Growth at INR 9,999, Scale at INR 24,999 and Enterprise from INR 45,000 a month. See the pricing page for current limits.',
+    },
+    {
+      q: 'Can each branch see only its own shipments?',
+      a: 'Yes. Branch hierarchy and role-based access scope bookings, manifests and delivery runs to each branch, while head office sees network MIS.',
+    },
+  ],
+  'dispatch-management': [
+    {
+      q: 'What does dispatch mean in courier operations?',
+      a: 'Sending shipments onward: from the origin hub on a manifest for linehaul, and from the destination branch on a delivery run with a rider.',
+    },
+    {
+      q: 'How does Doorear handle outbound dispatch?',
+      a: 'Parcels are scanned into bags and added to a manifest at the origin hub, so the branch sees what left, on which vehicle and when.',
+    },
+    {
+      q: 'Can Doorear assign riders?',
+      a: 'Yes. The destination branch scans bags in, sorts parcels by route and assigns a rider for out-for-delivery in the same system.',
+    },
+    {
+      q: 'Does Doorear optimise rider routes automatically?',
+      a: 'Doorear focuses on dispatch records, rider assignment, OFD and POD. If you need automated route optimisation for a large own fleet, discuss it with sales.',
+    },
+  ],
   'courier-aggregation': [
     {
       q: 'What is B2B courier aggregation on Doorear?',

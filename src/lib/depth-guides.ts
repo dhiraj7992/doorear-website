@@ -32,6 +32,199 @@ export type DepthGuide = {
 }
 
 export const depthGuides: Record<string, DepthGuide> = {
+  'solutions/courier-management-software': {
+    title: 'Courier management software: a guide for Indian courier networks',
+    answer:
+      'Courier management software is the system a courier company uses to book shipments, move them through hubs and delivery runs, prove delivery and report on the network. For Indian courier companies, franchise networks and 3PLs, it should cover AWB booking, PIN checks, hub scans, manifests, OFD and POD, branch MIS and GST-ready billing in one place.',
+    sections: [
+      {
+        heading: 'What courier management software does',
+        paragraphs: [
+          'A courier business runs the same loop every day: book, pick up, scan into the hub, bag and manifest, send on linehaul, receive at the destination, sort, deliver, prove delivery and bill. Courier management software keeps every step on one shipment record, so the counter, the hub, the delivery branch and head office all see the same status.',
+          'Without it, each team keeps its own register or sheet, and the numbers only meet at the end of the day, if at all.',
+        ],
+      },
+      {
+        heading: 'Doorear features by stage',
+        paragraphs: [],
+        table: {
+          caption: 'How Doorear covers the courier shipment lifecycle',
+          headers: ['Stage', 'What Doorear records'],
+          rows: [
+            ['Booking', 'AWB-style forward booking with sender, receiver, PIN, weight and partner'],
+            ['PIN check', 'Serviceable PIN validation before a booking is accepted'],
+            ['Origin hub', 'Inward scan, bagging and a manifest for each linehaul vehicle'],
+            ['Destination branch', 'Bag inward scan, sorting by route and rider assignment'],
+            [
+              'Delivery',
+              'Delivery runs with out-for-delivery (OFD) status and proof of delivery (POD)',
+            ],
+            [
+              'Reporting',
+              'MIS tabs for bookings, manifests, received, OFD and deliveries by branch',
+            ],
+            ['Accounts', 'GST-oriented invoicing and accounts in the same workspace'],
+            ['Access', 'Branch hierarchy with role-based access for franchise points and hubs'],
+          ],
+        },
+      },
+      {
+        heading: 'Who it is for',
+        paragraphs: [
+          'Doorear is built for businesses that run their own branches and hubs and work with courier partners.',
+        ],
+        bullets: [
+          'Courier companies with booking counters, hubs and delivery branches.',
+          'Courier franchise networks where head office needs MIS for every franchise point.',
+          '3PLs and logistics companies that move B2B shipments across partners.',
+          'Enterprise shippers that run their own dispatch and branch network.',
+        ],
+      },
+      {
+        heading: 'Courier management app on mobile',
+        paragraphs: [
+          'Branch staff and hub teams often work from a phone. Doorear can be installed on a phone from the mobile browser and then opens like an app, with no separate Play Store or App Store download. Updates reach every user at once, because there is no app version to keep in step.',
+        ],
+      },
+      {
+        heading: 'Pricing',
+        paragraphs: [
+          'Doorear publishes INR pricing: a free 10-day trial, Launch at INR 499 a month, Growth at INR 9,999 a month, Scale at INR 24,999 a month and Enterprise from INR 45,000 a month. Plans differ by included users and shipments, with add-ons for extra users, shipment top-ups and support tiers. See the pricing page for current limits, or read our guide to courier software pricing in India.',
+        ],
+      },
+      {
+        heading: 'Courier management software vs other tools',
+        paragraphs: [
+          'Searches for courier software mix four different kinds of product. Pick the type before comparing vendors.',
+        ],
+        table: {
+          caption: 'Which type of tool fits which business',
+          headers: ['Type', 'Best for', 'Main job'],
+          rows: [
+            [
+              'Courier management software (Doorear)',
+              'Courier companies, franchises, 3PLs',
+              'Run bookings, hubs, delivery runs, MIS and billing across branches',
+            ],
+            [
+              'Shipping aggregator',
+              'Online sellers and D2C brands',
+              'Compare courier rates and print labels',
+            ],
+            [
+              'Route and delivery app',
+              'Businesses with their own rider fleet',
+              'Plan routes and track riders',
+            ],
+            [
+              'Transport management system (TMS)',
+              'Shippers moving truckloads',
+              'Plan freight, vehicles and freight bills',
+            ],
+          ],
+        },
+      },
+      {
+        heading: 'Getting started',
+        paragraphs: [
+          'Most networks start with one hub and the branches it serves, run the old process in parallel for a week, and expand once daily MIS matches their own numbers. Start a free trial or book a demo to map your branches, partners and PIN coverage.',
+        ],
+      },
+    ],
+  },
+  'features/dispatch-management': {
+    title: 'Courier dispatch management: how outbound and delivery dispatch work',
+    answer:
+      'Dispatch management in a courier network covers two moments: shipments leaving the origin hub on a manifest for linehaul, and shipments leaving the destination branch with a rider for delivery. Doorear records both, so teams know what left, on which vehicle, with which rider and when, and can close each run with proof of delivery.',
+    sections: [
+      {
+        heading: 'Outbound dispatch at the origin hub',
+        paragraphs: [
+          'Every parcel is scanned into a bag and the bag is added to a manifest for the linehaul vehicle. The manifest is the dispatch record: it tells the origin branch exactly what left and when, and tells the destination what to expect.',
+        ],
+        bullets: [
+          'Scan each parcel into a bag, so nothing is loaded without a record.',
+          'Attach bags to a manifest for each vehicle or lane.',
+          'See manifests in MIS next to bookings, so gaps show up the same day.',
+        ],
+      },
+      {
+        heading: 'Delivery dispatch at the destination branch',
+        paragraphs: [
+          'When the vehicle arrives, the destination branch scans the bag in, sorts parcels by route and assigns a rider for out-for-delivery, all in the same system. Each delivery run is closed with proof of delivery, so the next morning starts from an accurate list of what is still pending.',
+        ],
+      },
+      {
+        heading: 'Dispatch numbers to review every day',
+        paragraphs: [],
+        table: {
+          caption: 'Daily dispatch checks in Doorear MIS',
+          headers: ['Check', 'Why it matters'],
+          rows: [
+            ['Booked but not manifested', 'Shipments stuck at origin before linehaul'],
+            ['Manifested but not received', 'Bags delayed or missing in transit'],
+            ['Received but not out for delivery', 'Sorting or rider shortage at the branch'],
+            ['Out for delivery but not delivered', 'Failed attempts that need follow-up or RTO'],
+          ],
+        },
+      },
+      {
+        heading: 'Dispatch software vs route optimisation',
+        paragraphs: [
+          'Route optimisation tools plan the stop order for a fleet of riders or vans. Courier dispatch software keeps the record of what was sent, by whom and when, across hubs and branches. Doorear focuses on that dispatch record, rider assignment, OFD and POD. Large own fleets that need automated route planning should confirm that need with our team.',
+        ],
+      },
+    ],
+  },
+  'solutions/transport-management': {
+    title: 'Transport management software for courier and 3PL networks in India',
+    answer:
+      'Transport management software (TMS) plans and records how goods move between locations: bookings, vehicles, linehaul legs, delivery and freight paperwork. For courier and 3PL networks, the TMS has to work at shipment and bag level, with hubs, manifests, delivery runs and branch MIS. Doorear covers that courier-style transport flow in one workspace.',
+    sections: [
+      {
+        heading: 'Two kinds of TMS',
+        paragraphs: [
+          'Most TMS products in India are built for shippers and transporters moving full or part truckloads: indents, vehicle placement, trip tracking and freight bills. Courier and 3PL networks move thousands of small shipments through hubs, so they need a TMS that tracks each AWB through bags, manifests and delivery runs.',
+        ],
+        table: {
+          caption: 'Freight TMS vs courier-style TMS',
+          headers: ['Question', 'Freight TMS', 'Courier and 3PL TMS (Doorear)'],
+          rows: [
+            ['Unit of work', 'Trip or truckload', 'Shipment (AWB), bag and manifest'],
+            [
+              'Main users',
+              'Shippers, transporters, plant logistics',
+              'Courier companies, franchises, 3PLs',
+            ],
+            [
+              'Key stages',
+              'Indent, placement, in-transit, delivery',
+              'Booking, hub inward, bag, manifest, linehaul, OFD, POD',
+            ],
+            ['Network', 'Plants, depots, customers', 'Branches, hubs, franchise points, partners'],
+            ['Reporting', 'Trip cost and on-time delivery', 'Branch, partner and lane MIS'],
+          ],
+        },
+      },
+      {
+        heading: 'What Doorear covers',
+        paragraphs: [],
+        bullets: [
+          'Forward booking with PIN validation before a shipment enters the network.',
+          'Bags, manifests and inward legs for every linehaul movement between hubs.',
+          'Delivery runs with OFD status and POD at the destination branch.',
+          'Branch hierarchy and role-based access across hubs and franchise points.',
+          'Operational MIS and GST-oriented accounts in the same tenant.',
+        ],
+      },
+      {
+        heading: 'When a freight TMS fits better',
+        paragraphs: [
+          'If most of your volume is full truckloads from plants to distributors, with indents, vehicle placement and freight settlement at the centre, a freight TMS may suit you better. If you run hubs, branches and thousands of shipments a day, a courier-style TMS like Doorear fits. Read our comparison of courier software and TMS for more detail.',
+        ],
+      },
+    ],
+  },
   'solutions/courier-aggregation': {
     title: 'Courier aggregator software: a guide for Indian B2B networks',
     answer:
@@ -41,7 +234,7 @@ export const depthGuides: Record<string, DepthGuide> = {
         heading: 'How a courier aggregator works',
         paragraphs: [
           'Every shipment is booked once in the aggregator. The platform records sender and receiver details, the destination PIN, weight and the courier partner that will carry it, and gives the shipment one AWB or docket number. From there, the same record moves through pickup, hub inward, sorting, bagging, line haul, out for delivery (OFD) and proof of delivery (POD).',
-          'Because every partner\'s shipments sit in the same system, operations and finance teams see one list of consignments, one set of delays and one set of numbers, rather than stitching together exports from five partner portals.',
+          "Because every partner's shipments sit in the same system, operations and finance teams see one list of consignments, one set of delays and one set of numbers, rather than stitching together exports from five partner portals.",
         ],
       },
       {
@@ -53,9 +246,21 @@ export const depthGuides: Record<string, DepthGuide> = {
           caption: 'Consumer shipping aggregator vs B2B courier aggregator software',
           headers: ['Question', 'D2C shipping app', 'B2B courier aggregator (Doorear)'],
           rows: [
-            ['Who uses it', 'Online sellers buying labels', 'Courier companies, franchises, 3PLs, enterprise shippers'],
-            ['Main job', 'Compare rates and print a label', 'Run bookings, hubs, delivery runs and MIS across partners'],
-            ['Branches and roles', 'Usually one account', 'Branch hierarchy with role-based access'],
+            [
+              'Who uses it',
+              'Online sellers buying labels',
+              'Courier companies, franchises, 3PLs, enterprise shippers',
+            ],
+            [
+              'Main job',
+              'Compare rates and print a label',
+              'Run bookings, hubs, delivery runs and MIS across partners',
+            ],
+            [
+              'Branches and roles',
+              'Usually one account',
+              'Branch hierarchy with role-based access',
+            ],
             ['Hub operations', 'Not covered', 'Inward, sort, bag, manifest, OFD and POD stages'],
             ['Reporting', 'Shipment list per seller', 'Network MIS by branch, partner and lane'],
           ],
@@ -118,7 +323,10 @@ export const depthGuides: Record<string, DepthGuide> = {
           caption: 'Who needs what in a courier franchise network',
           headers: ['Role', 'Needs from the software'],
           rows: [
-            ['Franchise counter staff', 'Fast AWB booking with PIN checks, own-branch shipment list'],
+            [
+              'Franchise counter staff',
+              'Fast AWB booking with PIN checks, own-branch shipment list',
+            ],
             ['Hub supervisor', 'Inward queue, sorting, bagging, manifests, delivery runs'],
             ['Franchise owner', 'Own volumes, OFD and POD status, pending issues'],
             ['Head office operations', 'Network MIS by branch and lane, recurring delays'],
@@ -181,11 +389,20 @@ export const depthGuides: Record<string, DepthGuide> = {
           headers: ['Capability', 'Why it matters'],
           rows: [
             ['One AWB record per shipment', 'CS, hubs and finance look at the same history'],
-            ['Serviceable PIN validation per partner', 'Stops bookings that no partner can deliver'],
-            ['Common lifecycle stages', 'Booking, inward, bag, manifest, OFD and POD mean the same thing for every partner'],
+            [
+              'Serviceable PIN validation per partner',
+              'Stops bookings that no partner can deliver',
+            ],
+            [
+              'Common lifecycle stages',
+              'Booking, inward, bag, manifest, OFD and POD mean the same thing for every partner',
+            ],
             ['Branch and role access', 'Each hub or branch sees only its consignments'],
             ['Partner-wise MIS', 'Compare delays and volumes across partners on one dashboard'],
-            ['Integrations', 'Check which partners connect directly; this varies by vendor and deployment'],
+            [
+              'Integrations',
+              'Check which partners connect directly; this varies by vendor and deployment',
+            ],
           ],
         },
       },
@@ -202,7 +419,7 @@ export const depthGuides: Record<string, DepthGuide> = {
   'solutions/last-mile-delivery': {
     title: 'Last mile delivery software in India: from hub to proof of delivery',
     answer:
-      'Last mile delivery software manages the final leg of a shipment, from the delivery hub to the customer\'s door. For Indian courier and 3PL networks it should cover delivery runs, out for delivery (OFD) status, proof of delivery (POD), failed attempts and returns, and show supervisors how each branch is performing that day.',
+      "Last mile delivery software manages the final leg of a shipment, from the delivery hub to the customer's door. For Indian courier and 3PL networks it should cover delivery runs, out for delivery (OFD) status, proof of delivery (POD), failed attempts and returns, and show supervisors how each branch is performing that day.",
     sections: [
       {
         heading: 'What happens in the last mile',
@@ -268,9 +485,21 @@ export const depthGuides: Record<string, DepthGuide> = {
           caption: 'Common logistics marketplace models',
           headers: ['Model', 'What it connects', 'Typical use'],
           rows: [
-            ['Freight / truck marketplace', 'Shippers with truck owners and fleet operators', 'Full or part truckloads between cities'],
-            ['Courier aggregator', 'Sellers with several courier companies', 'Parcel shipping for online sellers'],
-            ['B2B logistics marketplace', 'Manufacturers, distributors and brands with couriers, transporters and 3PLs', 'Ongoing B2B supply chain work, RFQs and contracts'],
+            [
+              'Freight / truck marketplace',
+              'Shippers with truck owners and fleet operators',
+              'Full or part truckloads between cities',
+            ],
+            [
+              'Courier aggregator',
+              'Sellers with several courier companies',
+              'Parcel shipping for online sellers',
+            ],
+            [
+              'B2B logistics marketplace',
+              'Manufacturers, distributors and brands with couriers, transporters and 3PLs',
+              'Ongoing B2B supply chain work, RFQs and contracts',
+            ],
           ],
         },
       },
@@ -297,7 +526,7 @@ export const depthGuides: Record<string, DepthGuide> = {
       {
         heading: 'What Bangalore operators deal with',
         paragraphs: [
-          'Bangalore is one of India\'s largest eCommerce and quick-delivery markets. Courier and 3PL networks here add branches and riders quickly, run tight delivery windows, and face peak spikes during sale seasons. Delivery hubs across areas such as Whitefield, Electronic City, Peenya and Yelahanka each need their own queues, while operations leaders need one view of the city.',
+          "Bangalore is one of India's largest eCommerce and quick-delivery markets. Courier and 3PL networks here add branches and riders quickly, run tight delivery windows, and face peak spikes during sale seasons. Delivery hubs across areas such as Whitefield, Electronic City, Peenya and Yelahanka each need their own queues, while operations leaders need one view of the city.",
         ],
         bullets: [
           'Fast network scaling without losing booking quality.',
@@ -309,7 +538,7 @@ export const depthGuides: Record<string, DepthGuide> = {
       {
         heading: 'How Doorear helps Bangalore networks',
         paragraphs: [
-          'Each hub or branch is set up in Doorear\'s branch hierarchy with its own users. Bookings are checked against serviceable PINs, hubs run inward, sorting and delivery runs on the same shipment record, and leaders see OFD, delays and throughput by branch. Shipment top-ups help absorb festive and sale-season peaks.',
+          "Each hub or branch is set up in Doorear's branch hierarchy with its own users. Bookings are checked against serviceable PINs, hubs run inward, sorting and delivery runs on the same shipment record, and leaders see OFD, delays and throughput by branch. Shipment top-ups help absorb festive and sale-season peaks.",
         ],
       },
       {
