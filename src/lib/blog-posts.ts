@@ -15,7 +15,7 @@ export type BlogPost = {
   keywords: string[]
   /** Optional 2-3 sentence answer shown first (snippets and AI answers). */
   answer?: string
-  /** Byline; defaults to "Doorear Team". */
+  /** Byline; defaults to DEFAULT_BLOG_AUTHOR. */
   authorName?: string
   /** Optional link for the "Next steps" box; falls back to the ranking landing link. */
   nextStepLink?: { label: string; href: string }
@@ -26,6 +26,9 @@ export type BlogPost = {
     table?: DepthGuideTable
   }[]
 }
+
+/** Default blog byline (also used as the Article author in JSON-LD). */
+export const DEFAULT_BLOG_AUTHOR = 'Darshi Sinha'
 
 export const blogPosts: BlogPost[] = [
   {

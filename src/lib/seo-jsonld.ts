@@ -1,4 +1,5 @@
 import { getSiteUrl, SITE_NAME } from '@/components/marketing/site-config'
+import { DEFAULT_BLOG_AUTHOR } from '@/lib/blog-posts'
 
 type BreadcrumbItem = { name: string; path: string }
 
@@ -23,6 +24,7 @@ export function articleJsonLd(post: {
   datePublished: string
   dateModified?: string
   heroImage?: string
+  authorName?: string
 }) {
   const base = getSiteUrl()
   const image = `${base}${post.heroImage ?? '/images/insights/analytics-ops.png'}`
@@ -34,7 +36,11 @@ export function articleJsonLd(post: {
     datePublished: post.datePublished,
     dateModified: post.dateModified ?? post.datePublished,
     image: [image],
-    author: { '@type': 'Organization', name: SITE_NAME, url: base },
+    author: {
+      '@type': 'Person',
+      name: post.authorName ?? DEFAULT_BLOG_AUTHOR,
+      worksFor: { '@type': 'Organization', name: SITE_NAME, url: base },
+    },
     publisher: {
       '@type': 'Organization',
       name: SITE_NAME,

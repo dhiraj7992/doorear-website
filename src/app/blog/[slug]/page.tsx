@@ -3,6 +3,7 @@ import { GuideSectionBody } from '@/components/marketing/DepthGuideSection'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import {
+  DEFAULT_BLOG_AUTHOR,
   getAllSlugs,
   getPostBySlug,
   getRelatedPosts,
@@ -80,7 +81,7 @@ export default async function BlogPostPage({ params }: Props) {
           <ScrollReveal>
             <div className='premium-glass-panel rounded-3xl border border-[var(--app-border)] p-8 shadow-sm md:p-10'>
               <p className='text-sm text-[var(--app-muted)]'>
-                By <span className='font-semibold text-[var(--app-foreground)]'>{post.authorName ?? 'Doorear Team'}</span>
+                By <span className='font-semibold text-[var(--app-foreground)]'>{post.authorName ?? DEFAULT_BLOG_AUTHOR}</span>
               </p>
               {post.answer && (
                 <div className='mt-6 rounded-2xl border-l-4 border-[var(--app-primary)] bg-[var(--app-primary)]/5 px-5 py-4'>
