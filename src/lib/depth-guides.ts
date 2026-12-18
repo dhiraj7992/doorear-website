@@ -32,6 +32,164 @@ export type DepthGuide = {
 }
 
 export const depthGuides: Record<string, DepthGuide> = {
+  'glossary/multi-carrier-shipping': {
+    title: 'Multi-carrier shipping explained',
+    answer:
+      "Multi-carrier shipping means sending shipments through more than one courier or logistics partner while managing them from a single system. Instead of logging into each partner's portal, the business books, tracks and reports on every partner's shipments in one place, and chooses a partner per lane, PIN code, weight or service level.",
+    sections: [
+      {
+        heading: 'How multi-carrier shipping works',
+        paragraphs: [
+          'Every shipment is booked once with its sender, receiver, PIN code, weight and chosen partner, and gets one AWB or docket number. From there it moves through pickup, hub, linehaul and delivery, and every status lands on the same record whichever partner carries it.',
+        ],
+        bullets: [
+          'One booking screen for all partners.',
+          'Serviceable PIN lists per partner, checked before booking.',
+          'One status history per shipment, from booking to proof of delivery.',
+          'Reports that compare partners on the same numbers.',
+        ],
+      },
+      {
+        heading: 'Why businesses use more than one carrier',
+        paragraphs: [],
+        table: {
+          caption: 'Benefits and trade-offs of multi-carrier shipping',
+          headers: ['Benefit', 'Trade-off to manage'],
+          rows: [
+            [
+              'Wider PIN coverage than any one partner',
+              'Different serviceable lists to keep up to date',
+            ],
+            ['Backup when one partner is delayed or full', 'Staff must know which partner to pick'],
+            [
+              'Better rates or service on specific lanes',
+              'Rates and contracts to compare and renew',
+            ],
+            ['Less dependence on a single partner', 'More partners to reconcile in billing'],
+          ],
+        },
+      },
+      {
+        heading: 'Multi-carrier shipping for sellers vs courier networks',
+        paragraphs: [
+          'For an online seller, multi-carrier shipping usually means a shipping aggregator that compares rates and prints labels. For a courier company or 3PL, it means running partner shipments through its own branches and hubs, with bags, manifests, delivery runs and MIS. Doorear is built for the second case: see the multi-carrier shipping solution page for how it works for courier and 3PL networks.',
+        ],
+      },
+    ],
+  },
+  'glossary/pod': {
+    title: 'Proof of delivery (POD) in courier operations',
+    answer:
+      'POD, or proof of delivery, is the record that a shipment reached the right receiver. It can be a signature, a name and time, an OTP, a photo or a stamped copy of the delivery sheet, depending on the courier and the client. POD closes the shipment lifecycle and is what billing, claims and customer service rely on.',
+    sections: [
+      {
+        heading: 'Common types of POD',
+        paragraphs: [],
+        table: {
+          caption: 'POD types used by Indian courier networks',
+          headers: ['Type', 'How it works', 'Typical use'],
+          rows: [
+            [
+              'Paper POD',
+              'Receiver signs a delivery sheet or a copy of the docket',
+              'B2B and document shipments',
+            ],
+            [
+              'Electronic signature',
+              "Receiver signs on the rider's phone",
+              'Last-mile delivery with a rider app',
+            ],
+            [
+              'OTP',
+              'Receiver shares a one-time code sent to their phone',
+              'High-value or e-commerce shipments',
+            ],
+            [
+              'Photo',
+              'Rider photographs the parcel at the door or with the receiver',
+              'Contactless delivery',
+            ],
+          ],
+        },
+      },
+      {
+        heading: 'Why POD matters',
+        paragraphs: [],
+        bullets: [
+          'It proves the shipment was delivered if a customer disputes it.',
+          'Billing and COD remittance depend on it.',
+          'It closes the delivery run, so the next day starts with a clean pending list.',
+          'Missing POD is a common cause of month-end disputes between shippers, couriers and partners.',
+        ],
+      },
+      {
+        heading: 'POD in Doorear',
+        paragraphs: [
+          'In Doorear, each delivery run is closed with proof of delivery on the same shipment record as the booking, bag, manifest and OFD status. Operations, customer service and finance see the same POD status. The exact POD method used for your riders is set up per deployment, so confirm it with our team.',
+        ],
+      },
+    ],
+  },
+  'locations/hyderabad': {
+    title: 'Courier and logistics software for Hyderabad networks',
+    answer:
+      'Hyderabad courier and 3PL teams run multi-branch fulfilment across the city and regional linehaul across Telangana and neighbouring states. Doorear gives them one system for AWB booking, PIN checks, hub scans, bags and manifests, delivery runs, POD and branch-wise MIS.',
+    sections: [
+      {
+        heading: 'What Hyderabad operators deal with',
+        paragraphs: [
+          'Hyderabad networks often combine city delivery branches with linehaul to other Telangana districts and to Andhra Pradesh, Karnataka and Maharashtra. That means many manifests and handoffs between hubs, and a need to know quickly where a shipment is stuck.',
+        ],
+        bullets: [
+          'Booking, bagging, manifests and delivery updates kept in separate tools.',
+          'Hub teams and central operations needing different levels of access.',
+          "SLA tracking that depends on knowing each shipment's stage.",
+        ],
+      },
+      {
+        heading: 'How Doorear helps Hyderabad networks',
+        paragraphs: [
+          'Each hub and branch is set up in the branch hierarchy with its own users and roles. Bookings are checked against serviceable PINs, parcels are scanned into bags and onto manifests for each linehaul vehicle, and destination branches sort by route, assign riders and close runs with POD. Leaders see booked, manifested, received, OFD and delivered counts by branch.',
+        ],
+      },
+      {
+        heading: 'Getting started',
+        paragraphs: [
+          'Start with one hub and the branches it feeds, run your old process in parallel for about a week, and add the rest of the network once daily numbers match. Book a demo to map your branches and PIN coverage.',
+        ],
+      },
+    ],
+  },
+  'locations/chennai': {
+    title: 'Courier and logistics software for Chennai networks',
+    answer:
+      'Chennai courier and 3PL teams manage city deliveries, intercity routes across Tamil Nadu and hub-to-hub linehaul along busy southern corridors. Doorear gives them one system for booking, PIN checks, hub scans, manifests, delivery runs, POD and branch MIS, so every route follows the same process.',
+    sections: [
+      {
+        heading: 'What Chennai operators deal with',
+        paragraphs: [
+          'Chennai networks serve the city and its industrial belts while moving shipments to other Tamil Nadu cities and neighbouring states. Different branches often follow different routines, which makes hub-to-hub handoffs and daily reporting hard to standardise.',
+        ],
+        bullets: [
+          'Different processes across city and intercity routes.',
+          'Hub-to-hub handoffs that are hard to verify without manifests.',
+          'Daily MIS prepared by hand from several branches.',
+        ],
+      },
+      {
+        heading: 'How Doorear helps Chennai networks',
+        paragraphs: [
+          'Doorear gives every branch the same booking, hub and delivery flow. Shipments are scanned into bags and manifests for each linehaul vehicle, received at the destination hub, sorted by route and closed with POD. Branch hierarchy keeps each site to its own data, while head office sees the whole network.',
+        ],
+      },
+      {
+        heading: 'Getting started',
+        paragraphs: [
+          'Most teams start with one Chennai hub and its branches, compare daily counts with their old reports, and then add intercity branches in batches. Book a demo to plan your rollout.',
+        ],
+      },
+    ],
+  },
   'features/shipment-tracking': {
     title: 'Courier tracking software: what operators should track',
     answer:
