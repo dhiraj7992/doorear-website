@@ -175,9 +175,9 @@ export const solutionPages: SolutionPage[] = [
   },
   {
     slug: 'courier-aggregation',
-    seoTitle: 'Courier Aggregator Software for B2B Networks India',
+    seoTitle: 'Courier Aggregator Software for Courier Companies',
     seoDescription:
-      'What is a courier aggregator for B2B? Doorear lets Indian courier and 3PL teams run many partner carriers, AWB bookings, hubs and MIS in one workspace.',
+      'Courier aggregator software lets a courier company, franchise or 3PL book and track shipments across many courier partners in one place. AWB, hubs, POD and MIS.',
     metaTitle: 'Courier Aggregator Platform | B2B India',
     description:
       'Doorear is a courier aggregator platform for Indian B2B operators—onboard partner carriers, run branch-scoped bookings, manifests, hub handoffs, and MIS from one logistics operating system.',
@@ -191,7 +191,7 @@ export const solutionPages: SolutionPage[] = [
     title: 'Courier aggregator platform for',
     titleHighlight: 'branch-heavy operator networks',
     intro:
-      'A courier aggregator platform should unify execution—not only compare rates. Doorear lets 3PLs and enterprise shippers coordinate partner carriers with AWB discipline, inward queues, delivery runs, and branch-scoped visibility in one tenant.',
+      'Courier aggregator software lets a courier company, franchise network or 3PL book, hand over and track shipments across many courier partners from one workspace. Unlike D2C shipping aggregators that only sell labels at a rate, Doorear runs the whole job: AWB booking with PIN checks, hub inward, manifests, delivery runs, POD and branch-wise MIS for every partner.',
     painPoints: [
       'Partner bookings scattered across WhatsApp, email, and partner portals.',
       'No unified MIS when multiple courier brands serve the same network.',
