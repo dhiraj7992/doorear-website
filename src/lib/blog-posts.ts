@@ -1101,9 +1101,9 @@ export const blogPosts: BlogPost[] = [
     description:
       "A buyer's guide to courier management software in India: the four types of tools, a feature checklist, pricing ranges in INR, and questions to ask before you buy.",
     seoDescription:
-      'Compare courier management software in India for 2027: the 4 types of tools, must-have features, INR pricing ranges and a checklist for courier and 3PL teams.',
+      'Compare the best courier management software and systems in India for 2027: a 7-tool shortlist, the 4 types of tools, must-have features and INR pricing.',
     datePublished: '2026-12-14',
-    dateModified: '2026-12-15',
+    dateModified: '2026-12-22',
     heroImage: '/images/marketing/web-logistics-hub.jpg',
     nextStepLink: {
       label: 'Courier management software',
@@ -1416,12 +1416,13 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'start-courier-franchise-business-india',
     title: 'How to start a courier franchise business in India: costs, setup and software',
-    seoTitle: 'How to Start a Courier Franchise Business in India (2027)',
+    seoTitle: 'Courier Franchise in India: Cost & How to Start (2027)',
     description:
       'A step-by-step guide to starting a courier franchise in India: choosing a brand, investment ranges, space, registrations, daily operations and the software you need to run it.',
     seoDescription:
-      'Start a courier franchise business in India: steps, investment ranges, space, GST and registrations, daily operations and the software to manage bookings and MIS.',
+      'Courier franchise in India: investment from about INR 10,000 to INR 5 lakh, space needed, step-by-step setup, GST, daily operations and software to run it.',
     datePublished: '2026-12-15',
+    dateModified: '2026-12-22',
     heroImage: '/images/marketing/web-logistics-hub.jpg',
     keywords: [
       'courier franchise business India',
@@ -1860,6 +1861,112 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           'Most e-way bill problems in courier networks come from missing invoice values at booking and from vehicles leaving the hub without a matching list of consignments. Two habits help: capture invoice value and GSTIN details at booking for high-value B2B shipments, and check that every manifest for a linehaul vehicle matches the e-way bills for the goods on it.',
           'Doorear keeps bookings, bags and manifests for each linehaul vehicle in one record, which makes that daily check easier. E-way bills themselves are generated on the government portal or through your GST software.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'docket-number-vs-awb-number-courier',
+    title: 'Docket number vs AWB number: what is the difference in courier?',
+    seoTitle: 'Docket Number vs AWB Number: Meaning & Difference',
+    description:
+      'What a docket number and an AWB number mean in Indian courier, how they differ from LR, waybill, MAWB and HAWB numbers, how an AWB number is structured, and how courier teams should manage them.',
+    seoDescription:
+      'Docket number vs AWB number in courier: meaning, the real difference, AWB format (11 digits), LR and waybill numbers, MAWB vs HAWB, and how to track shipments.',
+    datePublished: '2026-12-22',
+    heroImage: '/images/marketing/web-ops-4.jpg',
+    keywords: [
+      'docket number vs AWB number',
+      'docket number meaning',
+      'what is docket number in courier',
+      'AWB number meaning',
+      'AWB number format',
+      'consignment number',
+    ],
+    answer:
+      'In Indian courier, a docket number and an AWB number usually mean the same thing: the unique number on the booking slip that identifies and tracks one consignment. Strictly, an AWB (air waybill) is the document for goods sent by air, with an 11-digit number set by IATA rules, while "docket" is the everyday name for the consignment note used by surface and road couriers.',
+    nextStepLink: {
+      label: 'Courier management software',
+      href: '/solutions/courier-management-software',
+    },
+    sections: [
+      {
+        heading: 'What is a docket number?',
+        paragraphs: [
+          'A docket is the consignment note a courier fills in when it accepts a shipment. It records the sender, receiver, destination PIN code, number of pieces, weight, declared value and charges. The docket number is the unique serial printed on that note, and it is the number the customer uses to track the shipment.',
+          'The word is common at Indian booking counters and with surface and road couriers. Some companies print it on pre-numbered paper slips; others generate it in software at booking and print it as a barcode label.',
+        ],
+      },
+      {
+        heading: 'What is an AWB number?',
+        paragraphs: [
+          'An air waybill (AWB) is the transport document for goods sent by air. It is the contract between the shipper and the airline or its agent, and it travels with the cargo. Each air waybill has an AWB number that is used to book, track and clear the shipment.',
+          'In everyday Indian courier and e-commerce use, "AWB number" has become the general word for any courier tracking number, even when the parcel moves by road. That is why customers, sellers and courier staff often use AWB number and docket number for the same thing.',
+        ],
+      },
+      {
+        heading: 'Docket number vs AWB number: side by side',
+        paragraphs: [],
+        table: {
+          caption: 'How the two terms are used in India',
+          headers: ['Point', 'Docket number', 'AWB number'],
+          rows: [
+            ['Full form', 'Docket = consignment note', 'Air waybill number'],
+            [
+              'Strict meaning',
+              'Serial of a courier consignment note',
+              'Number of an air cargo transport document',
+            ],
+            [
+              'Where you hear it',
+              'Booking counters, surface and road couriers',
+              'Air cargo, express couriers, e-commerce shipping',
+            ],
+            [
+              'Format',
+              'Set by each courier company',
+              'Air cargo: 11 digits (3-digit airline prefix + 8 digits)',
+            ],
+            [
+              'Used for',
+              'Tracking, POD and billing of one consignment',
+              'Tracking, POD and billing; customs and airline handling for air cargo',
+            ],
+            ['Everyday use', 'Same as tracking number', 'Same as tracking number'],
+          ],
+        },
+      },
+      {
+        heading: 'How an AWB number is structured',
+        paragraphs: [
+          "An air cargo AWB number has 11 digits. The first three are the airline's IATA prefix. The next seven are a serial number, and the last digit is a check digit: the remainder when the seven-digit serial is divided by 7. For example, serial 1234567 divided by 7 leaves 5, so the number ends 12345675.",
+          'Domestic courier companies do not have to follow this rule for their own tracking numbers. Many use their own length and series, often with letters or a branch code. Source: Australian Border Force, airway bill check digit formula.',
+        ],
+      },
+      {
+        heading: 'Other numbers that get mixed up',
+        paragraphs: [],
+        bullets: [
+          'Consignment number or tracking number: plain-language names for the docket or AWB number.',
+          'Waybill: the general word for a document that travels with goods; an air waybill is one kind.',
+          'LR or GR number: the lorry receipt or goods receipt issued by a road transporter for truck movements.',
+          'MAWB and HAWB: a master air waybill is issued by the airline to a consolidator for a combined load; each shipper inside it gets a house air waybill from the consolidator.',
+          'Order ID or reference number: the seller or customer number for the order, which is different from the courier number.',
+          'E-way bill number: the GST document for moving goods over INR 50,000; its Part B can carry the airway bill or transport document number.',
+        ],
+      },
+      {
+        heading: 'How to track a shipment with a docket or AWB number',
+        paragraphs: [
+          "Enter the number on the courier company's own tracking page or app, or ask the booking branch. If the shipment was sent through an aggregator or a franchise counter, use the number on your receipt with the brand that carries the parcel. If tracking shows nothing, the booking may not be uploaded yet, the number may be mistyped, or it belongs to a different courier.",
+        ],
+      },
+      {
+        heading: 'Managing docket and AWB numbers in a courier business',
+        paragraphs: [
+          'Problems start when numbers come from several places: paper docket books at branches, partner portals for each courier brand and spreadsheets at the hub. Duplicate or skipped numbers, wrong PIN codes and missing weights then show up as delays, disputes and billing gaps.',
+          'A simple rule helps: one booking, one number, one record. Book each shipment once with its sender, receiver, PIN, weight and partner, and let every scan, manifest, delivery run and POD attach to that same number.',
+          'In Doorear, every booking gets one AWB or docket number at the start, and the same record moves through hub inward, bagging, manifests, delivery runs and POD, so branches, hubs and finance search by one number. See the AWB glossary page for a short definition.',
         ],
       },
     ],

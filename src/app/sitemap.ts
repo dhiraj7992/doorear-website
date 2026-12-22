@@ -14,7 +14,7 @@ export const revalidate = false
 // Last content/design update for static, solution, feature, learn, compare,
 // glossary and location pages (all redesigned in Dec 2026). Bump this when
 // those pages change so search engines see a fresh lastModified.
-const BUILD_DATE = new Date('2026-12-15')
+const BUILD_DATE = new Date('2026-12-22')
 
 function buildSitemap(): MetadataRoute.Sitemap {
   const base = getSiteUrl()
