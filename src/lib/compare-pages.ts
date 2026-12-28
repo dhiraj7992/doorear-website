@@ -128,7 +128,10 @@ export const comparePages: ComparePage[] = [
     ],
     relatedLinks: [
       { href: '/solutions/logistics-marketplace', label: 'Logistics marketplace' },
-      { href: '/blog/logistics-marketplace-vs-courier-software', label: 'Marketplace vs courier software' },
+      {
+        href: '/blog/logistics-marketplace-vs-courier-software',
+        label: 'Marketplace vs courier software',
+      },
     ],
     faqs: [
       {
@@ -195,53 +198,89 @@ export const comparePages: ComparePage[] = [
   },
   {
     slug: 'courier-software-vs-tms',
-    metaTitle: 'Courier Software vs TMS — What to Buy',
+    metaTitle: 'Courier Software vs TMS: Key Differences for India',
     description:
-      'Compare courier management software with transport management systems (TMS) for Indian 3PL and courier operators.',
+      'Courier software runs consignments: AWB booking, hubs, delivery runs and POD. A TMS plans trucks, trips and freight. Compare both for Indian courier and 3PL teams.',
     h1: 'Courier software vs TMS for Indian networks',
     summary:
-      'Courier software centers AWB booking, hub sort, and last mile. TMS often centers fleet, routes, and linehaul. Doorear spans courier execution inside a broader logistics operating system.',
-    leftColumnLabel: 'Courier / LOS (Doorear)',
+      'Courier software manages consignments: each parcel is booked with an AWB, checked against serviceable PINs, sorted at hubs, sent out on delivery runs and closed with proof of delivery. A transport management system (TMS) manages trucks and freight: loads, trips, routes, carrier rates and freight bills. Courier and 3PL networks with branches and hubs usually need courier software first; fleet-heavy FTL and PTL businesses usually need a TMS.',
+    leftColumnLabel: 'Courier software (Doorear)',
     rightColumnLabel: 'Typical TMS',
     whenDoorear: [
-      'Hub inward queues and franchise branches define your day.',
-      'You need booking validation, manifests, and OFD/POD accountability.',
-      'Commercial and ops share one tenant for RFQs and MIS.',
+      'Your day is parcels and documents: bookings, hub inward, bags, manifests and delivery runs.',
+      'You run branches or franchise points and need branch-wise access and MIS.',
+      'You need PIN checks at booking, POD on every consignment and GST-ready billing.',
+      'Sales, RFQs and operations should share one system of record.',
     ],
     whenAlternative: [
-      'Fleet telematics and route optimization dominate ROI.',
-      'Minimal hub/booking depth—linehaul planning only.',
+      'Your main cost is your own fleet and route planning drives most of the savings.',
+      'You move full or part truckloads with little hub sorting or parcel booking.',
+      'You need freight tendering, load building and telematics more than consignment tracking.',
     ],
     comparisonRows: [
       {
         aspect: 'Unit of work',
-        los: 'Consignment / AWB stages',
-        tms: 'Trips and loads',
+        los: 'Consignment with an AWB or docket number',
+        tms: 'Load, trip or shipment order',
+      },
+      {
+        aspect: 'Core users',
+        los: 'Booking counters, hubs, delivery staff, branch heads',
+        tms: 'Transport planners, fleet managers, freight buyers',
       },
       {
         aspect: 'Hub operations',
-        los: 'Inward, bags, manifests, OFD',
+        los: 'Inward, sorting, bagging, manifests, OFD',
         tms: 'Often light or absent',
       },
       {
-        aspect: 'Branch model',
-        los: 'Multi-branch RBAC native',
-        tms: 'Often fleet-depot centric',
+        aspect: 'Last mile',
+        los: 'Delivery runs and POD per consignment',
+        tms: 'Usually stops at the delivery point or depot',
       },
       {
-        aspect: 'Shipper vs operator',
-        los: 'Operator-first with marketplace option',
-        tms: 'Planner-first',
+        aspect: 'Branch model',
+        los: 'Branch and franchise hierarchy with branch-wise access',
+        tms: 'Often depot or plant centred',
+      },
+      {
+        aspect: 'Planning focus',
+        los: 'Daily throughput, delays and pending deliveries',
+        tms: 'Routes, vehicle use and freight cost',
+      },
+      {
+        aspect: 'Billing',
+        los: 'Per-consignment GST invoices and customer accounts',
+        tms: 'Freight bills, carrier settlement and rate contracts',
+      },
+      {
+        aspect: 'Typical buyer',
+        los: 'Courier companies, franchises and 3PL networks',
+        tms: 'Manufacturers, FTL/PTL transporters and fleet owners',
       },
     ],
     relatedLinks: [
+      { href: '/solutions/courier-management-software', label: 'Courier management software' },
+      { href: '/solutions/transport-management', label: 'Transport management' },
       { href: '/compare/logistics-operating-system-vs-tms', label: 'LOS vs TMS' },
       { href: '/solutions/3pl-operators', label: '3PL operators' },
     ],
     faqs: [
       {
+        q: 'What is the difference between courier software and a TMS?',
+        a: 'Courier software manages individual consignments from booking to proof of delivery, including hubs and delivery runs. A TMS manages the movement of freight: planning loads, trips and routes, choosing carriers and settling freight bills.',
+      },
+      {
+        q: 'Do I need both courier software and a TMS?',
+        a: 'Most courier and 3PL networks start with courier software because parcels, hubs and delivery runs are their daily work. A separate TMS is worth adding when an owned fleet or full-truckload linehaul becomes a large share of cost.',
+      },
+      {
+        q: 'Is a TMS the same as a transport management platform for couriers?',
+        a: 'Not always. Many TMS products are built for shippers and fleet owners. Courier-focused transport tools add booking, PIN serviceability, hub and POD steps that a classic TMS may not have.',
+      },
+      {
         q: 'Does Doorear replace a TMS?',
-        a: 'For many courier/3PL networks, Doorear covers transport execution inside a logistics OS. Fleet-heavy TMS needs should be validated with sales.',
+        a: 'For many courier and 3PL networks, Doorear covers transport execution inside one logistics workspace: booking, hubs, manifests, delivery runs and POD. If fleet telematics or route optimisation is your main need, check that with our team before you buy.',
       },
     ],
   },
