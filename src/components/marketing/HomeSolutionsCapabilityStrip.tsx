@@ -13,7 +13,7 @@ export default function HomeSolutionsCapabilityStrip() {
           aigocy
           eyebrow='Solutions by capability'
           title='Software built for how Indian logistics networks actually run'
-          description='Explore Doorear landing pages for multi-carrier shipping, courier aggregation, marketplace coordination, transport management, tracking, RFQs, partners, franchises, last mile, and supply chain visibility.'
+          description='Explore Doorear landing pages for multi-carrier shipping, courier management, marketplace coordination, transport management, tracking, RFQs, partners, franchises, last mile, and supply chain visibility.'
         />
         <ul className='mt-10 grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3'>
           {rankingLandingLinks.map((item, i) => (

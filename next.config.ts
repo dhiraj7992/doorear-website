@@ -19,6 +19,16 @@ const nextConfig: NextConfig = {
         destination: 'https://app.doorear.com/signup',
         permanent: true,
       },
+      // Doorear is not a courier aggregator: these pages were removed.
+      ...[
+        '/solutions/courier-aggregation',
+        '/blog/courier-aggregator-platform-b2b-india',
+        '/glossary/courier-aggregator',
+      ].map((source) => ({
+        source,
+        destination: '/solutions/courier-management-software',
+        permanent: true,
+      })),
     ]
   },
   async headers() {

@@ -44,23 +44,20 @@ const marketplaceFaqs = [
     a: 'Yes—roles and branch scoping let shippers, 3PLs, transporters, and hub teams see appropriate data without cross-tenant leakage.',
   },
   {
+    q: 'Is Doorear a courier aggregator?',
+    a: 'No. Doorear is logistics management software that courier companies and 3PLs use to run their own branches, hubs, and deliveries. It does not sell courier services, shipping labels, or discounted courier rates.',
+  },
+  {
     q: 'Is Doorear only for courier companies?',
     a: 'No. Manufacturers, eCommerce brands, distributors, and transporters also evaluate Doorear when they need branch-aware execution and operational visibility.',
   },
 ] as const
 
-const aggregationFaqs = [
-  {
-    q: 'Is Doorear a courier aggregator?',
-    a: 'Doorear supports B2B courier aggregation—partner carriers executed inside one operator workspace with branch hierarchy and MIS, not only consumer rate shopping.',
-  },
+const multiCarrierFaqs = [
   {
     q: 'Can we onboard multiple courier partners?',
     a: 'Yes. Partner and branch models let you coordinate partner lanes with the same booking discipline and hub handoffs as owned capacity.',
   },
-] as const
-
-const multiCarrierFaqs = [
   {
     q: 'Does Doorear support multi-carrier shipping?',
     a: 'Yes. Bookings, manifests, inward legs, and delivery runs stay in one system of record while you work with multiple logistics partners.',
@@ -133,7 +130,6 @@ const implementationFaqs = [
 export const faqCategories: FaqCategory[] = [
   { id: 'overview', title: 'Overview & entity', items: [...marketingFaqs, ...entityFaqs] },
   { id: 'marketplace', title: 'Logistics marketplace', items: marketplaceFaqs },
-  { id: 'aggregation', title: 'Courier aggregation', items: aggregationFaqs },
   { id: 'multi-carrier', title: 'Multi-carrier shipping', items: multiCarrierFaqs },
   { id: 'visibility', title: 'Supply chain visibility', items: visibilityFaqs },
   { id: 'transport', title: 'Transport management', items: tmsFaqs },

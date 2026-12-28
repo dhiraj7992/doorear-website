@@ -22,11 +22,11 @@ export const rankingLandingLinks: RankingLandingLink[] = [
     blogSlug: 'multi-carrier-shipping-software-india',
   },
   {
-    label: 'Courier aggregator platform',
-    href: '/solutions/courier-aggregation',
+    label: 'Courier management software',
+    href: '/solutions/courier-management-software',
     description:
-      'Coordinate B2B partner carriers with branch-scoped bookings, manifests, and MIS.',
-    blogSlug: 'courier-aggregator-platform-b2b-india',
+      'Run bookings, hubs, delivery runs, POD, and branch-wise MIS for your courier network.',
+    blogSlug: 'best-courier-management-software-india',
   },
   {
     label: 'Logistics marketplace India',

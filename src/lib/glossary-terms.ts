@@ -32,7 +32,7 @@ export const glossaryTerms: GlossaryTerm[] = [
       'A logistics marketplace connects shippers with couriers, transporters and 3PLs. See how B2B logistics marketplaces work in India and how they differ from courier apps.',
     definition:
       'A logistics marketplace connects demand (shippers, brands, manufacturers) with capacity (couriers, transporters, 3PLs). Doorear combines marketplace positioning with an operator workspace so execution does not fall back to spreadsheets after introductions.',
-    relatedSlugs: ['logistics-operating-system', 'courier-aggregator'],
+    relatedSlugs: ['logistics-operating-system', 'multi-carrier-shipping'],
   },
   {
     slug: 'courier-management-software',
@@ -242,17 +242,6 @@ export const glossaryTerms: GlossaryTerm[] = [
     relatedSlugs: ['tms', 'hub-operations'],
   },
   {
-    slug: 'courier-aggregator',
-    term: 'Courier Aggregator (B2B)',
-    shortDefinition: 'A platform coordinating multiple courier partners for enterprise shippers or 3PLs.',
-    metaTitle: 'What is a Courier Aggregator? Meaning & How It Works',
-    metaDescription:
-      'A courier aggregator lets a business ship through many courier partners from one platform. How courier aggregators work in India, B2B vs D2C, and key features.',
-    definition:
-      'B2B courier aggregation is not the same as consumer shipping aggregators. Doorear aggregates partner execution inside an operator workspace with branch hierarchy and MIS—not only rate shopping.',
-    relatedSlugs: ['logistics-marketplace', 'multi-carrier-shipping'],
-  },
-  {
     slug: 'multi-carrier-shipping',
     term: 'Multi-Carrier Shipping',
     shortDefinition: 'Operating multiple logistics partners from one system of record.',
@@ -261,7 +250,7 @@ export const glossaryTerms: GlossaryTerm[] = [
       'Multi-carrier shipping means using several courier partners from one system and picking the best one per PIN, weight and SLA. How it works for Indian networks.',
     definition:
       'Multi-carrier shipping requires consistent booking discipline and hub handoffs across partners. Doorear keeps execution and MIS unified while commercial teams negotiate lanes.',
-    relatedSlugs: ['courier-aggregator'],
+    relatedSlugs: ['logistics-marketplace', 'awb'],
   },
   {
     slug: 'rfq',

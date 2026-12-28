@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   keywords: [
     'logistics marketplace',
     'logistics operating system',
-    'courier aggregator platform India',
+    'courier management software India',
     'multi carrier shipping software',
     'supply chain visibility platform',
     'transport management system India',
@@ -110,7 +110,7 @@ export default function SolutionsPage() {
       <SolutionPagesGrid
         pages={capabilitySolutionPages}
         title='Solutions by capability'
-        description='Courier aggregator, multi carrier shipping, logistics marketplace India, transport management, supply chain visibility, partner management, franchise ops, and last mile—built for mid-market Indian networks.'
+        description='Courier management software, multi carrier shipping, logistics marketplace India, transport management, supply chain visibility, partner management, franchise ops, and last mile—built for mid-market Indian networks.'
         iconKey='layers'
       />
       <SolutionPagesGrid

@@ -10,7 +10,7 @@ import ChatStory from '@/components/marketing/stories/ChatStory'
 export const metadata: Metadata = {
   title: 'FAQ — Logistics Marketplace & Operating System',
   description:
-    'Answers about Doorear: logistics marketplace, courier aggregation, multi-carrier shipping, TMS, RFQ, pricing in INR, security, and implementation for Indian networks.',
+    'Answers about Doorear: logistics marketplace, multi-carrier shipping, TMS, RFQ, pricing in INR, security, and implementation for Indian networks.',
   alternates: { canonical: '/faq' },
   openGraph: {
     title: `FAQ | ${SITE_NAME}`,

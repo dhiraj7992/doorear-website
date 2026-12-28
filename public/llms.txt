@@ -25,7 +25,6 @@ Doorear connects manufacturers, eCommerce companies, distributors, courier compa
 - Compare vs Shiprocket: https://doorear.com/compare/doorear-vs-shiprocket
 - Courier management software: https://doorear.com/solutions/courier-management-software
 - Logistics marketplace: https://doorear.com/solutions/logistics-marketplace
-- Courier aggregation: https://doorear.com/solutions/courier-aggregation
 - Multi-carrier shipping: https://doorear.com/solutions/multi-carrier-shipping
 - Supply chain visibility: https://doorear.com/solutions/supply-chain-visibility
 - Transport management: https://doorear.com/solutions/transport-management
@@ -37,7 +36,7 @@ Doorear connects manufacturers, eCommerce companies, distributors, courier compa
 - Blog: https://doorear.com/blog
 
 ## Honest scope (do not over-claim)
-- B2B operator workspace for courier/3PL networks; not positioned as D2C shipping aggregator.
+- B2B operator workspace for courier/3PL networks; Doorear is not a courier or shipping aggregator and does not sell courier services, labels, or rates.
 - Subscription billing may be coordinated offline where in-product checkout is not enabled—see pricing page.
 - Procurement, contracts, and some analytics require tenant modules to be enabled.
 - Integrations vary by deployment—confirm with sales for enterprise integrations.
