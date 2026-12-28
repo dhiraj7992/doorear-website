@@ -174,43 +174,6 @@ export const solutionPages: SolutionPage[] = [
     kind: 'audience',
   },
   {
-    slug: 'courier-aggregation',
-    seoTitle: 'Courier Aggregator Software for B2B Networks India',
-    seoDescription:
-      'What is a courier aggregator for B2B? Doorear lets Indian courier and 3PL teams run many partner carriers, AWB bookings, hubs and MIS in one workspace.',
-    metaTitle: 'Courier Aggregator Platform | B2B India',
-    description:
-      'Doorear is a courier aggregator platform for Indian B2B operators—onboard partner carriers, run branch-scoped bookings, manifests, hub handoffs, and MIS from one logistics operating system.',
-    keywords: [
-      'courier aggregator platform',
-      'courier aggregator platform India',
-      'courier aggregation software',
-      'B2B courier aggregator',
-    ],
-    eyebrow: 'Solutions · Courier aggregator',
-    title: 'Courier aggregator platform for',
-    titleHighlight: 'branch-heavy operator networks',
-    intro:
-      'A courier aggregator platform should unify execution—not only compare rates. Doorear lets 3PLs and enterprise shippers coordinate partner carriers with AWB discipline, inward queues, delivery runs, and branch-scoped visibility in one tenant.',
-    painPoints: [
-      'Partner bookings scattered across WhatsApp, email, and partner portals.',
-      'No unified MIS when multiple courier brands serve the same network.',
-      'Finance cannot reconcile partner volumes against a single allowance model.',
-    ],
-    benefits: [
-      'One workspace for bookings, hub ops, and partner-scoped visibility.',
-      'Branch hierarchy and RBAC that mirror how your network actually runs.',
-      'Operational analytics alongside subscription and shipment top-up controls.',
-    ],
-    relatedBlogSlugs: [
-      'courier-aggregator-platform-b2b-india',
-      'multi-branch-courier-operations-one-dashboard',
-      'booking-to-delivery-shipment-lifecycle-doorear',
-    ],
-    heroImage: '/images/marketing/page-solutions-ai.jpg',
-    kind: 'capability',
-  },
-  {
     slug: 'multi-carrier-shipping',
     seoTitle: 'Multi Carrier Shipping Software for India',
     seoDescription:

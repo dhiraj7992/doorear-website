@@ -184,7 +184,7 @@ export const comparePages: ComparePage[] = [
     ],
     relatedLinks: [
       { href: '/learn/logistics-operating-system', label: 'LOS guide' },
-      { href: '/solutions/courier-aggregation', label: 'Courier aggregation' },
+      { href: '/solutions/courier-management-software', label: 'Courier management software' },
     ],
     faqs: [
       {

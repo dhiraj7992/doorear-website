@@ -41,28 +41,6 @@ export const solutionPageFaqs: Record<string, readonly { q: string; a: string }[
       a: 'Doorear focuses on dispatch records, rider assignment, OFD and POD. If you need automated route optimisation for a large own fleet, discuss it with sales.',
     },
   ],
-  'courier-aggregation': [
-    {
-      q: 'What is B2B courier aggregation on Doorear?',
-      a: 'Partner carriers are coordinated inside one operator workspace—bookings, hub handoffs, manifests, and MIS—rather than separate portals per partner.',
-    },
-    {
-      q: 'Is Doorear the same as Shiprocket?',
-      a: 'No. Consumer shipping aggregators focus on label purchase. Doorear is for operators and enterprise networks running execution.',
-    },
-    {
-      q: 'Can franchise branches use aggregation features?',
-      a: 'Yes. Branch hierarchy scopes which partners and bookings each site sees.',
-    },
-    {
-      q: 'How do finance teams reconcile partner volumes?',
-      a: 'Shipment activity and billing artifacts stay in one tenant when accounts modules are enabled—reducing spreadsheet reconciliation.',
-    },
-    {
-      q: 'Does aggregation include rate shopping?',
-      a: 'Doorear emphasizes execution discipline and visibility; commercial lane decisions remain with your procurement and ops leaders.',
-    },
-  ],
   'transport-management': [
     {
       q: 'Does Doorear replace a TMS?',
@@ -169,8 +147,8 @@ export const solutionPageFaqs: Record<string, readonly { q: string; a: string }[
       a: 'Agreements can live in Doorear when procurement is enabled; legal compliance remains your counsel’s responsibility.',
     },
     {
-      q: 'Is this the same as courier aggregation?',
-      a: 'Partner management is the relationship layer; aggregation is executing multiple partners in one workspace—Doorear covers both.',
+      q: 'Is this the same as multi-carrier shipping?',
+      a: 'Partner management is the relationship layer; multi-carrier shipping is executing shipments across several partners in one workspace. Doorear covers both.',
     },
   ],
   'courier-franchise': [
